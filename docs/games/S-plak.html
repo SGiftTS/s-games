@@ -1,0 +1,116 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Грусть и грусть · S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5efe6;background:radial-gradient(ellipse 80% 65% at 27% 12%,#192c48,#0c1526 67%,#0b1422);font:16px/1.5 system-ui,sans-serif;--blue:#96d3f1;--pink:#e8b3cc;--dim:#b2bed0;--line:#35425b}
+main{max-width:1150px;margin:auto;padding:30px clamp(14px,4vw,52px)}small{letter-spacing:.13em;color:#acc5df;font-size:12px}h1,h2{font:normal clamp(38px,5vw,61px)/1.06 Georgia,serif;margin:9px 0 14px}h2{font-size:26px}p{color:var(--dim);margin:7px 0}b{color:#f5efe6}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}.grid{display:grid;grid-template-columns:1.14fr 1fr;align-items:center;gap:clamp(18px,4vw,50px);margin:20px 0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#16233a;border:1px solid var(--line);padding:8px 13px;border-radius:9px}button:hover,button:focus-visible,select:focus-visible{outline:1px solid var(--blue)}
+button[aria-pressed=true],#play{color:#f6d0e0;border-color:var(--pink);background:#382b42}select{max-width:100%;width:100%;margin:6px 0 12px}
+svg{display:block;width:100%;max-width:490px;margin:auto;overflow:visible}svg text{font:15px system-ui,sans-serif;fill:#bac8dc;text-anchor:middle}#time{font:normal 50px Georgia;fill:#f5efe6}#place{font:16px system-ui;fill:#efd7e3}
+#controls{justify-content:center}#controls button{padding:7px 12px}
+#headline{font:normal 26px/1.24 Georgia,serif;margin:9px 0}
+#sub{min-height:46px;font-size:15px}
+#stats{padding:11px 16px;background:#122035cc;border:1px solid var(--line);border-radius:14px;margin:13px 0}
+#stats div{display:flex;justify-content:space-between;gap:6px;color:var(--dim);padding:5px 0;font-size:15px}
+#stats b{font-variant-numeric:tabular-nums}#tag{color:var(--pink)}#delta{color:var(--blue)}
+section,details{padding:18px 0;border-top:1px solid var(--line)}
+table{width:100%;border-spacing:0;text-align:right;font-variant-numeric:tabular-nums;margin:15px 0}
+td,th{border-bottom:1px solid #283850;padding:9px 10px}th{font-weight:500;color:var(--dim);font-size:14px}td:first-child,th:first-child{text-align:left}td:nth-child(2){color:var(--blue)}td:nth-child(3){color:var(--pink)}.lit{background:#24344a}
+summary{cursor:pointer}code{color:var(--blue)}#residual{font-variant-numeric:tabular-nums}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:15px}svg{max-width:378px}#controls button,button{padding:7px 11px}td,th{padding:8px 4px}th{font-size:12px}td{font-size:14px}#sub{min-height:0}}
+</style>
+<main><div class="row between"><div><small>S　/　PLAK PLAK　/　A₁₂</small>
+<h1>Грусть и грусть</h1></div><div class="row" id="origin"></div></div>
+<p>Через четыре такта они снова рядом. Место встречи успело повернуться.</p>
+<div class="grid">
+<div><svg viewBox="0 0 464 464" aria-label="Две точки идут навстречу друг другу по окружности. Пунктирный луч показывает совместный поворот.">
+<defs><radialGradient id="halo"><stop stop-color="#d9cce7" stop-opacity=".18"/><stop offset="1" stop-color="#6b86c8" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-250%" y="-250%" width="600%" height="600%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<circle cx="232" cy="232" r="203" fill="url(#halo)"/><circle cx="232" cy="232" r="181" fill="none" stroke="#6f809e" stroke-width="1"/>
+<circle cx="232" cy="232" r="196" fill="none" stroke="#889bb7" stroke-width="4" stroke-dasharray="1 11.827"/>
+<g stroke="#7284a0" opacity=".6" stroke-dasharray="2 6"><path d="M232 33V431M33 232H431"/></g>
+<text x="232" y="20">0</text><text x="451" y="237">1</text><text x="232" y="454">2</text><text x="13" y="237">3</text>
+<g id="ray"><path d="M232 232V39" stroke="#f3dae5" stroke-width="1.5" stroke-dasharray="6 6"/><path d="M232 32l-4 7 4 7 4-7Z" fill="#ffe7d2"/></g>
+<g id="trails"></g>
+<circle cx="232" cy="232" r="104" fill="#111d32" stroke="#32435d"/>
+<text x="232" y="188">такт</text><text x="232" y="247" id="time"></text><text x="232" y="283" id="place"></text>
+<g id="dots"></g></svg>
+<div id="controls" class="row"><button id="play">Пустить</button></div>
+</div>
+<div><small>ХОД ЧАСОВ</small>
+<select id="mode" aria-label="Выбор часов">
+<option>Встречный ход · 1 + 1/π и 1 − 1/π</option><option>Исходный ход · 1 и 1</option><option>Ускорить первые · 1 + 1/π и 1</option><option>Сдвинуть старт первых на 1/π</option><option>Обе скорости по 1/π</option>
+</select>
+<div id="headline"></div><p id="sub"></p>
+<div id="stats"><div>Прямая ветка <b id="fwd"></b></div><div>Зеркальная ветка <b id="back"></b></div><div>Общий поворот <b id="drift"></b></div><div>Фазовый тег <b id="tag"></b></div><div>Разность в системе часов <b id="delta"></b></div></div>
+<p>Пунктирный луч движется вместе с часами. Светлый след идёт по часовой стрелке, розовый — против. Тег равен сумме углов по модулю 2π.</p>
+</div></div>
+<section><h2>Один остаток, два знака</h2>
+<p>В системе самих часов две ветки дают следующие разности на шкале 4096. Обе колонки возвращаются к одному остатку на шкале 2048.</p>
+<table><thead><tr><th>Такт</th><th>+1024</th><th>−1024</th><th>На A₁₁</th><th>Сумма¹</th></tr></thead><tbody id="rows"></tbody></table>
+<p>¹ Центрированная сумма двух адресов относительно 512. Нулевой такт продолжает прошлый круг после встречи.</p><p id="residual"></p>
+</section>
+<section><h2>Когда они снова окажутся у начала?</h2>
+<p>При симметричном сдвиге каждые четыре такта точка встречи уходит ещё на 2 радиана. Выбери число полных кругов.</p><div id="laps" class="row" style="margin:14px 0"></div><p id="gap"></p>
+</section>
+<details><summary>Модель, выбор подъёма и точность</summary>
+<p>Круг разбит на четыре такта. На неподвижной шкале фазы идут со скоростями +1 + 1/π и −1 + 1/π. Вращающаяся вместе с ними шкала вычитает t/π тактов и возвращает фазы +t и −t. Поэтому на обычных часах ветви встречаются через каждые два такта и в то же время сдвигаются относительно неподвижной отметки.</p>
+<p>На целых фазах 0, 1, 2, 3 базовые адреса равны 512, 498, 508, 510. Слои −q и +q взяты по модулю 8, а на прошлом этаже — по модулю 4. При q = 3 и 1 четвёртый шаг даёт +1024 и −1024 соответственно. Такая симметрия сохраняет центрированную сумму и проекцию. Это подъём адресов предыдущей модели. Здесь не вычисляется новое умножение в таблице Лавера.</p>
+<p>В таблице движения измеряются в системе, где снят общий поворот. Для режимов с иной относительной скоростью дискретный адрес между узлами не определён. Отдельный пример ниже таблицы использует фиксированные секторы [j,j+1) и округляет фазу вниз. Это условность считывания.</p>
+<p>По тегу exp(i·t) можно различить целые такты в точной модели. Например, при t = 4 аргумент тега равен 4 радианам, а положение встречи — 2 радианам. С конечной точностью близкие метки могут стать неразличимы.</p></details></main>
+<script>
+const $=id=>document.getElementById(id),pi=Math.PI,tau=pi*2,face=[512,498,508,510],mod=(x,n)=>((x%n)+n)%n
+const modes=[[1+1/pi,1-1/pi,0],[1,1,0],[1+1/pi,1,0],[1,1,1/pi],[1/pi,1/pi,0]]
+let q=3,t=4,frame=null,k=0
+const set=(id,x)=>$(id).textContent=x,fmt=(x,n=4)=>x.toFixed(n).replace('.',','),angle=x=>mod(x,4)*pi/2
+function add(id,s,fn){let b=document.createElement('button');b.textContent=s;b.onclick=fn;$(id).append(b)}
+function mark(id,j){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)))}
+function params(u){let [a,b,d]=modes[k];return [a*u+d,-b*u,((a-b)*u+d)/2]}
+function diff(i,j,h){return mod(face[mod(i,4)]-face[mod(j,4)]-1024*h,4096)}
+function bin(v){return mod(Math.floor(v+1e-9),4)}
+function point(v){return [232+181*Math.sin(angle(v)),232-181*Math.cos(angle(v))]}
+function paint(u){
+ const [a,b,c]=params(u),cols=['#96d3f1','#e8b3cc']
+ $('ray').setAttribute('transform','rotate('+c*90+' 232 232)')
+ let lines='',dots=''
+ for(let j=0;j<2;j++){
+  for(let i=32;i>0;i--){if(u<i*.024)continue
+   const [x,y]=point(params(u-i*.024)[j])
+   lines+='<circle cx="'+x+'" cy="'+y+'" r="'+(4-i*.1)+'" fill="'+cols[j]+'" opacity="'+(.65-i*.019)+'"/>'}
+  let [x,y]=point(j?b:a)
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="14" fill="'+cols[j]+'" opacity=".6" filter="url(#soft)"/><circle cx="'+x+'" cy="'+y+'" r="'+(j?6:11)+'" fill="'+cols[j]+'" stroke="#111d32" stroke-width="2"/>'
+ }
+ $('trails').innerHTML=lines;$('dots').innerHTML=dots
+ set('time',Number.isInteger(u)?u:fmt(u,1))
+ const dist=Math.abs(mod(a-b+2,4)-2)
+ const meet=dist<1e-8
+ set('place',meet?'встреча':Math.abs(dist-2)<1e-8?'напротив':'в пути')
+ set('fwd',fmt(mod(a,4))+' такта');set('back',fmt(mod(b,4))+' такта')
+ set('drift',fmt(c*pi/2)+' рад');set('tag',fmt(angle(a+b))+' рад')
+ const i=a-c,j=b-c,whole=Math.abs(Math.round(i)-i)+Math.abs(Math.round(j)-j)<1e-8
+ set('delta',whole?diff(Math.round(i),Math.round(j),q):'между узлами')
+ set('headline',meet?'Один угол · '+fmt(angle(a))+' рад':'Угловой зазор · '+fmt(dist*pi/2)+' рад')
+ set('sub',meet?'Фазы совпали. Два адреса по-прежнему разнесены на '+diff(0,0,q)+' по модулю 4096.':'Следы показывают последние доли такта. Адреса определены на дискретных узлах фазы.')
+ set('residual','Если читать по неподвижным секторам сейчас, получим разность '+diff(bin(a),bin(b),q)+'.')
+}
+function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;set('play','Пустить')}
+function seek(i){stop();t=i;paint(i);mark('controls',i+1);mark('origin',q===3?0:1)
+ $('rows').innerHTML=Array.from({length:5},(_,j)=>'<tr class="'+(j===i?'lit':'')+'"><td>'+[j,diff(j,-j,3),diff(j,-j,1),diff(j,-j,1)%2048,face[j%4]+face[mod(-j,4)]-1024].join('</td><td>')+'</td></tr>').join('')}
+function lap(n){mark('laps',[1,22,355].indexOf(n));const g=mod(2*n+pi,tau)-pi;set('gap',n*4+' тактов · отклонение от начала '+fmt(g,8)+' рад ('+fmt(g*180/pi,5)+'°).')}
+add('origin','+1024',()=>{q=3;seek(t)});add('origin','−1024',()=>{q=1;seek(t)})
+for(let i=0;i<=4;i++)add('controls',i,()=>seek(i))
+for(const n of [1,22,355])add('laps',n===1?'1 круг':n===22?'22 круга':'355 кругов',()=>lap(n))
+$('mode').onchange=()=>{k=$('mode').selectedIndex;seek(t)}
+$('play').onclick=()=>{
+ if(frame!==null){seek(t);return}
+ if(t===4)seek(0)
+ set('play','Пауза');let then=performance.now()
+ function tick(now){
+ const f=Math.min(1,(now-then)/1650)
+ if(f===1){seek(t+1);then=now;if(t===4)return;set('play','Пауза')}
+ else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)paint(t+Math.max(0,(f-.22)/.78))
+ frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick)}
+seek(4);lap(355)
+</script></html>

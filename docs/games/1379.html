@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1379 · Ты водишь</title>
+<style>
+body{background:#102938;color:#ffefcf;text-align:center;font:17px/1.5 system-ui;margin:0 auto;padding:25px 16px;max-width:640px}
+h1{font:44px Georgia;margin:10px 0}button{font:600 16px system-ui;border:0;border-radius:16px;background:#a8e7c9;color:#123344;padding:13px 18px;margin:5px;cursor:pointer}
+#stop{background:#ffdfb2}svg{width:min(100%,390px);display:block;margin:auto}p{min-height:52px}#answer{color:#a8e7c9}text{font-size:17px;fill:#ffefcf}small{color:#99daca}#controls{min-height:80px}
+</style>
+<small>1379　/　ТРОЕ ЗА ОДНИМ ЭКРАНОМ</small><h1>Ты водишь</h1>
+<svg viewBox="0 0 360 248"><path d="M180 40L60 196H300Z" fill="none" stroke="#91ced0" stroke-width="2" stroke-dasharray="4 6"/>
+<g text-anchor="middle"><text x="180" y="22"></text><text x="62" y="238"></text><text x="298" y="238"></text></g>
+<g fill="#f7b064"><circle cx="180" cy="43" r="12"/><circle cx="60" cy="196" r="12"/><circle cx="300" cy="196" r="12"/></g>
+<g id="shape" fill="#ffcd64"></g><g id="reflection" fill="#9cedcf"></g><rect id="veil" x="182" y="90" width="68" height="93" rx="9" fill="#47647e"/>
+<path d="M180 90V185" stroke="#fff5cd" stroke-width="3" id="line"/></svg>
+<div id="answer"></div><p id="story"></p><div id="controls"></div><button id="stop">Нет, остановимся</button>
+<script>
+const $=id=>document.getElementById(id),roles=['Ищет','Прячется','Помогает'],players=['Кит','Ёж','Лис']
+let turn=0,mirror=false
+function stage(s,buttons){
+ $('story').textContent=s;$('controls').replaceChildren()
+ for(const [label,fn] of buttons){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('controls').append(b)}
+}
+function ask(){
+ document.querySelectorAll('text').forEach((el,i)=>el.textContent=players[(turn+i)%3]+' · '+roles[i])
+ $('answer').textContent='Ходит '+players[turn%3];$('shape').innerHTML=$('reflection').innerHTML='';$('veil').style.display=$('line').style.display=''
+ stage('Тебе хорошо? Хочешь водить? Один прячет ответ, второй ищет, третий помогает. Можно поменяться или закончить.',[['Да, вожу',hide],['Передать ход',next]])
+}
+function next(){turn++;ask()}
+function hide(){
+ stage('Теперь экран у игрока «'+players[(turn+1)%3]+'». Пока остальные отвернулись, выбери, будет ли за шторкой зеркало.',[['Поставить зеркало',()=>pattern(true)],['Оставить пусто',()=>pattern(false)]])
+}
+function pattern(m){
+ mirror=m;let s=''
+ for(let i=0;i<12;i++)if(i===0||Math.random()<.5)s+='<circle cx="'+(164-i%3*15)+'" cy="'+(108+Math.floor(i/3)*20)+'" r="6"/>'
+ $('shape').innerHTML=s
+ stage('Передай экран тому, кто водит. Помощник может предложить догадку. Что за шторкой?', [['Отражение',()=>reveal(true)],['Ничего',()=>reveal(false)]])
+}
+function reveal(g){
+ $('veil').style.display='none';$('line').style.display=mirror?'':'none'
+ $('reflection').innerHTML=mirror?'<g transform="translate(360 0) scale(-1 1)">'+$('shape').innerHTML+'</g>':''
+ stage((g===mirror?'Угадали! ':'Вот так! ')+(mirror?'Точки отразились.':'Зеркала здесь не было.')+' Хочется поменяться ролями?',[['Да, передать ход',next]])
+}
+$('stop').onclick=()=>{$('shape').innerHTML=$('reflection').innerHTML='';$('answer').textContent='Круг остановлен';stage('Спасибо за игру. Продолжать не обязательно.',[['Новый круг',()=>{turn=0;ask()}]])};ask()
+</script></html>

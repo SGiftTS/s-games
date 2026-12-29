@@ -1,0 +1,44 @@
+{
+  "gram": {
+    "arrows": 42,
+    "symmetric_rank": 7
+  },
+  "rh": {
+    "surrogate_windows": 64,
+    "derivative_orders": 100
+  },
+  "ym": {
+    "triangle_routes": 105,
+    "test_vectors": 2187,
+    "positive_block_tests": 665
+  },
+  "ns": {
+    "finite_heat_paths": 17,
+    "first_distinguishing_orders": [
+      2,
+      18
+    ]
+  },
+  "hodge": {
+    "tensor_invariants": [
+      1,
+      2,
+      5,
+      14,
+      42
+    ]
+  },
+  "bsd": {
+    "good_primes": 563,
+    "matching_coefficients": 4096,
+    "Jacobi_product_coefficients": 256
+  },
+  "pc": {
+    "triangle_presentations": 8,
+    "solid_torus_maps": 428
+  },
+  "logic": {
+    "antisymmetric_records": 2059,
+    "conflicted_records_for_all_plus": 1
+  }
+}

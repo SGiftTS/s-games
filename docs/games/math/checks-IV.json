@@ -1,0 +1,72 @@
+{
+  "triangles": {
+    "four_vertex_orders": 1944,
+    "one_sided_failures": 40
+  },
+  "rh": {
+    "rational_cosines": 1001,
+    "zero_free_strict_margin": "3/22"
+  },
+  "wilson": {
+    "lattice_edges": 1024,
+    "plaquettes_per_edge": 6,
+    "row_multiplicity": 18,
+    "q_upper_beta_0.01": "3/4"
+  },
+  "ns": {
+    "curl_modes": 300,
+    "residual_over_i": [
+      "-3/80",
+      "3/40",
+      "0"
+    ],
+    "weighted_inequalities": 3888
+  },
+  "hodge": {
+    "sign_characters": 21840,
+    "even_failure_dimension": 1
+  },
+  "bsd": {
+    "good_primes_per_curve": 562,
+    "coefficient_bound": 4096,
+    "compared_indices_coprime_to_6_per_curve": 1365,
+    "excluded_classes_d_class_modulus": [
+      [
+        2,
+        2,
+        16
+      ],
+      [
+        3,
+        2,
+        27
+      ],
+      [
+        3,
+        3,
+        9
+      ],
+      [
+        3,
+        6,
+        9
+      ]
+    ]
+  },
+  "ribbon": {
+    "counts": {
+      "signs": 480,
+      "orders_before_wave_filter": 1105920
+    },
+    "genus": {
+      "3": 2144,
+      "1": 320,
+      "2": 1376
+    }
+  },
+  "logic": {
+    "inputs": 8,
+    "sum_images": 8,
+    "union_images": 5
+  }
+}

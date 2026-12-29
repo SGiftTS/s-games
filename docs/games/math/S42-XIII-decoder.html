@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S42 · Двенадцать вершин</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#142f32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:30px 3%}header{display:flex;justify-content:space-between;border-top:3px solid #125c59;padding-top:12px;font-size:13px;letter-spacing:.08em}
+h1,h2{font:normal 2.3em/1.15 Georgia,serif;margin:.65em 0 .32em}h2{font-size:1.55em}a{color:#00655f}p{margin:.45em 0 1em;max-width:75ch}
+button,input{font:inherit;color:inherit;border:1px solid #c3cfcb;border-radius:7px;background:white}button{padding:.6em .9em;font-weight:550;font-size:.9rem;cursor:pointer}button:hover{background:#daf0e9}
+:focus-visible{outline:3px solid #07827b;outline-offset:2px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:30px}
+.sheet{overflow:auto}table{width:100%;border-spacing:5px;min-width:465px;table-layout:fixed}
+th{font-size:14px;font-weight:600;color:#476761}th:first-child{width:24px}
+td{text-align:center;font-variant-numeric:tabular-nums;background:#e9ede7;color:#52716e;height:42px;border-radius:7px;overflow:hidden;font-size:14px}
+input{width:100%;height:100%;padding:2px;text-align:center;font-weight:600;color:#153d39;border-color:#afc8c2}
+td:has(input){background:transparent}td.diag{background:#d1e5da;font-weight:600;font-size:17px;color:#13534b}input.bad{color:#962e13;background:#fff1e2;border:2px solid #c25935}
+.panel{padding:20px 24px;background:#153e3e;color:#fbfff9;border-radius:14px}.panel h2{margin-top:0}
+#vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px}
+#vals div{border-top:1px solid #49706e;font-size:13px;color:#a8cbbe;padding-top:6px}b{display:block;color:#fff;font-size:22px;overflow-wrap:anywhere}
+#status{color:#a4f5cd;font-weight:600;margin-top:22px}#status.warn{color:#ffd5a8}
+#diff{max-height:310px;overflow:auto;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+small{display:block;color:#486864;font-size:14px;margin:.9em 0}
+details{border-top:1px solid #b3c9c3;padding:15px 0;margin-top:25px}summary{cursor:pointer}
+@media(max-width:1050px){.layout{grid-template-columns:1fr;gap:10px}h1{font-size:1.9em}main{padding:18px 4%}nav{margin:14px 0}table{min-width:396px;border-spacing:3px}td{height:38px}}
+#vals{grid-template-columns:repeat(4,minmax(0,1fr))}#diff{white-space:pre-line}.sheet table{min-width:624px}button.on{background:#155857;color:white}#laver{margin:42px 0;border-top:2px solid #165757;padding-top:20px}#num{width:130px;height:36px}#slider{accent-color:#15776a;height:32px}#sums{font-size:18px;font-weight:600;color:#065851}#exp{min-height:3em}#laver td{color:#203835}#laver td:nth-child(4){background:#cde5d8}#laver td:last-child{background:#f0dfc8}header{gap:10px;flex-wrap:wrap}
+.layout>section{min-width:0}#mat input{min-width:0}#diff{max-height:310px}#laver .sheet table{min-width:705px}#divs td:nth-child(4){background:#e9ede7}#divs td:nth-child(5){background:#cde5d8}
+@media(max-width:700px){#mat th:first-child{position:sticky;left:0;background:#f5f5ee}#mat input{font-size:16px}#vals b{font-size:18px}}
+</style></head><body><div style="margin:auto;width:94%;max-width:1190px;padding:15px 0;font:16px system-ui"><a href="index.html" style="color:#136456">Симметризатор · Поиск по задачам</a></div><main>
+<header><strong>S42 / XIII</strong><a href="#laver">Лавер и Риман ↓</a><a href="S42-XIII.html#s0">Доказательство</a></header>
+<h1>Двенадцать вершин из 66 пар</h1>
+<p>Изменяйте белые ячейки над диагональю. На диагонали видны восстановленные вершины, под ней — их суммы. Попробуйте испортить пять показаний у одной вершины.</p>
+<nav><button data-n="0">Без ошибок</button><button data-n="1">Пять у одной вершины</button><button data-n="2">Пять непересекающихся пар</button><button data-n="3">Шестая ошибка</button><button data-n="4">Предельный шум</button><button data-n="5">Пять версий</button></nav>
+<p id="exp"></p>
+<div class="layout"><section><div class="sheet"><table aria-label="Суммы по парам" id="mat"></table></div><small>Оранжевые ячейки расходятся с расчётом. При шуме небольшие расхождения допустимы. Можно вводить десятичные дроби.</small></section>
+<section class="panel" aria-live="polite"><h2>Медианы 11 оценок</h2><div id="vals"></div><p id="status"></p><div id="diff"></div></section></div>
+<small>При пяти произвольных ошибках и погрешности остальных до ε каждая медиана отличается от истины не больше чем на 2,5ε. Список допускает до девяти подмен при точных остальных суммах. При превышении лимита в пять медианы могут ошибаться.</small>
+<section id="laver"><header><strong>ЛАВЕР / A₅ И A₉</strong><a href="S42-XIII.html#s1">Доказательство и граница RH</a></header>
+<h2>Одинаковое произведение, одинаковый знак</h2>
+<p>Меняйте нечётное произведение z = ab и номер слоя r. При n = 16ʳa и d = b разность проекций даёт вес αᵣμ(a)μ(b). Последний столбец оставляет только взаимно простые пары без множителей 2 и 3 при a ≠ b.</p>
+<label>Нечётное z от 1 до 99 999 <input type="number" id="num" min="1" max="99999" step="2" value="35"></label>
+<nav id="preset"><button data-z="15">15</button><button data-z="35">35</button><button data-z="45">45</button><button data-z="385">385</button><button data-z="1225">1 225</button></nav>
+<label>Слой <output id="layer"></output><input type="range" min="0" max="11" step="1" id="slider" value="1"></label>
+<p id="sums" aria-live="polite"></p>
+<div class="sheet"><table><thead><tr><th style="width:15%">a</th><th>b</th><th>μ(a)</th><th>μ(b)</th><th>μ(a)μ(b)</th><th>αᵣμ(a)μ(b)</th><th>Вклад в U без окна</th></tr></thead><tbody id="divs"></tbody></table></div>
+<small>При 35 все четыре разложения дают +1 до умножения на αᵣ. При 385 все восемь дают −1. При 45 общий множитель 3 не меняет знак ненулевых вкладов. При r = 0 коэффициент слоя гасит весь набор. Оценка бесконечной суммы требует отдельного доказательства.</small>
+</section></main><script>
+const $=id=>document.getElementById(id),range=Array.from({length:12},(_,i)=>i),pairs=range.flatMap(i=>range.filter(j=>j>i).map(j=>[i,j]));
+const median=a=>a.sort((x,y)=>x<y?-1:x>y?1:0)[Math.floor((a.length-1)/2)];
+const elem=range.map(()=>[]);pairs.forEach(([i,j],k)=>elem[i][j]=elem[j][i]=k);
+const plans=range.map(i=>{
+ const row=range.filter(j=>j!==i);
+ return row.map((j,q)=>{let k=row[(q+1)%11],l=row[(q+3)%11];return [elem[i][j],elem[j][k],elem[j][l],elem[k][l]]})
+});
+function estimate(v){return plans.map(row=>median(row.map(([a,b,c,d])=>2n*v[a]-v[b]-v[c]+v[d])))}
+function list9(v){
+ const out=new Map(),t=(i,j)=>v[elem[i][j]];
+ function add(x){
+  const diff=[];
+  for(let k=0;k<66;k++){
+   const [i,j]=pairs[k];
+   if(x[i]+x[j]!==2n*v[k])diff.push(k);
+   if(diff.length>9)return;
+  }
+  out.set(x.join(','),{x:x.slice(),diff})
+ }
+ for(const bad of [[],...range.map(i=>[i]),...pairs]){
+  const G=range.filter(i=>!bad.includes(i)),E=pairs.filter(([i,j])=>G.includes(i)&&G.includes(j));
+  const med=i=>median(E.filter(([j,k])=>j!==i&&k!==i).map(([j,k])=>t(i,j)+t(i,k)-t(j,k)));
+  let x=[];
+  if(bad.length===2){
+   let ok=false;
+   for(const i of G){
+    x[i]=med(i);for(const j of G)if(i!==j)x[j]=2n*t(i,j)-x[i];
+    let count=0;
+    for(const [a,b] of E)if(x[a]+x[b]!==2n*t(a,b)&&++count>4)break;
+    if(count<=4){ok=true;break}
+   }
+   if(!ok)continue
+  }else for(const i of G)x[i]=med(i);
+  function extend(k){
+   if(k===bad.length)return add(x);
+   const i=bad[k];for(const s of new Set(G.map(j=>2n*t(i,j)-x[j]))){x[i]=s;extend(k+1)}
+  }
+  extend(0)
+ }
+ return [...out.values()].sort((a,b)=>a.diff.length-b.diff.length)
+}
+const id=(i,j)=>'c'+i+'_'+j;
+$('mat').innerHTML='<tr><th></th>'+range.map(j=>'<th>'+(j+1)+'</th>').join('')+'</tr>'+range.map(i=>'<tr><th>'+(i+1)+'</th>'+range.map(j=>i<j?'<td><input inputmode="decimal" maxlength="45" aria-label="Сумма '+(i+1)+' и '+(j+1)+'" id="'+id(i,j)+'"></td>':'<td class="'+(i===j?'diag':'')+'" id="'+id(i,j)+'"></td>').join('')+'</tr>').join('');
+const ins=pairs.map(([i,j])=>$(id(i,j)));
+function compute(){
+ let raw=ins.map(t=>t.value.trim().replace(',','.').replace('−','-'));
+ ins.forEach(t=>t.className='');$('status').className='';$('diff').replaceChildren();
+ if(raw.some(s=>!/^[-+]?\d+(?:\.\d+)?$/.test(s))){
+ $('status').textContent='Заполните все 66 сумм числами.';$('vals').replaceChildren();range.forEach(i=>range.filter(j=>j<=i).forEach(j=>$(id(i,j)).textContent='·'));return}
+ const d=Math.max(...raw.map(s=>(s.split('.')[1]||'').length));
+ const v=raw.map(s=>{let [a,b='']=s.split('.');return BigInt(a+b.padEnd(d,'0'))});
+ const fmt=t=>{let s=((t<0n?-t:t)*5n).toString().padStart(d+2,'0'),b=s.slice(-d-1).replace(/0+$/,'');return (t<0n?'−':'')+s.slice(0,-d-1)+(b?','+b:'')};
+ const x=estimate(v),L=list9(v);
+ $('vals').innerHTML=x.map((t,i)=>'<div>x'+(i+1)+'<b>'+fmt(t)+'</b></div>').join('');
+ x.forEach((t,i)=>$(id(i,i)).textContent=fmt(t));
+ pairs.forEach(([i,j],k)=>{let z=x[i]+x[j];$(id(j,i)).textContent=fmt(z);if(z!==2n*v[k])ins[k].className='bad'});
+ const exact=L.length&&L[0].diff.length<=5;
+ $('status').textContent=exact?'При лимите в 5 ошибок найдена одна версия.':'Нет версии с пятью ошибками или меньше.';
+ if(!exact||L.length>1)$('status').className='warn';
+ $('diff').textContent='При лимите в 9 ошибок найдено версий — '+L.length+'\n\n'+L.map(({x:t,diff})=>t.map(fmt).join('  ·  ')+'\nРасхождений '+diff.length+'\n'+diff.map(k=>{let [i,j]=pairs[k];return (i+1)+' + '+(j+1)+'　'+fmt(2n*v[k])+' → '+fmt(t[i]+t[j])}).join('\n')).join('\n\n')
+}
+function load(n){
+ const x=[0,0,0,1,1,1,0,1,1,0,1,0],y=pairs.map(([i,j])=>x[i]+x[j]);
+ if(n===1)[8,-5,4,13,-2].forEach((a,i)=>y[i]+=a);
+ if(n===2)[0,21,38,51,60].forEach((j,i)=>y[j]+=[1,2,-3,4,9][i]);
+ if(n===3){y.fill(0);y.fill(1,0,6)}
+ if(n===4){y.fill(0);y.fill(3,1,6);y.fill(-3,6,11)}
+ document.querySelectorAll("button[data-n]").forEach(t=>t.className=+t.dataset.n===n?'on':'');
+ if(n===5){y.fill(0);for(let i=0;i<11;i++)y[i]=Math.floor(i/2)}
+ ins.forEach((t,i)=>t.value=String(y[i]));
+ $('exp').textContent=n===5?'На лучах первой вершины пять значений встречаются по два раза. Каждое даёт ровно девять несовпадений. Здесь медиана показывает только одну из версий.':n===4?'При ε = 1 первая вершина может быть равна −2,5 или 2,5. Оценка ноль находится посередине. Для этой проверки точные совпадения не обязательны.':n===3?'Истинный ряд состоит из нулей. Шесть сумм заменены единицами. При лимите в пять более близкая версия скрывает подмену. Сравните обе версии в списке.':'Ранги из §5 по порядку 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0. Изменённые суммы сравниваются с восстановленным рядом.';
+ compute()
+}
+ins.forEach(t=>t.addEventListener('input',()=>{$('exp').textContent='Ваш набор из 66 парных сумм.';document.querySelectorAll('button[data-n]').forEach(b=>b.className='');compute()}));
+document.querySelectorAll('button[data-n]').forEach(t=>t.addEventListener('click',()=>load(+t.dataset.n)));
+function mu(n){
+ let m=1;for(let p=2;p*p<=n;p++)if(n%p===0){n/=p;m=-m;if(n%p===0)return 0}
+ return n===1?m:-m
+}
+function gcd(a,b){while(b){let r=a%b;a=b;b=r}return a}
+function rows(z,r){
+ const a=[0,-1,2,-1][r%4],res=[];
+ for(let i=1;i<=z;i++)if(z%i===0){
+  const j=z/i,m=mu(i),n=mu(j),s=m*n;
+  res.push([i,j,m,n,s,s*a,i!==j&&gcd(i,j)===1&&z%3!==0?s:0])
+ }
+ return res
+}
+function show(){
+ const r=Number($('slider').value),z=Number($('num').value);
+ $('layer').textContent='r = '+r+'  ·  αᵣ = '+[0,-1,2,-1][r%4];
+ document.querySelectorAll('button[data-z]').forEach(t=>t.className=Number(t.dataset.z)===z?'on':'');
+ if(!Number.isInteger(z)||z<1||z>99999||z%2===0){
+  $('divs').innerHTML='';$('sums').textContent='Нужно положительное нечётное целое до 99 999.';return
+ }
+ const d=rows(z,r),sum=k=>d.reduce((s,v)=>s+v[k],0);
+ $('divs').innerHTML=d.map(v=>'<tr>'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ $('sums').textContent='Разложений '+d.length+'  ·  сумма μ(a)μ(b) = '+sum(4)+'  ·  на слое '+sum(5)+'  ·  после отбора для U '+sum(6)
+}
+document.querySelectorAll('button[data-z]').forEach(t=>t.addEventListener('click',()=>{$('num').value=t.dataset.z;show()}));
+$('slider').addEventListener('input',show);$('num').addEventListener('input',show);
+$('slider').value='1';$('num').value='35';load(1);show()
+</script></body></html>

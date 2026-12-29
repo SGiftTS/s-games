@@ -1,0 +1,268 @@
+[
+ {
+  "name": "1379 · Ты водишь",
+  "path": "index.html#game=1379.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Прятки",
+  "path": "index.html#game=dvor.html#0",
+  "category": "Двор"
+ },
+ {
+  "name": "Музыка",
+  "path": "index.html#game=dvor.html#1",
+  "category": "Двор"
+ },
+ {
+  "name": "Карты",
+  "path": "index.html#game=dvor.html#2",
+  "category": "Двор"
+ },
+ {
+  "name": "Шашки",
+  "path": "index.html#game=dvor.html#3",
+  "category": "Двор"
+ },
+ {
+  "name": "Поздравление",
+  "path": "index.html#game=dvor.html#4",
+  "category": "Двор"
+ },
+ {
+  "name": "Место",
+  "path": "index.html#game=dvor.html#5",
+  "category": "Двор"
+ },
+ {
+  "name": "Зеркало",
+  "path": "index.html#game=dvor.html#6",
+  "category": "Двор"
+ },
+ {
+  "name": "Пары",
+  "path": "index.html#game=dvor.html#7",
+  "category": "Двор"
+ },
+ {
+  "name": "Классики",
+  "path": "index.html#game=dvor.html#8",
+  "category": "Двор"
+ },
+ {
+  "name": "Ручеёк",
+  "path": "index.html#game=dvor.html#9",
+  "category": "Двор"
+ },
+ {
+  "name": "Камень, ножницы, бумага",
+  "path": "index.html#game=dvor.html#10",
+  "category": "Двор"
+ },
+ {
+  "name": "Города",
+  "path": "index.html#game=dvor.html#11",
+  "category": "Двор"
+ },
+ {
+  "name": "Испорченный телефон",
+  "path": "index.html#game=dvor.html#12",
+  "category": "Двор"
+ },
+ {
+  "name": "Морской бой",
+  "path": "index.html#game=dvor.html#13",
+  "category": "Двор"
+ },
+ {
+  "name": "Крестики-нолики",
+  "path": "index.html#game=dvor.html#14",
+  "category": "Двор"
+ },
+ {
+  "name": "Перетягивание каната",
+  "path": "index.html#game=dvor.html#15",
+  "category": "Двор"
+ },
+ {
+  "name": "Затвор",
+  "path": "index.html#game=dvor.html#16",
+  "category": "Двор"
+ },
+ {
+  "name": "Общее",
+  "path": "index.html#game=dvor.html#17",
+  "category": "Двор"
+ },
+ {
+  "name": "Портал",
+  "path": "index.html#game=dvor.html#18",
+  "category": "Двор"
+ },
+ {
+  "name": "Хор",
+  "path": "index.html#game=dvor.html#19",
+  "category": "Двор"
+ },
+ {
+  "name": "Рождение вселенной",
+  "path": "index.html#game=dvor.html#20",
+  "category": "Двор"
+ },
+ {
+  "name": "Догонялки",
+  "path": "index.html#game=dvor.html#21",
+  "category": "Двор"
+ },
+ {
+  "name": "Зеркало",
+  "path": "index.html#game=mirror.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Тайна",
+  "path": "index.html#game=taina.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Игра в простые",
+  "path": "index.html#game=S.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Игра в игры",
+  "path": "index.html#game=Igra-v-igry.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Наша партия",
+  "path": "index.html#game=Partiya-S.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Слышу краем уха",
+  "path": "index.html#game=Earshot.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Только диалог",
+  "path": "index.html#game=Earshot-Dialogue.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Гармония",
+  "path": "index.html#game=harmony.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Искорка",
+  "path": "index.html#game=Iskorka.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Бесконечный Санта",
+  "path": "index.html#game=santa.html",
+  "category": "Вместе"
+ },
+ {
+  "name": "Возврат 355/113",
+  "path": "index.html#game=S-355.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Где два бита?",
+  "path": "index.html#game=S-A11-memory.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Четыре шага через затвор",
+  "path": "index.html#game=S-A5-cycle.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Восемь квадратов A₅",
+  "path": "index.html#game=S-A5.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Развилка в 240",
+  "path": "index.html#game=S-A9-four.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "A₉ · Два бита на границе",
+  "path": "index.html#game=S-A9-return.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Четыре проходки на A₉",
+  "path": "index.html#game=S-A9.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "От операции к кубу",
+  "path": "index.html#game=S-Laver-cube.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Встреча в нулевой фазе",
+  "path": "index.html#game=S-meet.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Грусть и грусть",
+  "path": "index.html#game=S-plak.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Четыре состояния нулевой фазы",
+  "path": "index.html#game=S-zero.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Встречные вихри",
+  "path": "index.html#game=Counterflow.html",
+  "category": "Звук"
+ },
+ {
+  "name": "Губка",
+  "path": "index.html#game=Gubka.html",
+  "category": "Звук"
+ },
+ {
+  "name": "Живая партитура",
+  "path": "index.html#game=Partitura.html",
+  "category": "Звук"
+ },
+ {
+  "name": "Гармоничные маршруты",
+  "path": "index.html#game=Routes.html",
+  "category": "Звук"
+ },
+ {
+  "name": "Вихри",
+  "path": "index.html#game=Vortices.html",
+  "category": "Звук"
+ },
+ {
+  "name": "Симметризатор",
+  "path": "index.html#game=math/index.html",
+  "category": "Лаборатория"
+ },
+ {
+  "name": "Остров",
+  "path": "index.html"
+ },
+ {
+  "name": "Кошки-мышки",
+  "path": "index.html#cat"
+ },
+ {
+  "name": "Игра в зеркала",
+  "path": "index.html#mirrors"
+ },
+ {
+  "name": "Тайна зеркала",
+  "path": "index.html#veil"
+ }
+]

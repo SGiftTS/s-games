@@ -1,0 +1,97 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · От операции к кубу</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091b28;color:#f8f2df;font:16px/1.48 system-ui,sans-serif;--m:#75e2cb;--a:#ffcb80;--v:#d5b2ff;--line:#334b5a}
+main{max-width:1210px;margin:auto;padding:26px clamp(12px,4vw,45px)}small,.tag{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--m)}h1,h2{font:normal clamp(31px,4vw,46px)/1.12 Georgia,serif;margin:9px 0 13px}h2{font-size:26px}p{color:#b9cbd8;margin:8px 0}b{color:#f8f2df}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3.8vw,48px);align-items:center;border-top:1px solid var(--line);padding:17px 0;margin-top:15px}
+button{background:#112d3c;color:inherit;font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--m)}
+#values{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0}#values button{padding:7px 0;font-size:20px;color:var(--m)}#values button:nth-child(n+5){color:var(--a)}#values span{display:block;font:14px monospace;color:#b9cbd8}button[aria-pressed=true]{border-color:#fcf4d9;background:#234053;box-shadow:0 0 0 1px #fcf4d9}
+table{width:100%;border-spacing:3px;table-layout:fixed;text-align:center;font-variant-numeric:tabular-nums}th,td{padding:5px 0;border-radius:5px;color:#b9cbd8}td{background:#132938}tr.mask th{color:var(--m)}tr.mask td{background:#1b3c47;color:#edf0de}
+td.hit{box-shadow:inset 0 0 0 2px var(--a);color:var(--a)!important}th.on{color:var(--a)}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.digits{font:20px/1.7 monospace;color:var(--m)}#bits{padding:10px 15px;background:#102735;border-radius:10px}#bits div{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:5px 0}#bits strong{color:var(--a)}
+#where{color:var(--a);font-size:19px;font-weight:500}
+svg{display:block;width:100%;overflow:visible}svg text{font-family:system-ui,sans-serif;text-anchor:middle}svg g[data-i]{cursor:pointer}svg g[data-i]:hover circle,svg g[data-i]:focus circle{stroke:white;stroke-width:4}
+#formula{font-size:19px;color:var(--v);margin:13px 0}#explain{min-height:70px}
+details{padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer}code{color:var(--m);overflow-wrap:anywhere}
+@media(max-width:830px){.pair{grid-template-columns:1fr}#values{gap:4px}#values button{font-size:16px}#values span,table{font-size:13px}#bits{font-size:14px}svg{max-width:520px;margin:auto}.digits{font-size:17px}}
+</style>
+<main>
+<small>S　 /　 A₅　 /　 ВОСЕМЬ ЗНАЧЕНИЙ</small>
+<h1>Откуда берётся отражение</h1>
+<p>Выбери число из периода первой строки. Посмотри, в какие три набора оно входит и как меняется его адрес при ходе T(x) = x ⋆ 2.</p>
+<div id="values"></div>
+<div class="pair"><div>
+<h2>Операция внутри периода</h2>
+<table id="grid" aria-label="Операция Лавера на восьми значениях"></table>
+<p>В каждой клетке стоит произведение номера строки и номера столбца по Лаверу. Бирюзовым выделены три строки с четырьмя разными результатами.</p></div>
+<div><div class="tag">01　/　АДРЕС</div><h2 id="selected"></h2><div id="bits"></div>
+<p>Читаем сверху вниз. Единица означает, что число встретилось в этой строке. Повторы считаем один раз.</p>
+<div id="where" aria-live="polite"></div><div id="change" class="digits"></div>
+<p>При обходе меняются только три сочетания разрядов. Берём каждое такое изменение за отдельный вид ребра и применяем его в каждой вершине.</p></div></div>
+<div class="pair">
+<div><svg id="graph" viewBox="0 0 496 400" aria-label="Куб чисел периода и номера соответствующих квадратов"></svg>
+<p>Крупное число — элемент периода. Под ним указан квадрат на доске. Внешняя и внутренняя рамки — две грани.</p></div>
+<div><div class="tag">02　/　ТРИ ДВИЖЕНИЯ</div>
+<h2>Что делает каждое зеркало</h2>
+<div class="chips" id="actions"><button>H · 001</button><button>R · 011</button><button>S · 111</button><button>4 шага</button></div>
+<div id="formula"></div><p id="explain"></p>
+<div class="chips"><button id="next">Один ход T</button><button id="jump">Четыре хода T</button><button id="reset">К началу</button></div>
+<p id="word" class="digits"></p>
+<p>На пути из 2 отражение R приходится на второй шаг. На четвёртом шаге S переводит на другую грань. За четыре хода два H сокращаются. Остаётся RS — полуповорот куба вокруг оси, параллельной рёбрам H.</p>
+</div></div>
+<details><summary>Как проверить, что куб получен из таблицы</summary>
+<p>В A₅ последняя строка равна 1, …, 32. Для x от 31 до 1 вычисляем x ⋆ 1 = x + 1 и x ⋆ (y + 1) = (x ⋆ y) ⋆ (x + 1). Множество C значений первой строки замкнуто. Все 64 произведения совпадают с A₃ при нумерации элементов C по порядку появления.</p>
+<p>Внутри C три образа строк разбивают множество пополам. Их признаки дают все восемь двоичных адресов. При T разности адресов по XOR равны 001, 011 и 111. Эти три направления независимы. Если обязать один и тот же вид ребра менять одинаковые разряды во всех вершинах, то восемь переходов T однозначно достраиваются до двенадцати рёбер куба.</p>
+<p>Привязка к доске выбирает ориентацию. Закрепляем 2 за №1 и сопоставляем направления в порядке появления с H, R, S. На доске H сдвигает строки и столбцы на четыре, R переворачивает порядок строк, S меняет местами строки с началом 14 и 30. Все двенадцать рёбер совпадают. Если поменять местами названия H и R при привязке, четыре хода дадут HS.</p></details>
+<details><summary>Формулы для рёбер только через ⋆</summary>
+<p>Здесь T²(z) означает два последовательных хода T. Формулы найдены перебором выражений и проверены на всех x из C. Постоянные принадлежат C. Адреса и номера квадратов в вычислении не нужны.</p>
+<p><b>H</b>　<code>((18 ⋆ T(x)) ⋆ x) ⋆ T(((x ⋆ 12) ⋆ 12) ⋆ 12)</code></p>
+<p><b>R</b>　Положим <code>a = x ⋆ 14</code> и <code>b = ((x ⋆ 12) ⋆ 12) ⋆ 28</code>.<br><code>R(x) = ((a ⋆ 12) ⋆ (b ⋆ 12)) ⋆ T²(x ⋆ a)</code></p>
+<p><b>S</b>　<code>S(x) = R(T⁴(x))</code>. Независимая формула для S дана в файле проверки.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),n=32,M=Array.from({length:n+1},()=>Array(n+1).fill(0))
+for(let j=1;j<=n;j++)M[n][j]=j
+for(let x=n-1;x>0;x--){M[x][1]=x+1;for(let y=1;y<n;y++)M[x][y+1]=M[M[x][y]][x+1]}
+const C=[...new Set(M[1].slice(1))],sets=C.map(x=>new Set(C.map(y=>M[x][y])))
+const half=C.filter((x,i)=>sets[i].size===4).reverse()
+const A=C.map(x=>parseInt(half.map(y=>+sets[C.indexOf(y)].has(x)).join(''),2))
+const D=C.map((x,i)=>A[i]^A[C.indexOf(M[x][2])]),dirs=[...new Set(D)]
+const bits=x=>x.toString(2).padStart(3,'0'),colors=['#75e2cb','#ffcb80','#d5b2ff']
+const board=[1, 2, 5, 7, 6, 4, 3, 8],points=[[46,46],[450,46],[450,354],[46,354],[155,258],[341,258],[341,142],[155,142]]
+let p=0,mode=3
+C.forEach((x,i)=>{let b=document.createElement('button');b.innerHTML=x+'<span>'+bits(A[i])+'</span>';b.onclick=()=>{p=i;draw()};$('values').append(b)})
+const controls=[...$('actions').children]
+controls.forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
+$('next').onclick=()=>{p=(p+1)%8;draw()}
+$('jump').onclick=()=>{p=(p+4)%8;draw()}
+$('reset').onclick=()=>{p=0;mode=3;draw()}
+function draw(){
+ const x=C[p],y=M[x][2],u=C.indexOf(y),op=dirs.indexOf(D[p]),t=(p+4)%8
+ const dest=mode===3?t:A.indexOf(A[p]^dirs[mode])
+ ;[...$('values').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===p)))
+ controls.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===mode)))
+ $('grid').innerHTML='<tr><th>⋆</th>'+C.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+C.map((r,i)=>'<tr class="'+(half.includes(r)?'mask':'')+'"><th>'+r+'</th>'+C.map(c=>'<td class="'+(M[r][c]===x?'hit':'')+'">'+M[r][c]+'</td>').join('')+'</tr>').join('')
+ $('bits').innerHTML=half.map(v=>{let row=sets[C.indexOf(v)];return '<div><span>'+v+' ⋆ C</span><span>{ '+[...row].join(', ')+' }</span><strong>'+Number(row.has(x))+'</strong></div>'}).join('')
+ $('selected').textContent='Адрес числа '+x+'　·　'+bits(A[p])
+ $('where').textContent='Следующий ход　'+x+' ⋆ 2 = '+y
+ $('change').textContent=bits(A[p])+' → '+bits(A[u])+'　·　'+bits(D[p])+' ('+'HRS'[op]+')'
+ $('formula').textContent=(mode===3?'T⁴':'HRS'[mode])+'('+x+') = '+C[dest]+'　·　№'+board[p]+' → №'+board[dest]
+ $('explain').textContent=['Меняется последний разряд. В периоде меняются местами соседи внутри каждой пары.','Меняются два младших разряда. Каждая четвёрка читается в обратном порядке, грань сохраняется.','Меняются все три разряда. Весь период читается в обратном порядке, грани меняются местами.','Меняется только старший разряд адреса. Два разворота компенсируют друг друга, остаётся та же позиция на другой грани.'][mode]
+ $('word').textContent=Array.from({length:4},(_,j)=>'HRS'[dirs.indexOf(D[(p+j)%8])]).join(' → ')+' = RS'
+ let s=''
+ points.forEach(([a,b],i)=>dirs.forEach((d,j)=>{
+  let q=A.indexOf(A[i]^d);if(i>=q)return
+  let [c,e]=points[q],k=mode===3?(Array.from({length:4},(_,l)=>(p+l)%8).some(h=>(h===i&&(h+1)%8===q)||(h===q&&(h+1)%8===i))):j===mode
+  s+='<path d="M'+a+' '+b+'L'+c+' '+e+'" stroke="'+(k?colors[j]:'#36596a')+'" stroke-width="'+(k?5:2)+'"/>'
+ }))
+ points.forEach(([a,b],i)=>{
+  const fill=i===p?'#21554f':i===dest?'#4b385d':'#102736'
+  s+='<g data-i="'+i+'" transform="translate('+a+' '+b+')" role="button" tabindex="0" aria-label="Выбрать '+C[i]+'"><circle r="39" fill="'+fill+'" stroke="'+(i===p?'#fff':i===dest?'#d5b2ff':'#557385')+'" stroke-width="2"/><text y="2" fill="'+(i<4?colors[0]:colors[1])+'" font-size="25">'+C[i]+'</text><text y="21" fill="#dbdede" font-size="14">№ '+board[i]+'</text></g>'
+ })
+ $('graph').innerHTML=s
+ $('graph').querySelectorAll('[data-i]').forEach((g,i)=>{g.onclick=()=>{p=i;draw()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();$('graph').querySelectorAll('[data-i]')[i].focus()}}})
+}
+draw()
+</script></html>

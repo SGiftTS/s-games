@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S42 XXII · Три семёрки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#182e32;font:16px/1.5 system-ui,sans-serif}main{margin:auto;width:min(1100px,93%);padding:28px 0 80px}header,nav,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}header{justify-content:space-between;letter-spacing:.06em;border-bottom:1px solid #b0c4ba;padding-bottom:13px;font-size:14px}a{color:#145b55}h1,h2{font:normal 2rem/1.13 Georgia,serif;margin:26px 0 12px}h1{font-size:clamp(38px,5vw,63px)}p{max-width:80ch}button,input,select{font:inherit;color:inherit}button,select{padding:9px 13px;border-radius:7px;border:1px solid #a9b8ae;background:#fff;cursor:pointer}button:hover{border-color:#145b55}button[aria-pressed=true]{color:#fff;background:#115950}#hint{min-height:3em;color:#3c5859}
+.panel{background:#103f40;color:#f7f5ef;padding:22px;border-radius:14px}.panel h2{margin-top:0;font-size:1.5rem}#verdict{color:#bfe8d4;font-weight:600}#values{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:15px 0}#values div{padding:8px;background:#225254;min-width:0;border-radius:6px}#values small{color:#c0ddcf}b{display:block;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.panel b{font-size:1.22rem}#alt{white-space:pre-line;overflow-wrap:anywhere}#entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:14px}#entries label{font-size:14px;color:#375650;display:flex;flex-direction:column;gap:3px}input{width:100%;padding:9px;border-radius:6px;border:1px solid #adc2b7;background:white;font-size:16px}input.bad{background:#ffe2cd;border-color:#ba5221;color:#762c0d}#detail{white-space:pre-line;max-height:13em;overflow:auto}section{margin-top:32px;padding-top:12px;border-top:1px solid #abc1b9}#spectrum{width:100%;background:#fff;margin-top:14px;border-radius:9px}#cap{font-weight:600}#limit{width:min(400px,100%);accent-color:#115950}small{font-size:13px}.note{color:#525f5c}button:focus-visible,input:focus-visible{outline:3px solid #db8b44}@media(max-width:560px){#values div{padding:4px}.panel{padding:12px}#values b{font-size:15px}button{font-size:14px}}
+</style>
+<main><header><strong>S42 / XXII</strong><a href="S42-XXII.html#s0">Доказательство</a><a href="#threshold">Порог и знак ↓</a></header>
+<h1>Три семёрки</h1>
+<p>Выберите испытание или меняйте суммы вручную. Задача — восстановить 21 число. Для троек достаточно 147 записей. У 210 пар при десяти подменах возможна ничья.</p>
+<nav id="demos"><button data-i="0">Без ошибок</button><button data-i="1">10 в блоке A</button><button data-i="2">5 + 5</button><button data-i="3">Ложные 4 из 6</button><button data-i="4">11 на звезде</button><button data-i="5">Только пары</button></nav>
+<p id="hint"></p>
+<div class="panel" aria-live="polite"><h2 id="verdict"></h2><div id="values"></div><div id="alt"></div></div>
+<h2>Записи</h2>
+<div class="row"><label for="part">Показать</label><select id="part"></select><span id="totals"></span></div>
+<p class="note">Поле принимает целое число или десятичную дробь. Оранжевым отмечены расхождения с показанной версией. Буква указывает блок, номер идёт от 1 до 7. При ничьей показана первая версия из списка.</p>
+<div id="detail"></div><div id="entries"></div>
+<section id="threshold"><h2>Сколько отрицательных направлений видно</h2>
+<p>Для учебного диагонального примера возьмём 401 значение λₖ = −exp(−k/20), от k = 0 до 400. Справа от оранжевых столбцов находятся отрицательные значения, не прошедшие порог. Горизонтальная ось показывает номер, высота столбца равна логарифму отношения модуля к минимальному модулю плюс единица.</p>
+<label for="limit">Порог по модулю</label> <input type="range" min="0" max="21" value="4" id="limit"><output id="cap"></output>
+<svg id="spectrum" viewBox="0 0 852 186" role="img" aria-label="Доля спектра за порогом"></svg><p id="count"></p>
+<p class="note">Диагональный пример иллюстрирует разницу между суммой модулей и числом направлений. Матрица Лавера здесь не вычисляется. <a href="S42-XXII.html#s1">Аналитическая оценка и пример для интегральных матриц</a></p></section>
+</main>
+<script>
+const $=s=>document.getElementById(s), range=n=>Array.from({length:n},(_,i)=>i),V=range(21);
+const blocks=range(3).map(i=>V.slice(7*i,7*i+7));
+const pairs=b=>b.flatMap((i,u)=>b.slice(u+1).map(j=>[i,j]));
+const P=pairs(V),local=blocks.map(b=>b.flatMap((i,u)=>pairs(b.slice(u+1)).map(p=>[i,...p])));
+const cross=range(7).flatMap(a=>range(6).map(k=>[a,7+(a+k+1)%7,14+(a+2*(k+1))%7]));
+const F=local.flat().concat(cross),key=f=>[...f].sort((a,b)=>a-b).join('_'),label=i=>'ABC'[Math.floor(i/7)]+(i%7+1);
+const sum=(x,f)=>f.reduce((a,i)=>a+x[i],0n),encode=(x,f)=>f.map(row=>sum(x,row)),cmp=(a,b)=>a<b?-1:a>b?1:0;
+function maj(v){let c=new Map();for(let a of v){let n=(c.get(a)||0)+1;c.set(a,n);if(n*2>v.length)return a}return null}
+function decode(y,pure){
+ const forms=pure?P:F, H=new Map(forms.map((f,i)=>[key(f),y[i]])),e=(...a)=>H.get(key(a)),out=[];
+ function check(z,how){
+  if(V.some(i=>z[i]==null))return false;
+  const diff=forms.flatMap((f,i)=>sum(z,f)===y[i]?[]:[i]);
+  if(diff.length>10)return false;
+  if(!out.some(o=>o.x.every((v,i)=>z[i]===v)))out.push({x:z.slice(),diff,how});
+  return true
+ }
+ if(pure){
+  for(let i of V){
+   let u=P.filter(f=>!f.includes(i)).map(([j,k])=>e(i,j)+e(i,k)-e(j,k)).sort(cmp)[94]/2n;
+   check(V.map(j=>i===j?u:e(i,j)-u),'Проверка по чистому центру')
+  }
+  return out
+ }
+ let parts=blocks.map((b,g)=>{
+  let z=[];z[b[0]]=0n;
+  let edges=pairs(b).map(([i,j])=>[i,j,maj(pairs(b.filter(k=>i!==k&&j!==k)).map(([k,l])=>e(i,k,l)-e(j,k,l)))]);
+  for(let t=0;t<6;t++)for(let [i,j,d] of edges)if(d!==null){if(z[i]!=null)z[j]=z[i]-d;else if(z[j]!=null)z[i]=z[j]+d}
+  if(b.some(i=>z[i]==null))return null;
+  let w=maj(local[g].map(f=>e(...f)-sum(z,f)));if(w===null)return null;
+  b.forEach(i=>z[i]+=w/3n);return z
+ });
+ const assembled=parts.every(Boolean)?Object.assign([], ...parts):null;
+ if(assembled&&local.every(rows=>rows.filter(f=>sum(assembled,f)!==e(...f)).length<=5)&&check(assembled,'Три локальных ответа согласованы.'))return out;
+ function guess(i,rows,z){return maj(rows.filter(f=>f.includes(i)).map(f=>e(...f)-sum(z,f.filter(k=>k!==i))))}
+ for(let g=0;g<3;g++){
+  const rest=parts.filter((_,i)=>i!==g);if(!rest.every(Boolean))continue;
+  let z=Object.assign([], ...rest);
+  for(let i of blocks[g])z[i]=guess(i,cross,z);
+  if(check(z,'Восстановление через поперечные тройки.'))return out;
+  for(let i of blocks[g]){
+   if(blocks[g].some(k=>i!==k&&z[k]==null))continue;
+   let w=z.slice();w[i]=guess(i,local[g],w);
+   if(check(w,'Перепроверена вершина '+label(i)+' по 15 внутренним суммам.'))return out
+  }
+ }
+ if(assembled)check(assembled,'Три локальных ответа согласованы.');
+ return out
+}
+let pure=false,raw=[],mode=3;
+function fmt(n,d){
+ let a=n<0n?-n:n,den=6n*10n**BigInt(d);
+ if(a%3n!==0n)return (n<0n?'−':'')+(a/2n).toString()+'/'+(den/2n).toString();
+ let s=(a/3n*5n).toString().padStart(d+2,'0');
+ return (n<0n?'−':'')+(s.slice(0,-d-1)+','+s.slice(-d-1)).replace(/0+$/,'').replace(/,$/,'')
+}
+function render(){
+ const u=raw.map(s=>s.trim().replace(',','.').replace('−','-'));
+ $('values').innerHTML='';$('alt').textContent=$('detail').textContent='';$('totals').textContent=raw.length+' сумм';
+ document.querySelectorAll('#entries input').forEach(t=>t.className='');
+ if(!u.every(s=>/^[+-]?\d+(\.\d+)?$/.test(s))){$('verdict').textContent='Заполните все поля числами';return}
+ let d=Math.max(...u.map(s=>(s.split('.')[1]||'').length)),y=u.map(s=>{let [a,b='']=s.split('.');return BigInt(a+b.padEnd(d,'0'))*6n});
+ let results=decode(y,pure),f=pure?P:F;
+ if(!results.length){$('verdict').textContent='Нет версии в радиусе десять';return}
+ const {x,diff,how}=results[0];
+ $('verdict').textContent=results.length===1?'Одна версия в радиусе десять':'Две версии в радиусе десять';
+ $('values').innerHTML=x.map((a,i)=>'<div><small>'+label(i)+'</small><b>'+fmt(a,d)+'</b></div>').join('');
+ $('alt').textContent=how+' Расхождений — '+diff.length+'.'+(results.length>1?'\nВторая версия отличается в '+V.filter(i=>x[i]!==results[1].x[i]).map(i=>label(i)+' = '+fmt(results[1].x[i],d)).join(', '):'');
+ $('detail').textContent=diff.map(i=>f[i].map(label).join(' + ')+'     '+fmt(y[i],d)+' → '+fmt(sum(x,f[i]),d)).join('\n');
+ document.querySelectorAll('#entries input').forEach(t=>t.className=diff.includes(+t.dataset.q)?'bad':'')
+}
+function draw(){
+ let start=pure?0:[0,35,70,105][+$('part').value],end=pure?210:[35,70,105,147][+$('part').value],f=pure?P:F;
+ $('entries').innerHTML=range(end-start).map(t=>{let i=t+start;return '<label>'+f[i].map(label).join(' + ')+'<input inputmode="decimal" maxlength="32" data-q="'+i+'" value="'+raw[i].replace(/[^0-9.,+−-]/g,'')+'"></label>'}).join('');
+ document.querySelectorAll('#entries input').forEach(t=>t.addEventListener('input',()=>{raw[+t.dataset.q]=t.value;$('hint').textContent='Собственные данные. Гарантия относится к десяти или менее подменам.';render()}));render()
+}
+function load(n){
+ mode=n;pure=n===5;let f=pure?P:F,x=[0,0,0,1,1,1,0,1,1,0,1,0,0,0,0,0,0,0,0,0,0].map(BigInt);
+ if(n>=4)x=x.map(()=>0n);
+ let y=encode(x,f),S=[[],range(10),[0,1,2,3,4,35,36,37,38,39],[0,1,2,3,4,5,105,106,107,108],range(11),range(10)][n];
+ for(let i of S)y[i]+=1n;
+ raw=y.map(String);
+ $('hint').textContent=['Ранги из §5. Все суммы согласованы.','Десять внутренних подмен в одном блоке.','По пять внутренних подмен в двух блоках.','Четыре из шести поперечных сумм предлагают для A1 единицу вместо нуля. Внутренние тройки исправляют ошибку.','Истинный вектор нулевой. Одиннадцать подмен делают другую версию ближе.','Десять единиц на звезде A1. Ей подходят как ноль, так и единица.'][n];
+ $('part').innerHTML=(pure?['Все пары']:['Внутри A','Внутри B','Внутри C','Между блоками']).map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('');
+ $('part').value=n===3?'3':'0';
+ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===n)));draw()
+}
+function paint(){
+ let u=+$('limit').value, count=u===21?401:20*u;
+ $('cap').textContent=u===21?'0':'exp(−'+u+')';
+ $('spectrum').innerHTML=range(401).map(i=>'<rect x="'+(25+2*i)+'" y="'+(170-7*(21-i/20))+'" width="2" height="'+7*(21-i/20)+'" fill="'+(i<count?'#c0592d':'#abc5c1')+'"/>').join('');
+ $('count').textContent='За строгим порогом '+count+' из 401. Отрицательных значений всего 401.'
+}
+$('limit').addEventListener('input',paint);$('part').addEventListener('change',draw);
+document.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>load(+b.dataset.i)));load(3);paint();
+</script></html>

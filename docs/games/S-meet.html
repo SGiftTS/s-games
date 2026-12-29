@@ -1,0 +1,94 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Встреча в нулевой фазе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081a28;color:#faf3df;font:16px/1.48 system-ui,sans-serif;--m:#74e5cc;--a:#ffcb80;--v:#d6b3ff;--l:#304b5d;--d:#b7cbd6}
+main{max-width:1150px;margin:auto;padding:26px clamp(14px,4vw,48px)}small{color:var(--m);font-weight:600;letter-spacing:.09em}
+h1,h2{font:normal clamp(32px,4vw,48px)/1.13 Georgia,serif;margin:8px 0 13px}h2{font-size:26px}
+p{color:var(--d);margin:8px 0}b{color:#faf3df}button{background:#102b3d;color:inherit;cursor:pointer;border:1px solid var(--l);padding:9px 17px;border-radius:9px;font:inherit}
+button:hover,button:focus-visible{outline:2px solid var(--m)}button[aria-pressed=true]{background:#433728;color:var(--a);border-color:var(--a)}
+.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.head{justify-content:space-between}.pair{display:grid;grid-template-columns:1fr 1.14fr;gap:clamp(18px,4vw,50px);align-items:center;padding:16px 0;border-top:1px solid var(--l);margin-top:18px}
+svg{display:block;width:100%;max-width:448px;margin:auto}svg text{text-anchor:middle;fill:#b7cbd6;font:17px system-ui}#central{font:normal 44px Georgia;fill:#faf3df}#label{font-size:14px;fill:#b7cbd6;letter-spacing:.07em}
+#controls{justify-content:center}#controls button{padding:7px 13px}#play{color:var(--m)}
+#left,#right{flex:1;min-width:110px;border-top:2px solid currentColor;padding-top:8px}#left{color:var(--m)}#right{color:var(--a)}
+strong{display:block;font-size:34px;font-weight:500;font-variant-numeric:tabular-nums}#readings{gap:20px;margin:15px 0}
+.stats{background:#102b3d;border-radius:12px;padding:9px 16px}.stats div{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:6px 0;color:var(--d)}.stats b{color:var(--v);font-size:20px}
+#state{font-size:19px;min-height:58px;color:#faf3df;margin-top:13px}
+table{width:100%;font-variant-numeric:tabular-nums;border-spacing:0;text-align:right}td,th{padding:10px 12px;border-bottom:1px solid var(--l)}th{color:var(--d);font-size:14px;font-weight:500}th:first-child,td:first-child{text-align:left}
+td:nth-child(2){color:var(--m)}td:nth-child(3){color:var(--a)}.sel{background:#173547}
+details{border-top:1px solid var(--l);padding:15px 0;margin-top:18px}summary{cursor:pointer}code{color:var(--m)}
+@media(max-width:800px){.pair{grid-template-columns:1fr}svg{max-width:320px}.head{gap:12px}#controls{gap:6px}#controls button,button{padding:7px 11px}td,th{padding:9px 5px}th{font-size:12px}#state{min-height:0}}
+</style>
+<main>
+<small>S　/　ВСТРЕЧНЫЙ ХОД　/　4 ФАЗЫ</small>
+<div class="flex head"><h1>Что остаётся в нуле?</h1><div id="starts" class="flex"></div></div>
+<p>Выбери начальную точку. Круг показывает только фазу. Полные адреса двух веток и их разность видны рядом.</p>
+<div class="pair"><div>
+<svg viewBox="0 0 410 390" aria-label="Два встречных пути по четырём фазам">
+<g stroke="#294657" fill="none"><circle cx="205" cy="195" r="140"/><circle cx="205" cy="195" r="115"/><path d="M205 35V355M45 195H365" stroke-dasharray="3 7"/></g>
+<g opacity=".75" fill="none" stroke-width="2"><path stroke="#74e5cc" d="M245 61A140 140 0 0 1 339 155M332 149L339 155L342 146"/><path stroke="#ffcb80" d="M168 86A115 115 0 0 0 96 158M93 148L96 158L105 153"/></g>
+<text x="205" y="24">0</text><text x="382" y="201">3</text><text x="205" y="378">2</text><text x="28" y="201">1</text>
+<g id="cw"><circle cx="205" cy="55" r="11" fill="#74e5cc" stroke="#143d41" stroke-width="4"/></g>
+<g id="ccw"><circle cx="205" cy="80" r="11" fill="#ffcb80" stroke="#493b2c" stroke-width="4"/></g>
+<text id="label" x="205" y="161">ШАГ</text><text id="central" x="205" y="212"></text><text id="phase" x="205" y="243"></text>
+</svg>
+<div id="controls" class="flex"><button id="play">Пустить</button></div>
+</div>
+<div>
+<small id="origin"></small>
+<div id="readings" class="flex"><div id="left">Прямой ↻<strong id="x"></strong><span id="xp"></span></div><div id="right">Зеркальный ↺<strong id="y"></strong><span id="yp"></span></div></div>
+<div class="stats">
+<div>Сумма относительно 512<b id="sum"></b></div>
+<div>Разность по модулю 2048<b id="dif"></b></div>
+<div>Пара без подписей<b id="pair"></b></div>
+</div>
+<p id="state" aria-live="polite"></p>
+<p>Две точки на одном луче означают совпадение фаз. Полное совпадение требует одинаковых адресов.</p>
+</div></div>
+<div class="pair"><div><h2>Все четыре старта</h2><p id="caption"></p><table><thead><tr><th>Старт</th><th>Прямой</th><th>Зеркальный</th><th>Разность</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div><h2>После четвёртого шага</h2>
+<p><b>Три пары.</b> Если убрать подписи веток, видны {512, 512}, {1536, 1536} и {1024, 2048}.</p>
+<p><b>Два остатка.</b> Разность равна 0 или 1024. При смене порядка значение 1024 сохраняется, поскольку 1024 + 1024 ≡ 0 по модулю 2048.</p>
+<p><b>Одна сумма.</b> Отнимаем от каждой точки 512 и складываем. Сумма равна нулю по модулю 2048 для всех стартов.</p></div></div>
+<details><summary>Правило и границы опыта</summary>
+<p>На шаге 0 обе точки стоят на исходной границе. Начиная с шага 1, используем шкалу выхода с метками 512, 498, 508, 510 в порядке обхода по часовой стрелке. Каждая ветка добавляет 512 × h, где h — номер слоя. Прямой слой равен −q, зеркальный +q по модулю 4. Здесь q = u + 2v, а u и v — биты 4 и 8 числа −x по модулю 2048.</p>
+<p>В прежней модели менялся знак слоя, но фаза шла в ту же сторону. Здесь развёрнуто и движение фазы зеркальной ветки. Поэтому её первое и третье значения обменялись местами. Итог на шаге 4 совпадает в обеих моделях. Ветви проходят друг сквозь друга без изменения скорости или правил.</p>
+<p>Сумма показана как симметричный остаток от (x − 512) + (y − 512) по модулю 2048. На входе шаг 0 ещё не использует выходную шкалу. В конце 512 обозначает ноль по модулю 512. Числа 512 и 1536 различаются на полной шкале. Усреднение в кольце вычетов неоднозначно, поэтому пара сохраняется целиком.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),data=[{"x": 240, "q": 3, "steps": [{"values": [240, 240], "projection": [240, 240], "symmetric": 1504, "difference": 0, "unordered": [240, 240]}, {"values": [1010, 2046], "projection": [498, 510], "symmetric": 2032, "difference": 1012, "unordered": [1010, 2046]}, {"values": [1020, 2044], "projection": [508, 508], "symmetric": 2040, "difference": 1024, "unordered": [1020, 2044]}, {"values": [1022, 2034], "projection": [510, 498], "symmetric": 2032, "difference": 1036, "unordered": [1022, 2034]}, {"values": [1024, 2048], "projection": [512, 512], "symmetric": 0, "difference": 1024, "unordered": [1024, 2048]}]}, {"x": 1792, "q": 2, "steps": [{"values": [1792, 1792], "projection": [256, 256], "symmetric": 512, "difference": 0, "unordered": [1792, 1792]}, {"values": [1522, 1534], "projection": [498, 510], "symmetric": 2032, "difference": 2036, "unordered": [1522, 1534]}, {"values": [1532, 1532], "projection": [508, 508], "symmetric": 2040, "difference": 0, "unordered": [1532, 1532]}, {"values": [1534, 1522], "projection": [510, 498], "symmetric": 2032, "difference": 12, "unordered": [1522, 1534]}, {"values": [1536, 1536], "projection": [512, 512], "symmetric": 0, "difference": 0, "unordered": [1536, 1536]}]}, {"x": 2032, "q": 1, "steps": [{"values": [2032, 2032], "projection": [496, 496], "symmetric": 992, "difference": 0, "unordered": [2032, 2032]}, {"values": [2034, 1022], "projection": [498, 510], "symmetric": 2032, "difference": 1012, "unordered": [1022, 2034]}, {"values": [2044, 1020], "projection": [508, 508], "symmetric": 2040, "difference": 1024, "unordered": [1020, 2044]}, {"values": [2046, 1010], "projection": [510, 498], "symmetric": 2032, "difference": 1036, "unordered": [1010, 2046]}, {"values": [2048, 1024], "projection": [512, 512], "symmetric": 0, "difference": 1024, "unordered": [1024, 2048]}]}, {"x": 2048, "q": 0, "steps": [{"values": [2048, 2048], "projection": [512, 512], "symmetric": 1024, "difference": 0, "unordered": [2048, 2048]}, {"values": [498, 510], "projection": [498, 510], "symmetric": 2032, "difference": 2036, "unordered": [498, 510]}, {"values": [508, 508], "projection": [508, 508], "symmetric": 2040, "difference": 0, "unordered": [508, 508]}, {"values": [510, 498], "projection": [510, 498], "symmetric": 2032, "difference": 12, "unordered": [498, 510]}, {"values": [512, 512], "projection": [512, 512], "symmetric": 0, "difference": 0, "unordered": [512, 512]}]}]
+let start=0,t=4,frame=null
+function add(id,label,f){const b=document.createElement('button');b.textContent=label;b.onclick=f;$(id).append(b)}
+function set(id,s){$(id).textContent=s}
+function pressed(id,i){[...$(id).children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function rotate(k){$('cw').setAttribute('transform','rotate('+(90*k)+' 205 195)');$('ccw').setAttribute('transform','rotate('+(-90*k)+' 205 195)')}
+function show(){
+ const a=data[start],r=a.steps[t],[x,y]=r.values,[p,q]=r.projection
+ pressed('starts',start);pressed('controls',t+1);rotate(t)
+ set('central',t+' / 4');set('phase','Фазы '+(4-t)%4+' и '+t%4)
+ set('origin','СТАРТ '+a.x+'　/　q = '+a.q)
+ set('x',x);set('y',y);set('xp','На A₉ · '+p);set('yp','На A₉ · '+q)
+ set('sum',t?(r.symmetric>1024?r.symmetric-2048:r.symmetric):'—')
+ set('dif',r.difference);set('pair','{'+r.unordered.join(', ')+'}')
+ set('state',!t?'Общий старт на границе.':x===y?'Полная встреча. Совпали и фазы, и адреса.':p===q?'Фазы совпали. Полные адреса разделяет 1024.':'Фазы различны. Ветки на противоположных сторонах круга.')
+ set('caption','Шаг '+t+' · полных совпадений '+data.filter(o=>o.steps[t].difference===0).length+' из 4.')
+ $('rows').innerHTML=data.map((o,i)=>'<tr class="'+(start===i?'sel':'')+'"><td>'+[o.x,...o.steps[t].values,o.steps[t].difference].join('</td><td>')+'</td></tr>').join('')
+}
+function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;set('play','Пустить');rotate(t)}
+function seek(j){stop();t=j;show()}
+data.forEach((a,j)=>add('starts',a.x,()=>{stop();start=j;show()}))
+for(let j=0;j<=4;j++)add('controls',j,()=>seek(j))
+$('play').onclick=()=>{
+ if(frame!==null){stop();return}
+ if(t===4)seek(0)
+ set('play','Пауза')
+ let then=performance.now()
+ function tick(now){
+  const f=Math.min(1,(now-then)/1100)
+  if(f===1){t++;show();then=now;if(t===4){stop();return}}
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches)rotate(t+Math.max(0,(f-.32)/.68))
+  frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+show()
+</script></html>

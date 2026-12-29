@@ -1,0 +1,313 @@
+{
+  "bsd": {
+    "bound": 4096,
+    "primes": 562,
+    "tail_upper": "403027887426672850421085405051920521254227519017480619127/2135511950000000000000000000000000000000000000000000000000"
+  },
+  "control": {
+    "directed_distance": 12,
+    "max_touched": 56,
+    "median_touches": {
+      "12": 28420,
+      "24": 3780,
+      "26": 16800,
+      "28": 15960,
+      "39": 840,
+      "40": 7140,
+      "42": 5040,
+      "44": 840,
+      "54": 1120,
+      "56": 420
+    },
+    "plain_masks": 1562,
+    "star_ties": 140,
+    "total_masks": 1794
+  },
+  "hodge": {
+    "joint_units": 192,
+    "orbit_types": {
+      "(2, 1)": 3,
+      "(3, 0)": 2
+    }
+  },
+  "logic": {
+    "signed_weight_histogram": [
+      1,
+      -7,
+      21,
+      -35,
+      35,
+      -21,
+      7,
+      -1
+    ]
+  },
+  "ns": {
+    "dyadic_pairs": 100,
+    "heat_bound": 7,
+    "nonlinear_bound": 7680
+  },
+  "rh": {
+    "seven_frequency_squared_off_diagonal_row_max": [
+      "985606/36491401",
+      "9800560006/36004900140001",
+      "98000056000006/36000049000014000001"
+    ]
+  },
+  "topology": {
+    "certificates": 561,
+    "primes": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      79,
+      101,
+      113,
+      131,
+      239
+    ],
+    "rows": [
+      {
+        "gluings": 200,
+        "graphs": 8,
+        "length": 10,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 240,
+        "graphs": 8,
+        "length": 11,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 784,
+        "graphs": 22,
+        "kept": 4,
+        "length": 12,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 950,
+        "graphs": 23,
+        "kept": 4,
+        "length": 13,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 2103,
+        "graphs": 44,
+        "kept": 4,
+        "length": 14,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 2374,
+        "graphs": 44,
+        "kept": 20,
+        "length": 15,
+        "normalized_pairs": 3
+      },
+      {
+        "gluings": 4477,
+        "graphs": 73,
+        "length": 16,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 5040,
+        "graphs": 74,
+        "length": 17,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 8395,
+        "graphs": 110,
+        "kept": 16,
+        "length": 18,
+        "normalized_pairs": 3
+      },
+      {
+        "gluings": 9194,
+        "graphs": 110,
+        "kept": 8,
+        "length": 19,
+        "normalized_pairs": 2
+      },
+      {
+        "gluings": 14473,
+        "graphs": 156,
+        "kept": 30,
+        "length": 20,
+        "normalized_pairs": 9
+      },
+      {
+        "gluings": 15806,
+        "graphs": 157,
+        "kept": 16,
+        "length": 21,
+        "normalized_pairs": 5
+      },
+      {
+        "gluings": 23242,
+        "graphs": 210,
+        "kept": 16,
+        "length": 22,
+        "normalized_pairs": 4
+      },
+      {
+        "gluings": 25004,
+        "graphs": 210,
+        "kept": 62,
+        "length": 23,
+        "normalized_pairs": 21
+      },
+      {
+        "gluings": 35790,
+        "graphs": 275,
+        "kept": 8,
+        "length": 24,
+        "normalized_pairs": 2
+      },
+      {
+        "gluings": 38416,
+        "graphs": 276,
+        "kept": 60,
+        "length": 25,
+        "normalized_pairs": 21
+      },
+      {
+        "gluings": 52562,
+        "graphs": 348,
+        "kept": 46,
+        "length": 26,
+        "normalized_pairs": 10
+      },
+      {
+        "gluings": 55884,
+        "graphs": 348,
+        "kept": 22,
+        "length": 27,
+        "normalized_pairs": 8
+      },
+      {
+        "gluings": 75342,
+        "graphs": 434,
+        "kept": 50,
+        "length": 28,
+        "normalized_pairs": 14
+      },
+      {
+        "gluings": 79958,
+        "graphs": 435,
+        "kept": 62,
+        "length": 29,
+        "normalized_pairs": 21
+      },
+      {
+        "gluings": 104313,
+        "graphs": 528,
+        "kept": 74,
+        "length": 30,
+        "normalized_pairs": 17
+      },
+      {
+        "gluings": 109978,
+        "graphs": 528,
+        "kept": 78,
+        "length": 31,
+        "normalized_pairs": 22
+      },
+      {
+        "gluings": 142227,
+        "graphs": 637,
+        "kept": 32,
+        "length": 32,
+        "normalized_pairs": 10
+      },
+      {
+        "gluings": 149728,
+        "graphs": 638,
+        "kept": 42,
+        "length": 33,
+        "normalized_pairs": 16
+      },
+      {
+        "gluings": 188781,
+        "graphs": 754,
+        "kept": 138,
+        "length": 34,
+        "normalized_pairs": 36
+      },
+      {
+        "gluings": 197782,
+        "graphs": 754,
+        "kept": 54,
+        "length": 35,
+        "normalized_pairs": 20
+      },
+      {
+        "gluings": 248015,
+        "graphs": 888,
+        "kept": 100,
+        "length": 36,
+        "normalized_pairs": 29
+      },
+      {
+        "gluings": 259518,
+        "graphs": 889,
+        "kept": 98,
+        "length": 37,
+        "normalized_pairs": 40
+      },
+      {
+        "gluings": 318868,
+        "graphs": 1030,
+        "kept": 112,
+        "length": 38,
+        "normalized_pairs": 27
+      },
+      {
+        "gluings": 332432,
+        "graphs": 1030,
+        "kept": 174,
+        "length": 39,
+        "normalized_pairs": 72
+      },
+      {
+        "gluings": 407036,
+        "graphs": 1191,
+        "kept": 102,
+        "length": 40,
+        "normalized_pairs": 38
+      },
+      {
+        "gluings": 423904,
+        "graphs": 1192,
+        "kept": 154,
+        "length": 41,
+        "normalized_pairs": 65
+      },
+      {
+        "gluings": 510380,
+        "graphs": 1360,
+        "kept": 162,
+        "length": 42,
+        "normalized_pairs": 43
+      }
+    ]
+  },
+  "ym": {
+    "radius": "1/4294967296",
+    "ratio": "25/64",
+    "sum_bound": "1/624"
+  }
+}

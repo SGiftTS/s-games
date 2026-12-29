@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Искорка · Тайный Санта</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:990px;padding:3vh 5vw 5vh;color:#fff2d5;background:#0b1f29;font:17px/1.5 system-ui,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#9bd6ce;font-size:14px}
+header{padding-bottom:14px;border-bottom:1px solid #37525a}
+article{display:grid;grid-template-columns:1fr 43%;align-items:center;gap:12px;padding:26px 0}
+h1,h2,blockquote{font:normal 1em/1.25 Georgia,serif;margin:0}
+h1{font-size:clamp(58px,9vw,98px);letter-spacing:-.055em;line-height:1.12}
+h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.02em}
+p{margin:10px 0 16px;color:#d5e1e0}
+blockquote{font-size:clamp(19px,2.4vw,25px);line-height:1.36;margin-top:16px}
+.chorus{color:#ffd18b;font-style:italic}
+svg{width:100%;height:auto;display:block}
+section{border-top:1px solid #37525a;padding-top:22px}
+b{color:#ffdb9f;font-weight:600}
+details{border-top:1px solid #37525a}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:20px;padding:13px 0;font:24px Georgia,serif}
+summary::-webkit-details-marker{display:none}
+summary:before{content:'';height:26px;width:17px;border:1px solid #9bd6ce;border-radius:10px 10px 0 0;background:radial-gradient(circle at 76% 62%,#ffdb9f 1px,transparent 2px)}
+summary:after{content:'+';margin-left:auto;color:#9bd6ce}
+details[open] summary:after{content:'−'}
+details[open] summary:before{background:#ffdb9f;border-color:#ffdb9f;box-shadow:0 0 18px #ffb55566}
+summary:hover,summary:focus-visible,details[open] summary{color:#ffdb9f}
+details p{margin:0 0 18px 39px;max-width:62ch}
+footer{border-top:1px solid #37525a;padding-top:20px;flex-wrap:wrap}
+footer em{font:italic 24px Georgia,serif;color:#ffdb9f}
+@media(max-width:720px){body{font-size:16px}article{display:block;position:relative}svg{position:absolute;width:35%;top:12px;right:-2%;z-index:-1}h1{font-size:14vw}blockquote{font-size:clamp(18px,4.6vw,23px)}.verse{max-width:65%}}
+@media print{body{background:white;color:black;padding:0;font-size:12pt}p,b,.chorus,footer em,header,footer{color:#18242e}svg{width:75%}details::details-content{content-visibility:visible}details p{display:block}summary:after{display:none}}
+</style>
+<header><span>S　/　Тайный Санта</span><span>Песня для двоих и хора</span></header>
+<main>
+<article>
+<div>
+<h1>Искорка</h1>
+<blockquote class="verse">— Тук-тук.<br>— Я жду совсем другого.<br>— А я всего на три минуты.<br>— Я жду три года.<br>— Знаю. Можно?<br>— А что в руках?<br>— Начало песни.</blockquote>
+<blockquote class="chorus">— Как я люблю мои идеи!<br>Я ими фонтанирую!<br>— Фонтанируй, фонтанируй!<br>Я аккомпанирую!</blockquote>
+</div>
+<svg viewBox="0 0 360 400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="halo"><stop stop-color="#fead48" stop-opacity=".47"/><stop offset="1" stop-color="#fead48" stop-opacity="0"/></radialGradient>
+<linearGradient id="light" x2="0" y2="1"><stop stop-color="#f5974f"/><stop offset="1" stop-color="#fff5bb"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#ffda8a"/><stop offset="1" stop-color="#ffda8a" stop-opacity="0"/></linearGradient>
+<path id="star" d="M0-13Q1 0 10 0Q1 1 0 13Q-1 1-10 0Q-1 0 0-13" fill="#ffdc91"/>
+</defs>
+<circle cx="180" cy="218" r="181" fill="url(#halo)"/>
+<g fill="none" stroke="#edb879" stroke-width=".9" stroke-dasharray="1 5" stroke-linecap="round">
+<path d="M180 204Q173 18 42 90M180 204Q216 36 310 104M180 204Q99 72 46 176M180 204Q260 98 333 188M180 204Q124 42 198 20M180 204Q235 143 301 218"/>
+</g>
+<use href="#star" x="42" y="90"/><use href="#star" x="198" y="20"/><use href="#star" x="310" y="104"/><use href="#star" x="46" y="176"/><use href="#star" x="333" y="188"/>
+<use href="#star" x="112" y="112"/><use href="#star" x="241" y="66"/><use href="#star" x="272" y="184"/>
+<g fill="#a3dfd3">
+<circle cx="118" cy="43" r="3"/><circle cx="80" cy="205" r="3"/><circle cx="271" cy="119" r="4"/><circle cx="219" cy="99" r="2"/><circle cx="307" cy="212" r="2"/><circle cx="66" cy="124" r="2"/>
+</g>
+<path d="M12 315H348" stroke="#c1ae7e" opacity=".6"/>
+<path d="M124 315V212a56 56 0 1 1 112 0V315" fill="none" stroke="#ffe5a1"/>
+<path d="M132 315V212a48 48 0 1 1 96 0V315" fill="url(#light)"/>
+<path d="M132 315H228L341 399H19Z" fill="url(#floor)"/>
+<path d="M132 315V212Q135 181 196 194V340Z" fill="#103440" stroke="#f6d09c"/>
+<path d="M140 309V214Q142 194 188 201V329Z" fill="none" stroke="#52726c"/>
+<circle cx="180" cy="266" r="4" fill="#ffdb93"/>
+<use href="#star" x="212" y="220"/>
+</svg>
+</article>
+<section>
+<h2>Столько игр, сколько идей</h2>
+<p>Выберите, кто загадывает, а кто на один ход станет джинном. Загадываешь ты? Скажи, каким был бы твой рай на три минуты. Можно совсем просто. «Хочу петь, а боюсь, что никто не подхватит».</p>
+<p>Остальные, добавьте по одной маленькой искорке на бумажке, без подписи. Перемешайте, раскройте вместе. <b>Искорка и есть Тайный Санта.</b> Выбери, что тебе по душе, и открой дверь.</p>
+<details name="door"><summary>Песня</summary><p>Спой первую строчку или скажи её шёпотом. Хор подхватит последнее слово. Пока оно звучит, придумай следующую строчку. Можно начать с «Как я люблю мои идеи!»</p></details>
+<details name="door"><summary>Магия</summary><p>Загадай место и закрой глаза. Пусть каждый добавит один звук этого места. В какой момент ты там оказался? Если пока не там, скажи, чего не хватает.</p></details>
+<details name="door"><summary>Музыка</summary><p>Постучи в дверь своим ритмом. Кто-то за дверью ответит. Попробуйте вместе найти такой стук, по которому вы узнаете друг друга через год.</p></details>
+<details name="door"><summary>Наука</summary><p>Получится ли у хора хлопнуть в ладоши одновременно без счёта «раз, два, три»? Сначала попробуйте с закрытыми глазами, потом глядя друг на друга. Что изменилось? Проверьте ещё раз.</p></details>
+<details name="door"><summary>Твоя дверь</summary><p>Придумай, что за ней. Покажи первый ход, оставь второй другому. А теперь вместе дайте игре имя.</p></details>
+</section>
+<section>
+<h2>— Джинн, а ты чего хочешь?</h2>
+<p>Джинн на один ход собирает искорки в подарок. Три минуты он помогает тому, кто загадал, пожить в своём раю. Потом его смена кончается. Теперь загадывает он, а джинном становится следующий. Сыграйте так, чтобы у каждого была своя очередь. Любой ход можно пропустить.</p>
+<p><b>А после?</b> Спроси, что хочется повторить. Если твоя искорка отозвалась, можешь тайком сделать из неё маленькую работу. Подхватил припев сегодня — в пятницу собери хор. И сам приходи петь.</p>
+</section>
+</main>
+<footer><em>— А если я опять боюсь?</em><em>— Ты начинай. Я подхвачу.</em></footer>
+</html>

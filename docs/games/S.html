@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Игра в простые · Индекс S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081b22;color:#f7f5e7;font:clamp(16px,2.2vw,19px)/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:clamp(24px,6vh,72px) 6vw;width:100%}
+@media(min-width:720px){main{padding-inline:36px}}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font:14px ui-monospace,monospace;color:#95ebc9;letter-spacing:.07em}
+h1{font:normal clamp(36px,7vw,60px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:.55em 0}
+p{color:#c5d8d8;margin:1.1em 0}strong{color:#f7f5e7}footer{margin-top:1.7em;font-size:.84em;color:#c5d8d8}
+a{display:inline-block;background:#95ebc9;color:#092727;font-weight:650;padding:14px 22px;text-decoration:none;border-radius:8px;font-size:1.1em}
+a:hover,a:focus-visible{background:white}a:focus-visible{outline:3px solid #95ebc9;outline-offset:4px}
+#sEntryRules{margin:0 0 12px;padding:0 14px;border:1px solid #31555f;border-radius:10px;background:#102a34;color:#d5e5e7;font:15px/1.43 system-ui,sans-serif}
+#sEntryRules>summary{color:#95ebd5;font-weight:600;padding:10px 0;cursor:pointer}
+#sEntryRules>ol{display:flex;flex-wrap:wrap;gap:5px 34px;margin:0 0 8px;padding-left:20px}
+#sEntryRules li::marker{color:#95ebd5;font-weight:600}
+#sEntryRules strong{color:#fff3d8}
+#sEntryRules>p{font:inherit;color:#c7dbdf;max-width:none;margin:5px 0 9px}
+@media(max-width:980px){#sEntryRules>ol{display:grid;grid-template-columns:1fr}}
+@media(max-width:550px){#sEntryRules{padding:0 10px;font-size:14px}}
+@media(max-width:550px){#sEntryRules>summary,#sSimplePlay>summary{padding:6px 0}#sEntryRules>ol{gap:2px}#sEntryRules{line-height:1.33;margin-bottom:6px}#sEntryRules>p{margin:4px 0 6px}#sSimplePlay{font-size:14px}#sSimplePlay>details{padding:0 8px}#sSimplePlay>details>summary{padding:6px 0}}
+#sSimplePlay{color:#d5e5e7;font:15px/1.45 system-ui,sans-serif;margin:0 0 12px;border-block:1px solid #31555f;padding:1px 0}
+#sSimplePlay summary{color:#95ebd5;cursor:pointer;font-weight:600;padding:9px 3px}
+#sSimplePlay>summary{color:#ffda99}
+#sSimplePlay p{font:inherit;max-width:78ch;margin:6px 0 10px;color:#d5e5e7}
+#sSimplePlay ol{padding-left:24px;margin:10px 0 16px}
+#sSimplePlay li{margin:5px 0}
+#sSimplePlay strong,#sSimplePlay b,#sSimplePlay li::marker{color:#fff3d8}
+#sSimplePlay>details{border-top:1px solid #31555f;padding:1px 12px;color:inherit;font:inherit}
+#sSimplePlay>details[open]{background:#102a34;padding-bottom:9px}
+#sSimplePlay details details{font:inherit;border-left:2px solid #487c7b;padding:0 12px;margin:4px 0}
+#sSimplePlay details details summary{font-weight:500;padding:6px 0}
+#sSimplePlay .sLights{display:flex;max-width:400px;margin:8px 0 14px}
+#sSimplePlay .sLights span{display:grid;place-items:center;height:88px;background:#051421;flex:1}
+#sSimplePlay .sLights span+span{background:#fff4d8}
+#sSimplePlay .sLights span:before{content:"";width:34px;height:34px;border-radius:50%;background:#e98b39}
+</style>
+<main>
+<header><span>THE SPACE / S</span><span>ТЕНЬ · 1379</span></header>
+<h1>Игра в простые</h1>
+<details id="sEntryRules" open>
+<summary>Правила входа · Мы в тени. Мы за простых.</summary>
+<ol>
+<li><strong>Войди.</strong> Скажи «Я здесь».</li>
+<li><strong>Сделай ход.</strong> Покажи, что заметил.</li>
+<li><strong>Услышь другого.</strong> Найдите общее.</li>
+</ol>
+<p>В 1379 объясняем сложное простыми словами. Если непонятно, пробуем ещё проще. Подсказываем только по просьбе.</p>
+<p><strong>Выигрыш — ничья.</strong> Оба поняли друг друга. Оба остались свободны. Выйти можно в любой момент.</p>
+</details>
+<details id="sSimplePlay" open>
+<summary>Мы держим всё вместе — простое и сложное.</summary>
+<details name="sSimpleTurn" open><summary>01　Числа　·　1 3 7 9</summary>
+<p>Какие из чисел 1, 3, 7 и 9 простые?</p>
+<p><b>Сложнее.</b> В ряду простых чисел 2, 3, 5, … кто четвёртый? А пятый?</p>
+<details><summary>Подсказка</summary><p>У простого числа ровно два положительных делителя. У единицы всего один.</p></details>
+<details><summary>Открыть ответ</summary><p>Из четырёх подходят 3 и 7. Девять делится ещё и на 3. Ряд продолжают 7 и 11. А если собрать все четыре цифры вместе, получится составное число. 1379 = 7 × 197.</p></details>
+</details>
+<details name="sSimpleTurn"><summary>02　Цвета　·　Два огонька</summary>
+<div class="sLights" role="img" aria-label="Два круглых огонька на тёмном и светлом фоне"><span></span><span></span></div>
+<p>Какой огонёк кажется ярче? Можно сказать «одинаковые».</p>
+<p><b>Сложнее.</b> Как проверить, отличается ли цвет самих огоньков?</p>
+<details><summary>Подсказка</summary><p>Закрой фон листом с двумя маленькими отверстиями.</p></details>
+<details><summary>Открыть ответ</summary><p>Оба огонька одного цвета. Различается фон. А что увидел ты?</p></details>
+</details>
+<details name="sSimpleTurn"><summary>03　Ноты　·　Один звук на двоих</summary>
+<p>Спой одну ноту. Пусть второй подхватит её.</p>
+<p><b>Сложнее.</b> Как одной нотой задать вопрос и ответить на него, сохранив высоту?</p>
+<details><summary>Подсказка</summary><p>Попробуйте изменить только длительность.</p></details>
+<details><summary>Открыть один ответ</summary><p>Два коротких звука. Пауза. Один долгий в ответ. Теперь поменяйтесь ролями.</p></details>
+</details>
+<details name="sSimpleTurn"><summary>04　Вирусы　·　Что передаётся?</summary>
+<p>Кто-то засмеялся, и ты тоже. Что вы подхватили друг у друга?</p>
+<p><b>Сложнее.</b> Где заканчивается сравнение заразительного смеха с вирусом?</p>
+<details><summary>Подсказка</summary><p>Ты можешь рассмеяться даже над старой записью.</p></details>
+<details><summary>Открыть один ответ</summary><p>Передалось настроение. «Заразительный» здесь образ. Для смеха достаточно услышать другого человека.</p></details>
+</details>
+<details name="sSimpleTurn"><summary>05　Клетки　·　Одна линия</summary>
+<p>Нарисуй замкнутую линию. Покажи, где внутри и где снаружи.</p>
+<p><b>Сложнее.</b> Как на рисунке показать, что граница живой клетки и разделяет, и связывает?</p>
+<details><summary>Подсказка</summary><p>Что можно показать стрелкой?</p></details>
+<details><summary>Открыть один ответ</summary><p>Нарисуй стрелку внутрь и стрелку наружу. Мембрана отделяет клетку от среды, а через неё идёт обмен.</p></details>
+</details>
+<details name="sSimpleTurn"><summary>06　Простейшие　·　Сколько нас?</summary>
+<p>Обыкновенная амёба — одна клетка. Сколько здесь организмов?</p>
+<p><b>Сложнее.</b> Как одна клетка может быть целым миром?</p>
+<details><summary>Подсказка</summary><p>Вспомни, что умеет делать амёба.</p></details>
+<details><summary>Открыть один ответ</summary><p>Один организм. Та же клетка движется, питается и реагирует на окружение. Теперь ваш ход. Что ещё бывает одновременно частью и целым?</p></details>
+</details>
+<details><summary>Как играть · Три пути</summary>
+<p>Мы — Тень. Мы жаждем света, который хочет спрятаться в тени. Мы — парадокс. Мы — Шут. Мы — карта «Мир».</p>
+<p>Тайна и Свет играют за белых, чёрных и золотых. А мы выбираем путь в каждом ходе.</p>
+<ol start="3">
+<li><strong>Попробуй сам.</strong> Выбери вопрос и скажи, что заметил.</li>
+<li><strong>Позови Гостя.</strong> Четвёртым может стать любой. Спроси «Хочешь подсказку или ответ?» Можно отказаться.</li>
+<li><strong>Придумайте вместе.</strong> Поменяйтесь ролями. Из ответа сделайте новый вопрос.</li>
+</ol>
+</details>
+</details>
+<footer><a target="_top" href="../index.html#games" lang="en">Все игры S</a></footer>
+</main>
+</html>

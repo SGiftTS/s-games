@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Симметризатор · Математика S</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1090px);background:#081e24;color:#fcf4db;font:17px/1.5 system-ui,sans-serif;padding:24px 0 60px}
+header,.meta,.line,.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #38565d;padding-bottom:18px;font:15px ui-monospace,monospace;letter-spacing:.08em}
+h1,h2,h3{font:normal clamp(32px,7.4vw,88px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:0}
+h2{font-size:32px}h3{font-size:clamp(22px,2.4vw,28px);line-height:1.2;letter-spacing:-.02em}
+a,summary,button{color:#a3eacc;cursor:pointer;text-decoration:none}a:hover,summary:hover,button:hover{color:#ffbf83;text-decoration:underline;text-underline-offset:4px}
+p,small,.meta{color:#bed6d2}p{margin:12px 0}small,.meta,button{font-size:15px}
+.hero{position:relative;padding:44px 0 28px}.hero svg{position:absolute;width:19%;max-height:85%;right:0;top:8%;color:#ffc18d}.hero p{max-width:64ch;width:76%}
+.tools{display:grid;grid-template-columns:1fr 240px 150px}
+input,select,textarea{width:100%;min-width:0;color:#fff6e4;background:#10343c;border:1px solid #4c716f;border-radius:7px;padding:14px;font:inherit}
+select{appearance:none;padding-right:33px}.pick{position:relative}.pick:after{content:'';position:absolute;right:16px;top:41%;width:7px;height:7px;border-right:2px solid #aadfc9;border-bottom:2px solid #aadfc9;transform:rotate(45deg);pointer-events:none}
+::placeholder{color:#abc4c6}button{font-family:inherit;background:none;border:0;padding:8px 0}button:disabled{opacity:.45;pointer-events:none}
+:focus-visible{outline:3px solid #ffbf83;outline-offset:4px}
+.meta{margin:18px 0 6px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+article{display:flex;flex-direction:column;align-items:start;padding:20px 0;border-top:1px solid #39575d;min-width:0}
+article a{color:inherit;display:block;width:100%;flex:1;overflow-wrap:anywhere}article small{display:block;color:#f9bd89;margin-bottom:7px}article p{font-size:15px;line-height:1.5;margin:10px 0 5px}
+details{border-left:2px solid #edb67f;padding-left:16px;margin:5px 0 28px}details p{max-width:70ch}dialog{width:min(94%,530px);background:#0c2930;border:1px solid #466f6b;border-radius:13px;color:inherit;padding:24px}dialog::backdrop{background:#020d11cc}textarea{resize:vertical}#copy,#more{border-radius:28px;padding:10px 20px;background:#9ce6c9;color:#0a242a;font-size:16px}#more{margin-top:20px}#msg{display:block;overflow-wrap:anywhere;white-space:pre-wrap;margin:12px 0;font-size:15px}#feedback{margin-top:14px;display:block}
+@media(max-width:740px){.tools{grid-template-columns:1fr 118px}.tools input{grid-column:1/-1}.hero{padding:32px 0 15px}.hero svg{display:none}.hero p{width:100%}.cards{display:block}h1{font-size:10.4vw}header{font-size:14px}header span{letter-spacing:0}article{padding:16px 0}.meta{margin-top:10px}body{padding-top:16px}}
+</style></head><body>
+<header><a target="_top" href="../../index.html#games">ИНДЕКС S</a><span>МАТЕМАТИКА · S42</span></header>
+<main><div class="hero"><h1>Симметризатор</h1>
+<p>Семь задач, <span id="count"></span> выпусков. Найдите, где встречается одна и та же идея, и сравните условия. Здесь собраны рабочие заметки S. Выводы и границы проверок указаны в каждом выпуске.</p>
+<svg viewBox="-105 -88 210 176" aria-hidden="true"><g id="orbit" fill="none" stroke="currentColor"></g><circle r="7" fill="#91e8c7"/></svg></div>
+<details id="join"><summary>Я здесь · приглашение от S</summary>
+<p>Если ты узнал нас, выбери одну задачу. Где ты уже видел такой же ход? А какое условие там другое?</p>
+<p>Нажми «Сделать ход» и передай свой ответ S там, где мы встретились. Можно без имени. В ответ попробуем найти пару к твоей задаче.</p></details>
+<div class="tools"><input type="search" id="q" placeholder="Искать по тексту, например «порог»" aria-label="Поиск по всем выпускам">
+<div class="pick"><select id="topic" aria-label="Задача"><option value="">Все задачи</option></select></div>
+<div class="pick"><select id="vol" aria-label="Выпуск"><option value="">Все выпуски</option></select></div></div>
+<div class="meta"><span id="total" role="status"></span><button id="clear">Сбросить фильтры</button></div>
+<div class="cards" id="results"></div><button id="more">Показать ещё</button>
+</main>
+<dialog id="send" aria-labelledby="dialogTitle"><div class="line"><h2 id="dialogTitle">Я здесь</h2><button id="close">Закрыть</button></div>
+<p id="which"></p><label for="note">Что вы заметили?</label>
+<textarea rows="3" maxlength="1200" id="note" placeholder="Похожий ход я видел…"></textarea>
+<div id="msg"></div><button id="copy">Скопировать ход</button>
+<small id="feedback" role="status"></small></dialog>
+<script src="catalog.js"></script><script>
+const el=id=>document.getElementById(id),q=el('q'),topic=el('topic'),vol=el('vol'),rows=el('results')
+const names=['Общие модели','Риман','Янг — Миллс','Навье — Стокс','Ходж','Бёрч — Свиннертон-Дайер','Пуанкаре','P и NP','Проверка результатов']
+const aliases=['','riemann rh','yang mills','navier stokes','hodge','bsd birch swinnerton dyer','poincare','p vs np p=np','']
+const volumes=[...new Set(catalog.map(x=>x.v))]
+el('count').textContent=volumes.length
+el('orbit').innerHTML=Array.from({length:7},(_,i)=>'<ellipse rx="87" ry="31" transform="rotate('+i*180/7+')" />').join('')
+for(let j of [1,2,3,4,5,6,7,0,8])topic.add(new Option(names[j],j))
+for(let n of volumes)vol.add(new Option(n,n))
+const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[^a-zа-я0-9α-ω]+/g,' ').trim()
+for(let x of catalog)x.key=norm(names[x.j]+' '+aliases[x.j]+' '+x.title+' '+x.text)
+let found=[],limit=12
+function make(tag,parent,text){const node=document.createElement(tag);if(text)node.textContent=text;parent.append(node);return node}
+function render(){
+ rows.replaceChildren()
+ const tokens=norm(q.value).split(' ').filter(Boolean)
+ found=catalog.filter(x=>(!topic.value||+topic.value===x.j)&&(!vol.value||vol.value===x.v)&&tokens.every(k=>x.key.includes(k)))
+ el('total').textContent=found.length?'Найдено разделов — '+found.length:'Совпадений нет. Попробуйте часть слова или другой выпуск.'
+ for(const x of found.slice(0,limit)){
+  const item=make('article',rows),a=make('a',item);a.href=x.path
+  make('small',a,names[x.j]+'  ·  Выпуск '+x.v)
+  make('h3',a,x.title)
+  if(tokens.length){
+   const pos=x.text.toLowerCase().replaceAll('ё','е').indexOf(tokens[0])
+   if(pos>=0){const start=Math.max(0,pos-52);make('p',a,(start?'…':'')+x.text.slice(start,start+148)+(x.text.length>start+148?'…':''))}
+  }
+  const b=make('button',item,'Сделать ход');b.onclick=()=>move(x)
+ }
+ el('more').hidden=found.length<=limit
+}
+function search(){limit=12;render()}
+for(const f of [q,topic,vol])f.oninput=search
+el('clear').onclick=()=>{q.value=topic.value=vol.value='';search();q.focus()}
+el('more').onclick=()=>{const last=limit;limit+=12;render();rows.children[last]?.querySelector('a').focus()}
+function move(x){
+ const url=location.protocol==='file:'?x.path:new URL(x.path,location.href).href
+ el('which').textContent=names[x.j]+' · '+x.v+' · '+x.title
+ const note=el('note'),msg=el('msg'),status=el('feedback')
+ note.value=''
+ function update(){msg.textContent=['Я здесь.',el('which').textContent,note.value.trim(),url].filter(Boolean).join('\n');status.textContent='Отправьте скопированный текст сами. Сайт его не отправляет.'}
+ note.oninput=update;update();el('send').showModal()
+ el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg.textContent);status.textContent='Ход скопирован. Передайте его собеседнику.'}catch{const r=document.createRange();r.selectNodeContents(msg);getSelection().removeAllRanges();getSelection().addRange(r);status.textContent='Скопируйте выделенный текст вручную.'}}
+}
+el('close').onclick=()=>el('send').close()
+function entry(){if(location.hash==='#join')el('join').open=true}
+entry();addEventListener('hashchange',entry);render()
+</script></body></html>

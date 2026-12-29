@@ -1,0 +1,28 @@
+{
+  "frame_states": 2187,
+  "RH": {
+    "toy_convolutions": 30,
+    "boundary_cases": 1080
+  },
+  "schur_cases": 50,
+  "NS_jets": 96,
+  "Hodge_E4": {
+    "divisors": 16,
+    "pairs": 136,
+    "ranks": [
+      1,
+      16,
+      36,
+      16,
+      1
+    ]
+  },
+  "coordinate_compositions": 285,
+  "cycle_ranks": [
+    15,
+    36,
+    2,
+    1
+  ],
+  "discrete_functions": 16
+}

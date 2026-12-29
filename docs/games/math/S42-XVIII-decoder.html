@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S42 · Семнадцать вершин</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#142f32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:30px 3%}header{display:flex;justify-content:space-between;border-top:3px solid #125c59;padding-top:12px;font-size:13px;letter-spacing:.08em}
+h1,h2{font:normal 2.3em/1.15 Georgia,serif;margin:.65em 0 .32em}h2{font-size:1.55em}a{color:#00655f}p{margin:.45em 0 1em;max-width:75ch}
+button,input{font:inherit;color:inherit;border:1px solid #c3cfcb;border-radius:7px;background:white}button{padding:.6em .9em;font-weight:550;font-size:.9rem;cursor:pointer}button:hover{background:#daf0e9}
+:focus-visible{outline:3px solid #07827b;outline-offset:2px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:30px}
+.sheet{overflow:auto}table{width:100%;border-spacing:5px;min-width:465px;table-layout:fixed}
+th{font-size:14px;font-weight:600;color:#476761}th:first-child{width:24px}
+td{text-align:center;font-variant-numeric:tabular-nums;background:#e9ede7;color:#52716e;height:42px;border-radius:7px;overflow:hidden;font-size:14px}
+input{width:100%;height:100%;padding:2px;text-align:center;font-weight:600;color:#153d39;border-color:#afc8c2}
+td:has(input){background:transparent}td.diag{background:#d1e5da;font-weight:600;font-size:17px;color:#13534b}input.bad{color:#962e13;background:#fff1e2;border:2px solid #c25935}
+.panel{padding:20px 24px;background:#153e3e;color:#fbfff9;border-radius:14px}.panel h2{margin-top:0}
+#vals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px 12px}
+#vals div{border-top:1px solid #49706e;font-size:13px;color:#a8cbbe;padding-top:6px}b{display:block;color:#fff;font-size:22px;overflow-wrap:anywhere}
+#status{color:#a4f5cd;font-weight:600;margin-top:22px}#status.warn{color:#ffd5a8}
+#diff{max-height:310px;overflow:auto;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+small{display:block;color:#486864;font-size:14px;margin:.9em 0}
+details{border-top:1px solid #b3c9c3;padding:15px 0;margin-top:25px}summary{cursor:pointer}
+@media(max-width:1360px){.layout{grid-template-columns:1fr;gap:10px}h1{font-size:1.9em}main{padding:18px 4%}nav{margin:14px 0}table{min-width:396px;border-spacing:3px}td{height:38px}}
+#vals{grid-template-columns:repeat(5,minmax(0,1fr))}#diff{white-space:pre-line}.sheet table{min-width:725px}button.on{background:#155857;color:white}#laver{margin:42px 0;border-top:2px solid #165757;padding-top:20px}#num{width:130px;height:36px}#slider{accent-color:#15776a;height:32px}#sums{font-size:18px;font-weight:600;color:#065851}#exp{min-height:3em}#laver td{color:#203835}#laver td:nth-child(4){background:#cde5d8}#laver td:last-child{background:#f0dfc8}header{gap:10px;flex-wrap:wrap}
+.layout>section{min-width:0}#mat input{min-width:0}#diff{max-height:310px}#laver .sheet table{min-width:705px}#divs td:nth-child(4){background:#e9ede7}#divs td:nth-child(5){background:#cde5d8}
+@media(max-width:700px){#mat th:first-child{position:sticky;left:0;background:#f5f5ee}#mat input{font-size:16px}#vals b{font-size:18px}}
+.layout{align-items:start}#triples{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:9px}
+#triples label{font-size:13px;text-align:center;color:#43655b}#triples input{display:block;height:36px;margin-top:4px}
+#diff{font-size:14px;line-height:1.55;max-height:460px}#balance{border-top:2px solid #03564e;margin-top:3em;padding-top:1em}
+#graph{background:#fff;border-radius:12px;width:100%;display:block}.line{display:flex;gap:1.5em;flex-wrap:wrap;font-weight:600}
+.line span{border-bottom:3px solid #106456;padding:6px 0}.line span:nth-child(2){border-color:#bd6432}
+#exp{min-height:3em}.panel small{color:#cfe5dc}.drop{color:#738b84;background:#efefe8}#mode{color:#087163}
+@media(max-width:560px){#vals{grid-template-columns:repeat(4,minmax(0,1fr))}#triples{grid-template-columns:repeat(3,1fr)}}
+#math{display:grid;grid-template-columns:repeat(auto-fit,minmax(164px,1fr));gap:9px;margin:14px 0}.tile{padding:12px 15px;background:#e0eee6;border-radius:9px;font-size:14px}.tile b{color:#14564f;font-size:19px}.tile:last-child{background:#f1e5ce}.tile:last-child b{color:#80502b}#graph{margin-top:14px}.mathhint{font-size:14px;color:#386159}#mat{min-width:728px}#mat td{overflow-wrap:anywhere}#laver label{display:block;font-weight:600}#laver button{font-size:14px}#graph text{fill:#41605a;font:16px system-ui}#laver nav{margin:10px 0}#laver p{max-width:92ch}#laver h2{font-size:2em}.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-weight:600}.legend span{border-bottom:3px solid #057064}.legend span+span{border-color:#c86430}#laver .tile b{font-variant-numeric:tabular-nums}#result{font-weight:600;color:#0c5149}#graph{border:1px solid #ccdad4;margin-bottom:14px}#scale{font-variant-numeric:tabular-nums}
+</style></head><body><div style="margin:auto;width:94%;max-width:1190px;padding:15px 0;font:16px system-ui"><a href="index.html" style="color:#136456">Симметризатор · Поиск по задачам</a></div><main>
+<header><strong>S42 / XVIII</strong><a href="#laver">Проверка знака ↓</a><a href="S42-XVIII.html#s0">Открыть доказательство</a></header>
+<h1>Семнадцать вершин · 136 измерений</h1>
+<p>Выберите опыт и изменяйте белые ячейки. Диагональ показывает восстановленные координаты, нижняя половина таблицы — их суммы. Круговые соседи в смешанной схеме пропущены. Их заменяют тройки под таблицей.</p>
+<nav><button data-n="1">Восемь подмен</button><button data-n="0">Чистый ряд</button><button data-n="2">Только пары</button><button data-n="3">Девятая ошибка</button><button data-n="4">Восемь версий</button><button data-n="5">Предельный шум</button></nav>
+<strong id="mode"></strong><p id="exp"></p>
+<div class="layout"><section><div class="sheet"><table aria-label="Пары и восстановленные вершины" id="mat"></table></div>
+<h2 id="tt">Тройки со сдвигами 2 и 5</h2><div id="triples"></div>
+<small>Оранжевые ячейки расходятся с расчётом. Допустимы десятичные дроби. Вершины пронумерованы от 1 до 17. При наличии шума точный список может быть пустым.</small></section>
+<section class="panel" aria-live="polite"><h2 id="title"></h2><div id="vals"></div><p id="status"></p><div id="diff"></div>
+<small>В смешанной схеме показана медиана 17 оценок. При превышении лимита в восемь ошибок она может не совпасть ни с одной версией. В режиме пар на диагонали стоит первая из найденных версий.</small></section></div>
+
+<section id="laver">
+<header><strong>СОХРАНЕНИЕ ЗНАКА / КОНТРПРИМЕР</strong><a href="S42-XVIII.html#s1">Порог и доказательство</a></header>
+<h2>Когда среднее скрывает отрицательные значения</h2>
+<p>В §1 показано, как усреднение меняет вклад одной частоты. Здесь можно проверить это на модели F(u) = 1 + 0,1 exp(u/4) cos(10u). При нулевой ширине линии совпадают. Увеличьте ширину и следите за пересечениями нуля.</p>
+<nav><button data-a="0">Без усреднения</button><button data-a="50">Половина порога</button><button data-a="100">На пороге</button><button data-a="160">Выше порога</button></nav>
+<label>Доля порога a / a* = <output id="scale"></output><input type="range" min="0" max="200" value="100" step="1" id="slider"></label>
+<div class="legend"><span>Гауссово среднее</span><span>Исходная функция</span></div>
+<svg id="graph" role="img" viewBox="0 0 960 332" aria-label="Исходная функция и среднее при u от 0 до 14"></svg>
+<div id="math" aria-live="polite"></div><p id="result"></p>
+<small>Частота выбрана для примера. Её связи с нулями дзета-функции не предполагается. В этой модели a* = 4/1599. График ограничен отрезком 0 ≤ u ≤ 14. Утверждения о всём хвосте следуют из явной формулы §1.7.</small>
+</section></main><script>
+const $=s=>document.getElementById(s),V=Array.from({length:17},(_,i)=>i);
+const P=V.flatMap(i=>V.filter(j=>j>i).map(j=>[i,j])),T=V.map(i=>[i,(i+2)%17,(i+5)%17]);
+const F=P.filter(([i,j])=>j-i!==1&&j-i!==16).concat(T);
+const keys=F.map(t=>[...t].sort((a,b)=>a-b).join('_'));
+const table=[4,5,6,7,8,9,10,11,13,14,1,3,16,2];
+const plans=V.map(i=>{
+ const idx=(...v)=>keys.indexOf(v.map(x=>(i+x)%17).sort((a,b)=>a-b).join('_')),rows=[];
+ for(const [a,b] of [[2,5],[12,14],[3,15]]){
+  let z=[[idx(0,a,b),3n],[idx(a,b),-3n]];rows.push(z)
+ }
+ table.forEach((k,r)=>{const j=r+2;rows.push([[idx(0,j),3n],[idx(k,k+2,k+5),1n],...[0,2,5].map(t=>[idx(j,k+t),-1n])])});
+ return rows
+});
+const cmp=(a,b)=>a<b?-1:a>b?1:0;
+const sum=(x,f)=>f.reduce((s,i)=>s+x[i],typeof x[0]==='bigint'?0n:0);
+const encode=(x,forms)=>forms.map(f=>sum(x,f));
+const votes=y=>plans.map(R=>R.map(row=>row.reduce((s,[q,a])=>s+y[q]*a,0n)).sort(cmp));
+const groups=V.map(i=>F.map((f,q)=>Math.max(...f)===i?q:-1).filter(q=>q>=0));
+function mixed(y){
+ const rows=votes(y),x=rows.map(v=>v[8]),L=[];
+ const options=rows.map(v=>[...new Set(v.filter((t,k)=>v[k+1]===t))]);
+ function visit(cur,diff){
+  let i=cur.length;if(i===17){L.push({x:cur,diff});return}
+  for(const a of options[i]){
+   const w=cur.concat(a),d=diff.concat(groups[i].filter(q=>sum(w,F[q])!==3n*y[q]));
+   if(d.length<=15)visit(w,d)
+  }
+ }
+ visit([],[]);L.sort((a,b)=>a.diff.length-b.diff.length);
+ return {x,L,den:3n}
+}
+const pidx=V.map(()=>[]);P.forEach(([i,j],q)=>pidx[i][j]=pidx[j][i]=q);
+function pairOnly(y){
+ const out=new Map(),e=(i,j)=>y[pidx[i][j]];
+ for(const i of V){
+  const a=P.filter(f=>!f.includes(i)).map(([j,k])=>e(i,j)+e(i,k)-e(j,k)).sort(cmp)[59];
+  const x=V.map(j=>i===j?a:2n*e(i,j)-a),diff=P.map((f,q)=>sum(x,f)===2n*y[q]?-1:q).filter(q=>q>=0);
+  if(diff.length<=8)out.set(x.join('_'),{x,diff})
+ }
+ const L=[...out.values()].sort((a,b)=>a.diff.length-b.diff.length);
+ return {x:L.length?L[0].x:null,L,den:2n}
+}
+let forms,ins,mode;
+const name=f=>f.map(i=>i+1).join(' + '),id=(i,j)=>'r'+i+'_'+j;
+const field=q=>'<input inputmode="decimal" maxlength="35" id="y'+q+'" aria-label="Сумма '+name(forms[q])+'">';
+function draw(){
+ $('mat').innerHTML='<tr><th></th>'+V.map(j=>'<th>'+(j+1)+'</th>').join('')+'</tr>'+V.map(i=>'<tr><th>'+(i+1)+'</th>'+V.map(j=>{
+ if(i>=j)return '<td class="'+(i===j?'diag':'')+'" id="'+id(i,j)+'"></td>';
+ const q=forms.findIndex(f=>f.length===2&&f[0]===i&&f[1]===j);
+ return q<0?'<td class="drop">·</td>':'<td>'+field(q)+'</td>'
+ }).join('')+'</tr>').join('');
+ $('tt').textContent=forms===P?'':'Тройки со сдвигами 2 и 5';
+ $('triples').innerHTML=forms===P?'':T.map((f,k)=>'<label>'+name(f)+field(k+119)+'</label>').join('');
+ ins=forms.map((_,q)=>$('y'+q));ins.forEach(t=>t.addEventListener('input',()=>{
+  $('exp').textContent='Собственные данные. Оранжевым отмечены несовпадения с числами на диагонали.';
+  document.querySelectorAll('button[data-n]').forEach(b=>b.className='');compute()
+ }))
+}
+function fmt(n,d,g){
+ if(g===3n&&n%3n!==0n)return String(n)+'/'+String(3n*10n**BigInt(d));
+ let k=g===2n?n*5n:n/g,p=d+(g===2n?1:0);
+ let s=(k<0n?-k:k).toString().padStart(p+1,'0');
+ return (k<0n?'−':'')+(p?(s.slice(0,-p)+','+s.slice(-p)).replace(/0+$/,'').replace(/,$/,''):s)
+}
+function compute(){
+ const raw=ins.map(t=>t.value.trim().replace(',','.').replace('−','-'));
+ ins.forEach(t=>t.className='');$('status').className='warn';$('vals').innerHTML='';$('diff').textContent='';
+ for(let i of V)for(let j=0;j<=i;j++)$(id(i,j)).textContent='·';
+ if(raw.some(s=>!/^[-+]?\d+(\.\d+)?$/.test(s))){$('status').textContent='Заполните все 136 сумм числами.';return}
+ const d=Math.max(...raw.map(s=>(s.split('.')[1]||'').length));
+ const y=raw.map(s=>{let [a,b='']=s.split('.');return BigInt(a+b.padEnd(d,'0'))});
+ const {x,L,den}=forms===P?pairOnly(y):mixed(y),show=t=>fmt(t,d,den);
+ if(x){
+  $('vals').innerHTML=x.map((t,i)=>'<div>x'+(i+1)+'<b>'+show(t)+'</b></div>').join('');
+  for(let i of V)for(let j=0;j<=i;j++)$(id(i,j)).textContent=show(i===j?x[i]:x[i]+x[j]);
+  forms.forEach((f,q)=>{if(sum(x,f)!==den*y[q])ins[q].className='bad'})
+ }
+ const size=L.filter(z=>z.diff.length<=8).length;
+ $('status').textContent=size===1?'При лимите 8 найдена одна версия.':size===2?'При лимите 8 возможны две версии.':'Нет версии с восемью ошибками или меньше.';
+ if(size===1)$('status').className='';
+ $('diff').textContent=(forms===P?'Все версии до 8 ошибок':'Все версии до 15 ошибок')+' · '+L.length+'\n\n'+L.map(({x:w,diff},i)=>
+ '№ '+(i+1)+'   '+w.map(show).join('  ·  ')+'\nРасхождений '+diff.length+'\n'+diff.map(q=>name(forms[q])+'    '+show(den*y[q])+' → '+show(sum(w,forms[q]))).join('\n')).join('\n\n')
+}
+function load(n){
+ mode=n;forms=n===2?P:F;draw();
+ $('mode').textContent=n===2?'136 пар':'119 пар и 17 троек';
+ $('title').textContent=n===2?'Первая версия':'Медианы 17 оценок';
+ const x=[0,0,0,1,1,1,0,1,1,0,1,0,0,0,0,0,0],y=encode(x,forms),star=forms.map((f,q)=>f.includes(0)?q:-1).filter(q=>q>=0);
+ if(n===1)[0,1,2,3,4,14,15,16].forEach((k,i)=>y[star[k]]+=[4,-7,3,2,-3,9,4,-6][i]);
+ if(n===2||n===3){y.fill(0);star.slice(0,n===2?8:9).forEach(q=>y[q]=1)}
+ if(n===4){y.fill(0);star.forEach((q,k)=>y[q]=Math.min(7,Math.floor(k/2)))}
+ if(n===5){const z=encode([7,1,-4,...Array(14).fill(1)],F);let i=0;z.forEach((a,q)=>y[q]=Math.abs(a)<=3?0:(i++<8?a:-a))}
+
+ $('exp').textContent=['Семнадцать рангов из §5. Шесть единиц, остальные нули.','Пять пар и три тройки через вершину 1 изменены. Девять исправных вычислений сохраняют её значение.','Восемь из шестнадцати лучей показывают единицу. Ровно две версии с восемью расхождениями.','Исходный ряд нулевой. Девять подмен делают другую версию ближе. Сравните две строки списка.','Семь значений встречаются на звезде дважды, восьмое трижды. В радиусе 15 есть восемь ответов.','При ε = 3 и восьми подменах допустимы первые координаты 7 и −7. Медиана 0 находится посередине.'][n];
+ document.querySelectorAll('button[data-n]').forEach(t=>t.className=Number(t.dataset.n)===n?'on':'');
+ ins.forEach((t,i)=>t.value=String(y[i]));compute()
+}
+document.querySelectorAll('button[data-n]').forEach(t=>t.addEventListener('click',()=>load(+t.dataset.n)));
+
+load(1);
+function toy(u,r){return 1+0.1*Math.exp((1-r)*u/4)*Math.cos((10+20*r/1599)*u)}
+const fixed=x=>x.toFixed(4).replace('.',',');
+function paint(){
+ const r=Number($('slider').value)/100;
+ $('scale').textContent=r.toFixed(2).replace('.',',');
+ document.querySelectorAll('button[data-a]').forEach(el=>el.className=+el.dataset.a===r*100?'on':'');
+ let out='';const x=u=>50+886*u/14,y=v=>201-34*v;
+ for(let k=-2;k<=4;k++){
+  out+='<path stroke="'+(k?'#dce6df':'#42675e')+'" stroke-width="'+(k?1:2)+'" d="M50 '+y(k)+'H936"/><text x="33" y="'+(y(k)+5)+'" text-anchor="end">'+k+'</text>'
+ }
+ for(let k=0;k<=14;k+=2)out+='<text x="'+x(k)+'" y="311" text-anchor="middle">'+k+'</text>';
+ for(const [v,c,w] of [[0,'#c86430',3.6],[r,'#057064',2.5]]){
+  let points=[];for(let k=0;k<=1680;k++){const u=k/120;points.push(x(u).toFixed(2)+','+y(toy(u,v)).toFixed(2))}
+  out+='<polyline points="'+points.join(' ')+'" stroke="'+c+'" fill="none" stroke-width="'+w+'"/>'
+ }
+ $('graph').innerHTML=out;
+ const u=41*Math.PI/10;
+ $('math').innerHTML=[['Коэффициент a',(r*4/1599).toFixed(7).replace('.',',')],['Показатель роста',fixed((1-r)/4)],['F при u = 4,1π',fixed(toy(u,0))],['Среднее там же',fixed(toy(u,r))]].map(([t,q])=>'<div class="tile">'+t+'<b>'+q+'</b></div>').join('');
+ $('result').textContent=r>=1?'Среднее всюду выше нуля при u ≥ 0. Исходная функция всё ещё меняет знак.':'Показатель положителен. Среднее станет отрицательным в некоторых точках, даже если на этом отрезке это ещё не видно.'
+}
+$('slider').value='100';$('slider').addEventListener('input',paint);
+document.querySelectorAll('button[data-a]').forEach(t=>t.addEventListener('click',()=>{$('slider').value=t.dataset.a;paint()}));paint();
+</script></body></html>

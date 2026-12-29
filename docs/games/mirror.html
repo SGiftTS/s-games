@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>Зеркало · Индекс S</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 16px;width:min(100%,660px);background:#081f25;color:#fff3d9;font:17px/1.45 system-ui}header,.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#a3e5ce;text-underline-offset:5px}h1{font:normal clamp(42px,8vw,70px)/1 Georgia;margin:32px 0 10px;letter-spacing:-.04em}p{margin:14px 0;color:#c7e0d9}button,input{font:inherit;border:none;color:inherit}button{background:#20434b;border-radius:8px;padding:11px 15px;cursor:pointer}button:hover{filter:brightness(1.3)}:focus-visible{outline:3px solid #fff;outline-offset:2px}#grid{display:grid;grid-template-columns:repeat(4,1fr) 4% repeat(4,1fr);gap:clamp(4px,1vw,9px);margin:24px auto;position:relative}#grid:after{position:absolute;content:"";background:#b5c3ae;top:0;bottom:0;left:calc(50% - 1px);width:2px}#grid>*{padding:0;aspect-ratio:1;background:#18383f;border-radius:18%}#grid>*:nth-child(8n+5){grid-column:6}#grid .lit{background:#ffb47b;border-radius:50%}#grid button.lit,#share{background:#93ebc8;color:#07232b}#grid button{border:1px solid #51817e;touch-action:manipulation}#status{min-height:3em;color:#ffce90}input{width:100%;padding:8px;color:#081f25}footer{margin-top:24px;padding-top:16px;border-top:1px solid #395458;font-size:15px}small{color:#9dcfc1} @media(max-width:480px){button{padding:10px;font-size:15px}body{font-size:16px}}
+</style>
+<header><a target="_top" href="../index.html#games">Индекс S</a><small>Игра на двоих или для себя</small></header>
+<h1>Зеркало</h1><p id="hint"></p>
+<div id="grid" aria-label="Узор из пяти рядов"></div>
+<div class="bar"><button id="edit">Свой узор</button><button id="next">Новый узор</button><button id="share">Скопировать ссылку</button></div>
+<p id="status" role="status"></p><input hidden id="link" aria-label="Ссылка на узор" readonly>
+<div id="whole" hidden><p>Я — ты. А ты — это я.</p><a href="harmony.html">Гармония · прочитать целиком</a></div><details style="margin:14px 0"><summary style="cursor:pointer;color:#a3e5ce">Позвать другого игрока</summary>
+<p>Скопируйте приглашение в чат. Полученный рисунок вставьте ниже.</p>
+<textarea style="font:16px/1.4 system-ui;width:100%;padding:10px" readonly rows="6" onclick="this.select()" aria-label="Приглашение">Сыграем в «Зеркало»? Нарисуй левую половину узора. Дай пять строк по четыре символа, где # — свет, а точка — пустота. Я отражу правую половину. Тема — танец кругов. Пришли только узор.</textarea>
+<textarea id="reply" aria-label="Узор второго игрока" style="font:18px/1.15 monospace;width:100%;padding:10px" rows="5" placeholder="..##&#10;.#..&#10;#...&#10;.#..&#10;..##"></textarea>
+<button id="receive">Принять узор</button><p id="note" role="status"></p></details><footer>Поменяйтесь ролями. Отправьте другому игроку свой рисунок и попросите придумать ответ.<p><a href="S.html">Дальше · Игра в простые</a></p></footer>
+<script>
+const $=id=>document.getElementById(id)
+let design=false, right=0, left=0
+const encoded=()=>left.toString(16).padStart(5,'0')
+function report(){
+ $('whole').hidden=design||left!==right
+ $('status').textContent=design?'Рисуйте слева. Когда закончите, передайте ссылку или ход.':left===right?'Совпало! Теперь ваш ход. Придумайте узор для другого игрока.':'До совпадения осталось клеток: '+(left^right).toString(2).replaceAll('0','').length+'.'
+}
+function paint(){
+ $('grid').replaceChildren()
+ $('edit').textContent=design?'Передать ход':'Свой узор'
+ $('hint').textContent=design?'Включайте и выключайте клетки слева от оси.':'Зажгите справа отражение узора. Повторное нажатие гасит клетку.'
+ $('link').hidden=true
+ for(let y=0;y<5;y++)for(let x=0;x<8;x++){
+   const L=x<4, bit=1<<(y*4+(L?x:7-x)), active=L===design
+   const cell=document.createElement(active?'button':'div')
+   function update(){
+     let on=!!((L?left:right)&bit)
+     cell.classList.toggle('lit',on)
+     cell.setAttribute('aria-label',(L?'Слева':'Справа')+', ряд '+(y+1)+', столбец '+(x%4+1)+(on?', горит':', погашено'))
+     if(active)cell.setAttribute('aria-pressed',on)
+     else cell.setAttribute('role','img')
+   }
+   if(active)cell.onclick=()=>{if(L)left^=bit;else right^=bit;update();report();$('link').hidden=true}
+   update();$('grid').append(cell)
+ }
+ report()
+}
+function load(){left=/^#[a-f0-9]{5}$/i.test(location.hash)?parseInt(location.hash.slice(1),16)||0x6c8c6:0x6c8c6;right=0;design=false;paint()}
+function record(){try{history.replaceState(null,'','#'+encoded())}catch{}}
+$('edit').onclick=()=>{if(design&&!left){$('status').textContent='Включите хотя бы одну клетку.';return} design=!design;right=0;if(design)left=0;else record();paint()}
+$('next').onclick=()=>{left=1+Math.floor(Math.random()*1048575);right=0;design=false;record();paint()}
+$('share').onclick=async()=>{
+ if(!left){$('status').textContent='Включите хотя бы одну клетку.';return}
+ let url=(location.protocol==='file:'?'mirror.html':location.href.split('#')[0])+'#'+encoded()
+ try{await navigator.clipboard.writeText(url);$('status').textContent='Ссылка на узор скопирована. У другого игрока правая половина будет пустой.'}
+ catch{$('link').hidden=false;$('link').value=url;$('link').select();$('status').textContent='Скопируйте ссылку на узор из поля ниже.'}
+}
+$('receive').onclick=()=>{
+ let rows=$('reply').value.trim().split(/\r?\n/).map(s=>s.trim()).filter(s=>/^[.#]{4}$/.test(s))
+ if(rows.length!==5||!rows.join('').includes('#')){$('note').textContent='Нужно пять рядов по четыре знака. Зажгите хотя бы одну клетку знаком #.';return}
+ left=rows.join('').split('').reduce((n,c,i)=>c==='#'?n|(1<<i):n,0)
+ right=0;design=false;record();paint();$('note').textContent='Узор принят.';$('grid').scrollIntoView({block:'center'})
+}
+addEventListener('hashchange',load);load()
+</script></html>

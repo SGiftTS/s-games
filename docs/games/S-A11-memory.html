@@ -1,0 +1,69 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Где два бита?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a29;color:#fbf3df;font:16px/1.5 system-ui,sans-serif;--m:#74e5cc;--g:#ffcc83;--v:#d6b3ff;--l:#344d61}main{max-width:1100px;margin:auto;padding:24px clamp(12px,4vw,48px)}
+h1,h2{font:normal clamp(30px,4vw,46px)/1.15 Georgia,serif;margin:9px 0 14px}h2{font-size:24px}p{color:#b4c7d6;margin:8px 0}b{color:#fbf3df}small{color:var(--m);letter-spacing:.07em}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--l);border-radius:8px;background:#102a3d;padding:8px 13px}button[aria-pressed=true]{border-color:var(--g);color:var(--g);background:#3d322b}button:hover,button:focus-visible{outline:2px solid var(--m)}
+.flex{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.head{justify-content:space-between;align-items:center}.box{padding:15px 18px;border:1px solid var(--l);border-radius:12px;background:#0d2232}
+#table{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;gap:5px;align-items:center;font-variant-numeric:tabular-nums}#table span{font-size:14px;color:#bdd0df}#table div{background:#183547;padding:10px 0;border-radius:6px;font-size:21px}#table .entry{background:none;color:var(--v)}#table .lost{background:#4a362f;color:#ffd2a1}#table .safe{background:#174742;color:var(--m)}
+#rate,#counts{color:var(--m)}#inv{color:var(--g)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:18px 0;border-top:1px solid var(--l);margin-top:22px}
+details{border-top:1px solid var(--l);padding:13px 0}summary{cursor:pointer}
+code{color:var(--m)}#decode{font-size:19px}
+@media(max-width:700px){.pair{grid-template-columns:1fr;gap:0}#table div{font-size:15px}#table span{font-size:11px}#table{gap:3px}.box{padding:10px 6px}button{font-size:14px;padding:7px 10px}}
+</style>
+<main><small>S　 /　 A₉ → A₁₀ → A₁₁</small>
+<h1>Где остаются два бита?</h1>
+<p>Выбери одну из четырёх точек общей грани. Четыре строки ниже ведут к ней из разных блоков. Сравни, на каком шаге их пути становятся неразличимыми.</p>
+<div class="flex head"><div class="flex" id="targets"></div><b id="rate"></b></div>
+<div id="modes" class="flex"></div>
+<p id="rule"></p>
+<div class="box">
+<div id="table"></div>
+<p id="counts"></p><p id="inv"></p></div>
+<div class="pair"><div>
+<h2>Обратный ход по одному числу</h2><p>Выбери одно конечное значение. Декодер получает только это число и выбранное правило. Начальную строку он не получает.</p>
+<div id="numbers" class="flex"></div><div id="decode" aria-live="polite"></div>
+</div><div><h2>Как читать схему</h2>
+<p>Первый столбец показывает исходную точку A₉. На шаге 0 берём точку с тем же порядковым номером в периоде выбранного этажа. Персиковые клетки означают совпадения на данном шаге.</p><p>Возврат на A₉ задаётся формулой <code>1 + ((z − 1) mod 512)</code>. Она даёт тот же путь во всех режимах, включая обратимый вариант.</p></div></div>
+<details open><summary>Что изменено в обратимом варианте</summary>
+<p>В A₁₁ над точкой 512 находятся четыре адреса — 512, 1024, 1536, 2048. Их таблица умножения совпадает с таблицей границы A₉ после замены меток. Одного этого совпадения недостаточно для обратимости.</p>
+<p>В новом правиле ставим четырём концам блоков A₁₁ (240, 1792, 2032, 2048) в соответствие эти четыре адреса по порядку. На границе сначала подставляем соответствующий адрес, затем умножаем справа на 498. Для значений из нижней грани 498, 508, 510, 512 используем операцию A₉. В остальных случаях берём исходную операцию A₁₁.</p>
+<p>На четырёх шагах из выбранных стартов меняются ровно три перехода. Из 240 идём в 1010, из 1792 — в 1522, из 510 — в 512. Эти изменения выбраны явно. Память между ходами — одно число из 2048 возможных, без отдельной метки.</p>
+</details>
+<details><summary>Почему одно увеличение таблицы не гарантирует возврат</summary>
+<p>Обычное умножение справа на 498 даёт одинаковый результат для 240 и 496 при любом выборе их представителей на A₁₀ и A₁₁. Все представители правого множителя тоже проверены. На A₁₀ это всегда 1010. На A₁₁ это всегда 2034.</p>
+<p>Равенство четырёх правых умножений на 498 одному левому умножению на 496 установлено на периоде A₉. На A₁₀ два способа расходятся. Для стартов с проекциями 2, 242, 258, 498 левое умножение на 496 даёт 498, 1010, 498, 1010. Четыре правых хода дают 1010, 1010, 1010, 498.</p>
+</details></main>
+<script>
+const C=[2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512],paths=[[[2, 12, 14, 240, 498], [12, 14, 240, 498, 508], [14, 240, 498, 508, 510], [240, 498, 508, 510, 512], [242, 252, 254, 256, 498], [252, 254, 256, 498, 508], [254, 256, 498, 508, 510], [256, 498, 508, 510, 512], [258, 268, 270, 496, 498], [268, 270, 496, 498, 508], [270, 496, 498, 508, 510], [496, 498, 508, 510, 512], [498, 508, 510, 512, 498], [508, 510, 512, 498, 508], [510, 512, 498, 508, 510], [512, 498, 508, 510, 512]], [[2, 12, 14, 240, 1010], [12, 14, 240, 1010, 1020], [14, 240, 1010, 1020, 1022], [240, 1010, 1020, 1022, 1024], [242, 252, 254, 768, 1010], [252, 254, 768, 1010, 1020], [254, 768, 1010, 1020, 1022], [768, 1010, 1020, 1022, 1024], [770, 780, 782, 1008, 1010], [780, 782, 1008, 1010, 1020], [782, 1008, 1010, 1020, 1022], [1008, 1010, 1020, 1022, 1024], [1010, 1020, 1022, 1024, 498], [1020, 1022, 1024, 498, 508], [1022, 1024, 498, 508, 510], [1024, 498, 508, 510, 512]], [[2, 12, 14, 240, 1010], [12, 14, 240, 1010, 1020], [14, 240, 1010, 1020, 1022], [240, 1010, 1020, 1022, 1024], [242, 252, 254, 768, 1010], [252, 254, 768, 1010, 1020], [254, 768, 1010, 1020, 1022], [768, 1010, 1020, 1022, 1024], [770, 780, 782, 1008, 1010], [780, 782, 1008, 1010, 1020], [782, 1008, 1010, 1020, 1022], [1008, 1010, 1020, 1022, 1024], [1010, 1020, 1022, 1024, 1010], [1020, 1022, 1024, 1010, 1020], [1022, 1024, 1010, 1020, 1022], [1024, 1010, 1020, 1022, 1024]], [[2, 12, 14, 240, 2034], [12, 14, 240, 2034, 2044], [14, 240, 2034, 2044, 2046], [240, 2034, 2044, 2046, 2048], [242, 252, 254, 1792, 2034], [252, 254, 1792, 2034, 2044], [254, 1792, 2034, 2044, 2046], [1792, 2034, 2044, 2046, 2048], [1794, 1804, 1806, 2032, 2034], [1804, 1806, 2032, 2034, 2044], [1806, 2032, 2034, 2044, 2046], [2032, 2034, 2044, 2046, 2048], [2034, 2044, 2046, 2048, 498], [2044, 2046, 2048, 498, 508], [2046, 2048, 498, 508, 510], [2048, 498, 508, 510, 1536]], [[2, 12, 14, 240, 2034], [12, 14, 240, 2034, 2044], [14, 240, 2034, 2044, 2046], [240, 2034, 2044, 2046, 2048], [242, 252, 254, 1792, 2034], [252, 254, 1792, 2034, 2044], [254, 1792, 2034, 2044, 2046], [1792, 2034, 2044, 2046, 2048], [1794, 1804, 1806, 2032, 2034], [1804, 1806, 2032, 2034, 2044], [1806, 2032, 2034, 2044, 2046], [2032, 2034, 2044, 2046, 2048], [2034, 2044, 2046, 2048, 2034], [2044, 2046, 2048, 2034, 2044], [2046, 2048, 2034, 2044, 2046], [2048, 2034, 2044, 2046, 2048]], [[2, 12, 14, 240, 1010], [12, 14, 240, 1010, 1020], [14, 240, 1010, 1020, 1022], [240, 1010, 1020, 1022, 1024], [242, 252, 254, 1792, 1522], [252, 254, 1792, 1522, 1532], [254, 1792, 1522, 1532, 1534], [1792, 1522, 1532, 1534, 1536], [1794, 1804, 1806, 2032, 2034], [1804, 1806, 2032, 2034, 2044], [1806, 2032, 2034, 2044, 2046], [2032, 2034, 2044, 2046, 2048], [2034, 2044, 2046, 2048, 498], [2044, 2046, 2048, 498, 508], [2046, 2048, 498, 508, 510], [2048, 498, 508, 510, 512]]],$=id=>document.getElementById(id)
+const modes=['A₉','A₁₀ · 498','A₁₀ · 1010','A₁₁ · 498','A₁₁ · 2034','A₁₁ · обратимый вариант']
+let j=0,k=1
+function add(id,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).append(b)}
+function active(id,n){[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))}
+C.slice(-4).forEach((v,i)=>add('targets',v,()=>{j=i;draw()}))
+modes.forEach((m,i)=>add('modes',m,()=>{k=i;draw()}))
+function inspect(z,index){
+ active('numbers',index)
+ const y=1+(z-1)%512,layer=(z-y)/512
+ if(k===5){
+ const block=(layer+3)%4
+ $('decode').textContent=z+' → слой '+layer+' → блок '+['I','II','III','IV'][block]+' → старт '+C[4*block+C.indexOf(y)%4]
+ }else{
+ const origins=C.filter((v,i)=>paths[k][i][4]===z)
+ $('decode').textContent=z+' → '+origins.join(' или ')
+ }
+}
+function draw(){
+ active('targets',j);active('modes',k)
+ const t=paths[k],s=t.filter((v,i)=>i%4===j)
+ let counts=[0,1,2,3,4].map(q=>new Set(t.map(p=>p[q])).size)
+ $('rate').textContent='Разных итогов из 16 стартов — '+counts[4]
+ $('rule').textContent=k===5?'Новое правило использует два старших разряда A₁₁. Оно меняет переходы, сохраняя их проекцию на A₉.':k===0?'Исходное правило A₉. На каждом шаге умножаем справа на 498.':k===2||k===4?'Множитель поднимается вместе с периодом. Это тринадцатое число первой строки.':'Число 498 остаётся прежним, операция вычисляется на выбранном этаже.'
+ $('table').innerHTML=['Вход A₉','Шаг 0','Шаг 1','Шаг 2','Шаг 3','Шаг 4'].map(v=>'<span>'+v+'</span>').join('')+s.map((p,i)=>'<div class="entry">'+C[j+4*i]+'</div>'+p.map((v,q)=>'<div class="'+(s.filter(r=>r[q]===v).length>1?'lost':q===4?'safe':'')+'">'+v+'</div>').join('')).join('')
+ $('counts').textContent='Для всех 16 стартов　'+counts.join(' → ')
+ const ends=[...new Set(s.map(p=>p[4]))]
+ $('inv').textContent='Над точкой '+C[12+j]+' получено разных значений — '+ends.length+' из 4.'
+ $('numbers').replaceChildren();ends.forEach((z,i)=>add('numbers',z,()=>inspect(z,i)));inspect(ends[0],0)
+}
+draw()
+</script></html>

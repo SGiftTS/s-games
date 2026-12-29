@@ -1,0 +1,77 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Возврат 355/113</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top left,#172e43,#09192a 64%);color:#fbf3df;margin:0;font:16px/1.52 system-ui,sans-serif;--m:#75e1ce;--g:#ffcc85;--v:#cdb6ff;--line:#33495c;--d:#b7c7d6}
+main{max-width:1100px;margin:auto;padding:30px clamp(14px,4vw,46px)}small{color:var(--m);font-weight:600;letter-spacing:.1em}h1,h2{font:normal clamp(34px,4.5vw,53px)/1.12 Georgia,serif;margin:10px 0}h2{font-size:25px}p{color:var(--d);margin:8px 0}b{color:#fbf3df}button,input{font:inherit;color:inherit;background:#122b42;border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%}button{cursor:pointer}button:focus-visible,button:hover,input:focus{outline:1px solid var(--m)}input{width:100%;margin-top:6px;font-variant-numeric:tabular-nums}label{font-size:14px;color:var(--d)}.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+form{display:grid;grid-template-columns:1.25fr 1fr 1fr auto;align-items:end;gap:10px;margin:16px 0}form button{color:#092021;background:var(--m);font-size:15px}#answer{padding:18px;background:#10273b;border:1px solid var(--line);border-radius:13px;margin:16px 0}#headline{color:var(--m);font:normal 30px Georgia}#list{color:var(--g);overflow-wrap:anywhere}#prompt button{font-size:14px}
+section,details{border-top:1px solid var(--line);margin-top:20px;padding:15px 0}summary{cursor:pointer}.split{display:grid;grid-template-columns:1fr 1fr;gap:32px}.bar{height:14px;border-radius:4px;margin:5px 0 14px}svg{width:100%;display:block}svg text{font:16px system-ui;fill:var(--d);text-anchor:middle}svg .hit{fill:var(--g);font-weight:bold}.num{font-variant-numeric:tabular-nums}code{color:var(--m)}
+@media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:span 2}form button{grid-column:span 2}.split{grid-template-columns:1fr;gap:10px}#prompt button{font-size:13px;padding:7px}svg text{font-size:21px}}
+</style>
+<main><small>S　/　ВРАЩАТЕЛЬНОЕ ВРЕМЯ　/　355 ÷ 113</small>
+<h1>Сколько кругов в одном теге?</h1>
+<p>Один круг — четыре базовых такта. Встречные часы идут со скоростями 1 + 1/π и 1 − 1/π. Задай фазу произведения двух стрелок в радианах. Подходят все целые N от нуля до предела, для которых фаза 4N совпадает с показанием в пределах ошибки.</p>
+<form id="form">
+<label>Фаза тега, рад<input id="angle" value="0,000120577413" inputmode="decimal"></label>
+<label>Допуск ±, рад<input id="tol" value="0,000001" inputmode="decimal"></label>
+<label>До круга включительно<input id="cap" value="10000" inputmode="numeric"></label>
+<button>Восстановить</button></form>
+<div class="flex" id="prompt"><button>Точный отсчёт</button><button>4 знака</button><button>3 знака</button><button>До 100 000</button></div>
+<div id="answer" aria-live="polite"><div id="headline"></div><p id="list"></p><p id="error"></p><p id="limit"></p></div>
+<section><h2>Под лупой около нуля</h2>
+<p>Пять последовательных почти совпадений через каждые 355 кругов. Вверху — номер круга, внизу — фаза тега в микрорадианах. Золотом отмечены подходящие номера в выбранном диапазоне.</p>
+<svg id="zoom" viewBox="0 0 800 123" role="img" aria-label="Теги кругов от 0 до 1420 с шагом 355"></svg></section>
+<div class="split"><div><h2>Две шкалы остатка</h2>
+<p>Место встречи · <b>60,289 мкрад</b></p><div class="bar" style="width:50%;background:var(--v)"></div>
+<p>Фаза тега · <b>120,577 мкрад</b></p><div class="bar" style="width:100%;background:var(--m)"></div>
+<p>При обмене стрелок произведение сохраняется. Оно удваивает общий угол. Разность углов в конце круга равна нулю по модулю 2π.</p></div>
+<div><h2>Почему 113?</h2>
+<p>Каждый круг смещает место встречи на 2 радиана. На круге 355 общий угол достигает 710 радиан. Это 113 полных оборотов плюс <b>0,000060288707 рад</b>.</p>
+<p>По часовой стрелке пройдено 468,000009595 оборота. Навстречу — 241,999990405. Когда складываем пройденные пути, малые остатки сокращаются. В сумме углов со знаком они складываются.</p>
+<p>Если в скоростях заменить π на 355/113, после 355 кругов смещение станет целым числом оборотов. Тег совпадёт с начальным.</p></div></div>
+<details><summary>Ограничения и точность</summary>
+<p>Начальная фаза известна и равна нулю. Для одного круга <code>Z = exp(4i)</code>, для N кругов <code>Z = exp(4iN)</code>. Расстояние фаз берётся по кратчайшей дуге. В точной модели одинаковые теги для разных целых номеров означали бы рациональность π.</p>
+<p>Полная проверка ограничена выбранным числом кругов. При неограниченном времени любой ненулевой допуск рано или поздно даёт неоднозначность. Страница использует числа двойной точности до 100 000 кругов. Для малых рассогласований предусмотрен отдельный скрипт Python.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),tau=2*Math.PI
+const wrap=x=>x-tau*Math.round(x/tau)
+const fmt=(x,d=9)=>x.toFixed(d).replace('.',',')
+function find(a,e,n){
+ const hits=[];let best=Infinity,second=Infinity,k=0,m=0,sep=Infinity
+ a=wrap(a)
+ for(let i=0;i<=n;i++){
+  const p=wrap(4*i),r=Math.abs(wrap(p-a))
+  if(i)sep=Math.min(sep,Math.abs(p))
+  if(r<=e)hits.push(i)
+  if(r<best){second=best;m=k;best=r;k=i}else if(r<second){second=r;m=i}
+ }
+ return {hits,best,second,k,m,sep}
+}
+function plot(hits){
+ let s='<path d="M60 59H740" stroke="#546e87" stroke-width="2"/>'
+ for(let i=0;i<=4;i++){
+  const x=60+170*i,n=355*i,on=hits.includes(n)
+  s+='<circle cx="'+x+'" cy="59" r="'+(on?10:6)+'" fill="'+(on?'#ffcc85':'#86a4bb')+'"/><text class="'+(on?'hit':'')+'" x="'+x+'" y="29">'+n+'</text><text x="'+x+'" y="100">'+fmt(1e6*wrap(4*n),2)+'</text>'
+ }
+ $('zoom').innerHTML=s
+}
+function draw(){
+ const [a,e,n]=['angle','tol','cap'].map(k=>$(k).value.trim()===''?NaN:Number($(k).value.replace(',','.')))
+ if(!Number.isFinite(a)||Math.abs(a)>1e5||!(e>=1e-9&&e<=Math.PI)||!Number.isInteger(n)||n<1||n>100000){
+  $('headline').textContent='Проверь параметры'
+  $('list').textContent='Фаза до 100 000 рад по модулю, допуск от 0,000000001 до π, предел от 1 до 100 000.'
+  $('limit').textContent=$('error').textContent='';plot([]);return
+ }
+ const {hits,best,second,k,m,sep}=find(a,e,n)
+ $('headline').textContent=hits.length===1?'Круг № '+hits[0]:hits.length?'Возможных номеров — '+hits.length:'Совпадений нет'
+ $('list').textContent=hits.length>1?hits.slice(0,16).join('　·　')+(hits.length>16?' …':''):hits.length?'Единственный в диапазоне 0…'+n+'.':'Ближайший номер вне допуска.'
+ $('error').textContent='Ближайший круг № '+k+' · ошибка '+fmt(best,12)+' рад. Следующий № '+m+' · '+fmt(second,12)+' рад.'
+ $('limit').textContent='Чтобы во всём диапазоне гарантированно различать любые два номера, ошибка должна быть меньше половины минимального расстояния. Здесь это примерно '+fmt(sep/2*1e6,4)+' мкрад.'
+ plot(hits)
+}
+$('form').onsubmit=e=>{e.preventDefault();draw()}
+const presets=[['0,000120577413','0,000001',10000],['0,0001','0,00005',10000],['0,000','0,0005',10000],['0,000120577413','0,000025',100000]]
+;[...$('prompt').children].forEach((b,i)=>b.onclick=()=>{[$('angle').value,$('tol').value,$('cap').value]=presets[i].map(String);draw()})
+draw()
+</script></html>

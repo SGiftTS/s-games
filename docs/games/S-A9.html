@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Четыре проходки на A₉</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a29;color:#fbf3df;font:16px/1.45 system-ui,sans-serif;--m:#74e5cc;--b:#96c6ff;--v:#d6b3ff;--g:#ffcc83;--l:#344d61}
+main{max-width:1240px;margin:auto;padding:28px clamp(14px,3.8vw,48px)}small{font-weight:600;letter-spacing:.09em;color:var(--m)}h1,h2{font:normal clamp(30px,4vw,47px)/1.12 Georgia,serif;margin:9px 0 14px}h2{font-size:27px}p{color:#b4c7d6;margin:9px 0}b{color:#fbf3df}
+.pair{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,4vw,55px);align-items:start;border-top:1px solid var(--l);padding:19px 0;margin-top:13px}
+button{background:#112b3f;border:1px solid var(--l);padding:8px 13px;color:inherit;font:inherit;cursor:pointer;border-radius:9px}button:hover,button:focus-visible{outline:2px solid var(--m)}
+button[aria-pressed=true]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+#opts,#moves{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#panel{display:grid;grid-template-columns:31px repeat(4,1fr);align-items:center;gap:6px;margin:14px 0}#panel button{position:relative;padding:8px 2px;font-size:23px;font-weight:600}
+#panel button span{display:block;font-size:12px;color:#c4d2dc;font-weight:400}
+#panel button[data-row="1"]{background:#12393e;color:var(--m)}
+#panel button[data-row="2"]{background:#152f4b;color:var(--b)}
+#panel button[data-row="3"]{background:#302e48;color:var(--v)}
+#panel .upcoming:before{content:"";width:7px;height:7px;background:var(--g);position:absolute;top:7px;right:8px;border-radius:100%}
+#readout{font-size:19px;color:var(--g)}#legend{font-size:14px}svg{width:100%;height:auto;display:block;margin:20px auto 12px;max-width:600px}
+svg g{cursor:pointer}svg g:focus circle,svg g:hover circle{stroke-width:4}svg g.now circle{stroke:var(--g);stroke-width:4;fill:#584632}svg g.next circle{stroke:var(--g);stroke-dasharray:6 4}
+#info{min-height:50px;color:#fbf3df}#detail{margin:16px 0;font-size:20px;color:var(--g)}#calc{padding:12px 14px;border-radius:8px;background:#112b3f}
+#mat{overflow-x:auto}table{border-spacing:3px;width:100%;font-variant-numeric:tabular-nums;text-align:center;min-width:290px}th,td{padding:5px 1px}th{color:var(--v)}td{background:#183449;border-radius:4px}td.out{background:#49332d;color:#ffc496}
+summary{cursor:pointer}details{border-top:1px solid var(--l);padding:14px 0}
+@media(max-width:850px){.pair{grid-template-columns:1fr;gap:12px}table{font-size:13px}#panel button{font-size:20px}button{padding:7px 10px}#opts{font-size:14px}#panel{gap:5px;grid-template-columns:22px repeat(4,1fr)}}
+</style>
+<main>
+<small>S　 /　 ТАБЛИЦА ЛАВЕРА　 •　 ЭТАЖ 9</small>
+<h1>Четыре проходки до возврата</h1>
+<p>Период первой строки A₉ образует копию A₄. Внутри него ровно две копии A₃. Выбери точку или пройди по циклу, чтобы увидеть её на двух этажах.</p>
+<div class="pair"><div><h2>16 значений периода</h2>
+<div id="panel"></div>
+<p id="legend">Вверху — значение в A₉, под ним — проекция в A₅. Золотая точка отмечает место через четыре шага.</p>
+<div id="moves"><button id="one">+1</button><button id="four">+4 шага</button><button id="eight">+8</button><button id="sixteen">+16</button><button id="reset">К началу</button></div>
+<div id="readout" aria-live="polite"></div><p id="calc"></p>
+</div><div><h2>Два куба с общей гранью</h2>
+<p>Левый куб образован блоками <b style="color:var(--m)">II и IV</b>, правый — <b style="color:var(--b)">III и IV</b>. Общая грань <b style="color:var(--v)">IV</b> содержит четыре числа. Показаны рёбра каждого куба по правилу A₅.</p>
+<div id="picture"><svg xmlns="http://www.w3.org/2000/svg" width="585" height="298" viewBox="0 0 585 298"><path d="M43 123 L228 77" stroke="#74e5cc" stroke-width="2" fill="none"/><path d="M171 123 L356 77" stroke="#74e5cc" stroke-width="2" fill="none"/><path d="M171 263 L356 217" stroke="#74e5cc" stroke-width="2" fill="none"/><path d="M43 263 L228 217" stroke="#74e5cc" stroke-width="2" fill="none"/><path d="M413 31 L228 77" stroke="#96c6ff" stroke-width="2" fill="none"/><path d="M541 31 L356 77" stroke="#96c6ff" stroke-width="2" fill="none"/><path d="M541 171 L356 217" stroke="#96c6ff" stroke-width="2" fill="none"/><path d="M413 171 L228 217" stroke="#96c6ff" stroke-width="2" fill="none"/><path d="M43 123 L171 123" stroke="#74e5cc" stroke-width="3" fill="none"/><path d="M171 123 L171 263" stroke="#74e5cc" stroke-width="3" fill="none"/><path d="M171 263 L43 263" stroke="#74e5cc" stroke-width="3" fill="none"/><path d="M43 263 L43 123" stroke="#74e5cc" stroke-width="3" fill="none"/><path d="M413 31 L541 31" stroke="#96c6ff" stroke-width="3" fill="none"/><path d="M541 31 L541 171" stroke="#96c6ff" stroke-width="3" fill="none"/><path d="M541 171 L413 171" stroke="#96c6ff" stroke-width="3" fill="none"/><path d="M413 171 L413 31" stroke="#96c6ff" stroke-width="3" fill="none"/><path d="M228 217 L356 217" stroke="#d6b3ff" stroke-width="3" fill="none"/><path d="M356 217 L356 77" stroke="#d6b3ff" stroke-width="3" fill="none"/><path d="M356 77 L228 77" stroke="#d6b3ff" stroke-width="3" fill="none"/><path d="M228 77 L228 217" stroke="#d6b3ff" stroke-width="3" fill="none"/><g data-p="4"><circle cx="43" cy="123" r="25" fill="#091a29" stroke="#74e5cc" stroke-width="2"/><text x="43" y="130" fill="#74e5cc" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">242</text></g><g data-p="5"><circle cx="171" cy="123" r="25" fill="#091a29" stroke="#74e5cc" stroke-width="2"/><text x="171" y="130" fill="#74e5cc" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">252</text></g><g data-p="6"><circle cx="171" cy="263" r="25" fill="#091a29" stroke="#74e5cc" stroke-width="2"/><text x="171" y="270" fill="#74e5cc" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">254</text></g><g data-p="7"><circle cx="43" cy="263" r="25" fill="#091a29" stroke="#74e5cc" stroke-width="2"/><text x="43" y="270" fill="#74e5cc" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">256</text></g><g data-p="15"><circle cx="228" cy="77" r="25" fill="#091a29" stroke="#d6b3ff" stroke-width="2"/><text x="228" y="84" fill="#d6b3ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">512</text></g><g data-p="14"><circle cx="356" cy="77" r="25" fill="#091a29" stroke="#d6b3ff" stroke-width="2"/><text x="356" y="84" fill="#d6b3ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">510</text></g><g data-p="13"><circle cx="356" cy="217" r="25" fill="#091a29" stroke="#d6b3ff" stroke-width="2"/><text x="356" y="224" fill="#d6b3ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">508</text></g><g data-p="12"><circle cx="228" cy="217" r="25" fill="#091a29" stroke="#d6b3ff" stroke-width="2"/><text x="228" y="224" fill="#d6b3ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">498</text></g><g data-p="8"><circle cx="413" cy="31" r="25" fill="#091a29" stroke="#96c6ff" stroke-width="2"/><text x="413" y="38" fill="#96c6ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">258</text></g><g data-p="9"><circle cx="541" cy="31" r="25" fill="#091a29" stroke="#96c6ff" stroke-width="2"/><text x="541" y="38" fill="#96c6ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">268</text></g><g data-p="10"><circle cx="541" cy="171" r="25" fill="#091a29" stroke="#96c6ff" stroke-width="2"/><text x="541" y="178" fill="#96c6ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">270</text></g><g data-p="11"><circle cx="413" cy="171" r="25" fill="#091a29" stroke="#96c6ff" stroke-width="2"/><text x="413" y="178" fill="#96c6ff" font-family="Arial,sans-serif" font-size="20" font-weight="600" text-anchor="middle">496</text></g></svg></div>
+<p id="info"></p>
+<p>Каждый ход T(x) = x ⋆ 2 ведёт к следующему числу списка. Через четыре хода столбец сохраняется. Из последнего блока возвращаемся в первый.</p>
+</div></div>
+<div class="pair"><div>
+<h2>Проверка по произведениям</h2>
+<p>Выбери подмножество и проверь, какие результаты остаются внутри него. В таблице справа каждая клетка равна x ⋆ y в A₉.</p>
+<div id="opts"></div>
+<div id="detail"></div><p id="why"></p>
+</div><div id="mat"></div></div>
+<details open><summary>Почему концы четвёрок особенные</summary>
+<p><b>240 → 256 → 496 → 512 → 240.</b> На этих четырёх элементах умножить справа на 240 — то же самое, что четыре раза умножить справа на 2. На остальных двенадцати это равенство не выполняется. Эти четыре числа составляют копию A₂. С общей гранью они пересекаются только в 512.</p>
+</details>
+<details><summary>Как из операции получаются адреса и четыре направления</summary>
+<p>Обозначим период через C. Внутри C ровно две строки дают по восемь разных чисел. Два старших разряда задаются принадлежностью к 256 ⋆ C и 240 ⋆ C. Их пересечение D = 496 ⋆ C состоит из четырёх чисел. Для младших разрядов берём y = 496 ⋆ x и проверяем принадлежность y к 508 ⋆ D и 498 ⋆ D. Получаются все адреса от 0000 до 1111 в порядке обхода.</p>
+<p>На соседних шагах меняются четыре сочетания разрядов. Обозначим их H = 0001, R = 0011, S = 0111, U = 1111. Если применить каждое изменение во всех точках, как в опыте A₅, получим граф четырёхмерного куба с 32 рёбрами. Это дополнительное правило построения графа. На рисунке выше показаны отдельно две подтаблицы A₃ с их собственными рёбрами.</p>
+<p>Из начала маршрут идёт H R H S · H R H U · H R H S · H R H U. В итоге четырёхходовые переходы чередуются между RS и RU. После восьми ходов меняется только старший разряд. В проекции на A₅ остаются три младших разряда, и S и U дают одно изменение.</p></details>
+<details><summary>Как проверялась полнота</summary><p>В Aₙ от единицы умножением справа на 1 получаются подряд все элементы. Поэтому для поиска всех копий A₃ достаточно перебрать 16 возможных образов единицы, для каждого построить цепочку, проверить различность восьми элементов и все 64 произведения. Проверка относится к периоду первой строки, а не ко всем 512 элементам A₉.</p></details>
+</main>
+<script>
+const C=[2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512],M=[[12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512], [14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512], [240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512], [242, 252, 254, 256, 498, 508, 510, 512, 242, 252, 254, 256, 498, 508, 510, 512], [252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512], [254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512], [256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512], [258, 268, 270, 496, 498, 508, 510, 512, 258, 268, 270, 496, 498, 508, 510, 512], [268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512], [270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512], [496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512], [498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512], [508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512], [510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512], [512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512], [2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512]],$=id=>document.getElementById(id),A5=x=>1+(x-1)%32
+const buttons=[],tags=['I','II','III','IV'],nodes=[...document.querySelectorAll('g[data-p]')]
+let origin=0,n=0
+function add(el,text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;el.append(b);return b}
+function focusAt(i){origin=i;n=0;draw()}
+C.forEach((x,i)=>{
+ if(i%4===0){const tag=document.createElement('b');tag.textContent=tags[i/4];$('panel').append(tag)}
+ const b=add($('panel'),x,()=>focusAt(i));b.dataset.row=i>>2
+ const s=document.createElement('span');s.textContent='A₅ · '+A5(x);b.append(s);buttons.push(b)
+})
+nodes.forEach(g=>{const i=Number(g.dataset.p);g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Выбрать '+C[i]);g.onclick=()=>focusAt(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}})
+function draw(){
+ const i=(origin+n)%16,b=i>>2,k=(i+4)%16,x=C[i]
+ buttons.forEach((v,j)=>{v.setAttribute('aria-pressed',String(j===i));v.classList.toggle('upcoming',j===k)})
+ nodes.forEach(v=>{v.classList.toggle('now',Number(v.dataset.p)===i);v.classList.toggle('next',Number(v.dataset.p)===k)})
+ $('readout').textContent='Шаг '+n+'　·　A₉  '+x+'　/　A₅  '+A5(x)+(n&&n%16===0?'　·　Полный возврат':n%16===8?'　·　Возврат в A₅':'')
+ $('calc').textContent='T⁴('+x+') = '+C[k]+'　'+(C[k]===M[i][3]?'=':'≠')+'　'+x+' ⋆ 240'+(C[k]!==M[i][3]?' = '+M[i][3]:'')
+ $('info').textContent=x+' · '+['Блок I лежит вне обеих копий A₃.','Блок II входит только в левый куб.','Блок III входит только в правый куб.','Блок IV принадлежит обоим кубам.'][b]+' Через 4 шага — '+C[k]+', через 8 — '+C[(i+8)%16]+'.'
+}
+for(const [id,j] of [['one',1],['four',4],['eight',8],['sixteen',16]])$(id).onclick=()=>{n+=j;draw()}
+$('reset').onclick=()=>focusAt(0)
+const sets=[
+ ['Концы четвёрок',[3,7,11,15],'A₂','В этом порядке первый столбец произведений совпадает с переходом на четыре шага.'],
+ ['Общая грань',[12,13,14,15],'A₂','Это пересечение обеих копий A₃.'],
+ ['Левый куб',[4,5,6,7,12,13,14,15],'A₃','Все значения этой подтаблицы образуют множество 240 ⋆ C.'],
+ ['Правый куб',[8,9,10,11,12,13,14,15],'A₃','Получено как 256 ⋆ C. Это вторая половина периода.'],
+ ['Первая половина',[0,1,2,3,4,5,6,7],'','Тёплым цветом выделены 40 произведений за пределами первой половины. Порядок обхода сам по себе не гарантирует замкнутости.']]
+function show(k){
+ const [title,s,type,why]=sets[k],inside=s.map(i=>C[i]);let count=0
+ $('mat').innerHTML='<table><tr><th>⋆</th>'+inside.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+s.map(i=>'<tr><th>'+C[i]+'</th>'+s.map(j=>{const x=M[i][j],yes=inside.includes(x);count+=yes;return '<td class="'+(yes?'':'out')+'">'+x+'</td>'}).join('')+'</tr>').join('')+'</table>'
+ $('detail').textContent='Внутри '+count+' из '+s.length**2+(type?'　·　Копия '+type:'')
+ $('why').textContent=why
+ ;[...$('opts').children].forEach((v,j)=>v.setAttribute('aria-pressed',String(j===k)))
+}
+sets.forEach(([name],i)=>add($('opts'),name,()=>show(i)))
+show(0);draw()
+</script></html>

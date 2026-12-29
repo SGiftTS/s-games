@@ -1,0 +1,35 @@
+{
+  "riemann": {
+    "power_intervals": 1200,
+    "lacunary_intervals": 100
+  },
+  "ym": {
+    "positive_spectral_tests": 1000,
+    "nonuniform_limit_controls": 1000
+  },
+  "ns": {
+    "energy_inequalities": 3240,
+    "omitted_mode_over_i": [
+      "-3/20",
+      "3/10",
+      "0"
+    ]
+  },
+  "hodge": {
+    "primitive_products": 101,
+    "exceptional_degree_checks": 101
+  },
+  "bsd": {
+    "graphs": 116280,
+    "full_rank": 45615,
+    "defect_vectors": 2187,
+    "inert_factor_cases": 59
+  },
+  "pc": {
+    "signed_coherent_cycles": 87376,
+    "arithmetic_boundary_cases": 72
+  },
+  "quantifiers": {
+    "finite_nested_families": 3125
+  }
+}

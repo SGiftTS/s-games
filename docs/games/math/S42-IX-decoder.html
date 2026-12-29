@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S42 · Восемь вершин</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#142f32;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:30px 3%}header{display:flex;justify-content:space-between;border-top:3px solid #125c59;padding-top:12px;font-size:13px;letter-spacing:.08em}
+h1,h2{font:normal 2.3em/1.15 Georgia,serif;margin:.65em 0 .32em}h2{font-size:1.55em}a{color:#00655f}p{margin:.45em 0 1em;max-width:75ch}
+button,input{font:inherit;color:inherit;border:1px solid #c3cfcb;border-radius:7px;background:white}button{padding:.6em .9em;font-weight:550;font-size:.9rem;cursor:pointer}button:hover{background:#daf0e9}
+:focus-visible{outline:3px solid #07827b;outline-offset:2px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:30px}
+.sheet{overflow:auto}table{width:100%;border-spacing:5px;min-width:465px;table-layout:fixed}
+th{font-size:14px;font-weight:600;color:#476761}th:first-child{width:24px}
+td{text-align:center;font-variant-numeric:tabular-nums;background:#e9ede7;color:#52716e;height:42px;border-radius:7px;overflow:hidden;font-size:14px}
+input{width:100%;height:100%;padding:2px;text-align:center;font-weight:600;color:#153d39;border-color:#afc8c2}
+td:has(input){background:transparent}td.diag{background:#d1e5da;font-weight:600;font-size:17px;color:#13534b}input.bad{color:#962e13;background:#fff1e2;border:2px solid #c25935}
+.panel{padding:20px 24px;background:#153e3e;color:#fbfff9;border-radius:14px}.panel h2{margin-top:0}
+#vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px}
+#vals div{border-top:1px solid #49706e;font-size:13px;color:#a8cbbe;padding-top:6px}b{display:block;color:#fff;font-size:22px;overflow-wrap:anywhere}
+#status{color:#a4f5cd;font-weight:600;margin-top:22px}#status.warn{color:#ffd5a8}
+#diff{max-height:170px;overflow:auto;font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+small{display:block;color:#486864;font-size:14px;margin:.9em 0}
+details{border-top:1px solid #b3c9c3;padding:15px 0;margin-top:25px}summary{cursor:pointer}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:10px}h1{font-size:1.9em}main{padding:18px 4%}nav{margin:14px 0}table{min-width:396px;border-spacing:3px}td{height:38px}}
+</style></head><body><div style="margin:auto;width:94%;max-width:1190px;padding:15px 0;font:16px system-ui"><a href="index.html" style="color:#136456">Симметризатор · Поиск по задачам</a></div><main><header><strong>S42 / IX</strong><a href="S42-IX.html#s0">Доказательство</a></header>
+<h1>Восемь вершин из 28 сумм</h1>
+<p>Меняйте числа над диагональю. Внизу показаны суммы, вычисленные из восстановленных вершин. Каждая пара измеряется один раз.</p>
+<nav><button data-n="0">Без ошибок</button><button data-n="1">Три ошибки при вершине 1</button><button data-n="2">Три раздельные ошибки</button><button data-n="3">Четыре ошибки</button><button data-n="4">Пример с шумом</button></nav>
+<div class="layout"><section><div class="sheet"><table aria-label="Попарные суммы" id="mat"></table></div>
+<small>Белые ячейки — вход. Зелёная диагональ — оценки вершин. Оранжевый контур отмечает расхождения. Вводите целые числа или десятичные дроби.</small></section>
+<section class="panel" aria-live="polite"><h2>Оценки вершин</h2><div id="vals"></div><p id="status"></p><div id="diff"></div></section></div>
+<p id="example"></p>
+<details open><summary>Что гарантирует восстановление</summary>
+<p>При трёх произвольных ошибках и точных остальных суммах возвращаются исходные значения. При шуме до ε на остальных 25 позициях каждая оценка отличается от истины не более чем на 2,5ε. При шуме расхождения не указывают однозначно на испорченные позиции.</p>
+<p>Пример с четырьмя ошибками показывает предел проверки. В нём программа находит согласованную версию с тремя расхождениями, хотя исходные вершины были другими. По одним показаниям узнать реальное число ошибок нельзя.</p>
+<small>Расчёт выполняется локально. Десятичные числа обрабатываются как целые в общем масштабе. Никаких запросов в сеть.</small></details>
+<script>
+const $=id=>document.getElementById(id),range=[0,1,2,3,4,5,6,7],pairs=range.flatMap(i=>range.filter(j=>i<j).map(j=>[i,j]));
+const median=a=>a.sort((x,y)=>x<y?-1:x>y?1:0)[(a.length-1)/2];
+function estimate(v){
+ const y=range.map(()=>[]);pairs.forEach(([i,j],t)=>y[i][j]=y[j][i]=v[t]);
+ return range.map(i=>median(range.filter(j=>j!==i).map(j=>{
+ const ts=pairs.filter(([k,l])=>k!==i&&k!==j&&l!==i&&l!==j).map(([k,l])=>y[j][k]+y[j][l]-y[k][l]);
+ return 2n*y[i][j]-median(ts)
+ })))
+}
+const id=(i,j)=>'c'+i+j;
+$('mat').innerHTML='<tr><th></th>'+range.map(j=>'<th>'+(j+1)+'</th>').join('')+'</tr>'+range.map(i=>'<tr><th>'+(i+1)+'</th>'+range.map(j=>i<j?'<td><input inputmode="decimal" maxlength="45" aria-label="Сумма '+(i+1)+' и '+(j+1)+'" id="'+id(i,j)+'"></td>':'<td class="'+(i===j?'diag':'')+'" id="'+id(i,j)+'"></td>').join('')+'</tr>').join('');
+const ins=pairs.map(([i,j])=>$(id(i,j)));
+function compute(){
+ let raw=ins.map(t=>t.value.trim().replace(',','.').replace('−','-'));
+ ins.forEach(t=>t.className='');$('status').className='';$('diff').replaceChildren();
+ if(raw.some(s=>!/^[-+]?\d+(?:\.\d+)?$/.test(s))){
+ $('status').textContent='Заполните все 28 сумм числами.';$('vals').replaceChildren();range.forEach(i=>range.filter(j=>j<=i).forEach(j=>$(id(i,j)).textContent='·'));return}
+ const d=Math.max(...raw.map(s=>(s.split('.')[1]||'').length));
+ const v=raw.map(s=>{let [a,b='']=s.split('.');return BigInt(a+b.padEnd(d,'0'))});
+ const fmt=t=>{let s=((t<0n?-t:t)*5n).toString().padStart(d+2,'0'),b=s.slice(-d-1).replace(/0+$/,'');return (t<0n?'−':'')+s.slice(0,-d-1)+(b?','+b:'')};
+ const x=estimate(v),bad=[];
+ $('vals').innerHTML=x.map((t,i)=>'<div>x'+(i+1)+'<b>'+fmt(t)+'</b></div>').join('');
+ x.forEach((t,i)=>$(id(i,i)).textContent=fmt(t));
+ pairs.forEach(([i,j],k)=>{let z=x[i]+x[j];$(id(j,i)).textContent=fmt(z);if(z!==2n*v[k]){ins[k].className='bad';bad.push((i+1)+'–'+(j+1)+'　'+fmt(2n*v[k])+' → '+fmt(z))}});
+ $('status').textContent=bad.length<=3?'Совместимо с моделью до трёх ошибок. Расхождений '+bad.length+'.':'Точная модель не согласуется. Расхождений '+bad.length+'.';
+ if(bad.length>3)$('status').className='warn';
+ bad.forEach(v=>{const div=document.createElement('div');div.textContent=v;$('diff').append(div)})
+}
+function load(n){
+ const x=[0,0,0,1,1,1,0,1], v=pairs.map(([i,j])=>x[i]+x[j]);
+ if(n===1){v[0]+=8;v[1]-=5;v[2]+=4}
+ if(n===2){v[0]+=9;v[13]-=7;v[22]+=4}
+ if(n===3)for(let i=0;i<4;i++)v[i]+=1;
+ if(n===4){v.fill(0);v.splice(0,7,0,3,3,3,-3,-3,-3)}
+ ins.forEach((t,i)=>t.value=String(v[i]));
+ $('example').textContent=n===4?'При ε = 1 две допустимые версии первой вершины равны −2,5 и 2,5. Их середина равна нулю.':n===3?'Здесь к четырём суммам прибавили единицу. Исходное x1 было равно нулю, но оценка равна единице.':'Исходные значения примера взяты из §5 по порядку кривых 1, 2, 3, 6, 5, 7, 10, 14.';
+ compute()
+}
+ins.forEach(t=>t.addEventListener('input',()=>{$('example').textContent='';compute()}));
+document.querySelectorAll('button').forEach(t=>t.addEventListener('click',()=>load(+t.dataset.n)));
+load(1)
+</script></main></body></html>

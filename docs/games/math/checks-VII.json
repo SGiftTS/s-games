@@ -1,0 +1,265 @@
+{
+  "bsd": {
+    "bound": 4096,
+    "half_derivative_lower": "201/350",
+    "modulus": 49,
+    "primes": 562,
+    "tail_upper": "3918514514703420091755305381716030602207595919234356253400561/29496758809375000000000000000000000000000000000000000000000000"
+  },
+  "control": {
+    "common_masks": {
+      "0": 1275,
+      "1": 90
+    },
+    "distance": 5,
+    "error_patterns": 121,
+    "noise_example": [
+      "0",
+      "3",
+      "3",
+      "-3",
+      "-3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "nonzero_layers": 728,
+    "sharp_constant": "5/2"
+  },
+  "hodge": {
+    "counts": {
+      "3": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "5": [
+        0,
+        0,
+        3,
+        3,
+        0
+      ],
+      "6": [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "8": [
+        0,
+        9,
+        0,
+        0,
+        12
+      ],
+      "10": [
+        0,
+        0,
+        18,
+        18,
+        0
+      ],
+      "12": [
+        28,
+        27,
+        0,
+        0,
+        0
+      ]
+    },
+    "degree7": [
+      [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1
+      ],
+      [
+        -1,
+        1,
+        -1,
+        1,
+        -1,
+        1
+      ],
+      [
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1
+      ]
+    ],
+    "minor": 16
+  },
+  "logic": {
+    "common_projections": 62,
+    "pointwise_distance": {
+      "5": 192,
+      "6": 10,
+      "7": 15,
+      "8": 240,
+      "9": 360,
+      "10": 666,
+      "11": 300,
+      "12": 160,
+      "14": 60,
+      "15": 13
+    }
+  },
+  "ns": {
+    "jacobian_factor": 6,
+    "ordered_contributions": 2,
+    "real_modes": 6
+  },
+  "rh": {
+    "pole_normalizations": 120
+  },
+  "topology": {
+    "certificates": 52,
+    "primes": [
+      5,
+      7,
+      11,
+      13,
+      29
+    ],
+    "rows": [
+      {
+        "gluings": 200,
+        "graphs": 8,
+        "length": 10,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 240,
+        "graphs": 8,
+        "length": 11,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 784,
+        "graphs": 22,
+        "kept": 4,
+        "length": 12,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 950,
+        "graphs": 23,
+        "kept": 4,
+        "length": 13,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 2103,
+        "graphs": 44,
+        "kept": 4,
+        "length": 14,
+        "normalized_pairs": 1
+      },
+      {
+        "gluings": 2374,
+        "graphs": 44,
+        "kept": 20,
+        "length": 15,
+        "normalized_pairs": 3
+      },
+      {
+        "gluings": 4477,
+        "graphs": 73,
+        "length": 16,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 5040,
+        "graphs": 74,
+        "length": 17,
+        "normalized_pairs": 0
+      },
+      {
+        "gluings": 8395,
+        "graphs": 110,
+        "kept": 16,
+        "length": 18,
+        "normalized_pairs": 3
+      },
+      {
+        "gluings": 9194,
+        "graphs": 110,
+        "kept": 8,
+        "length": 19,
+        "normalized_pairs": 2
+      },
+      {
+        "gluings": 14473,
+        "graphs": 156,
+        "kept": 30,
+        "length": 20,
+        "normalized_pairs": 9
+      },
+      {
+        "gluings": 15806,
+        "graphs": 157,
+        "kept": 16,
+        "length": 21,
+        "normalized_pairs": 5
+      },
+      {
+        "gluings": 23242,
+        "graphs": 210,
+        "kept": 16,
+        "length": 22,
+        "normalized_pairs": 4
+      },
+      {
+        "gluings": 25004,
+        "graphs": 210,
+        "kept": 62,
+        "length": 23,
+        "normalized_pairs": 21
+      },
+      {
+        "gluings": 35790,
+        "graphs": 275,
+        "kept": 8,
+        "length": 24,
+        "normalized_pairs": 2
+      }
+    ]
+  },
+  "ym": {
+    "covariance_leading": "1/1024",
+    "matching_moments": 6,
+    "side_faces": 4
+  }
+}

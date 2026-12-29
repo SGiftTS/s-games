@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Бесконечный Тайный Санта · S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f2e6;color:#173e37;font:16px/1.5 system-ui,sans-serif;--spruce:#0b3934;--green:#14574b;--berry:#ad352a;--gold:#ffe0a1}button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:1px solid #bcc5b7;border-radius:2em;font-size:14px;font-weight:600;background:transparent;padding:10px 17px;min-height:43px}button:hover{background:#dce8db}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e09033;outline-offset:3px}.primary{background:var(--green);color:white;border-color:transparent}.primary:hover{background:#0b3e36}.red{background:var(--berry);color:white;border-color:transparent}.red:hover{background:#8a281e}h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 42px/1.09 Georgia,serif;text-wrap:balance;overflow-wrap:anywhere}.wrap{width:min(1140px,91%);margin:auto}.sky{color:#fff7de;background:radial-gradient(ellipse at 70% 100%,#205c53,transparent 64%),#092f2e;position:relative;overflow:hidden}header,.row,nav,.tools,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{padding:16px 0;border-bottom:1px solid #ffffff30;font-size:14px}header b{font:bold italic 26px Georgia;color:var(--gold);margin-right:12px}.sky button{border-color:#ffffff59}.sky button:hover{background:#ffffff1a}.sky .gold{background:var(--gold);border-color:transparent;color:#143b35}.sky .gold:hover{background:#ffeed1}.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;padding:40px 0 50px;gap:12px}.kicker{color:var(--berry);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.sky .kicker{color:var(--gold)}h1{font-size:clamp(44px,5.6vw,82px);line-height:1.04;letter-spacing:-.045em;margin:10px 0 18px}.lead{color:#d9e9da;max-width:450px;font-size:17px}.actions{justify-content:start;margin-top:24px}.hero button{font-size:15px;padding:13px 21px}.art{display:block;width:100%;height:auto}main{padding:34px 0 20px}.tools{margin-bottom:22px}.tools h2{font-size:34px}.small,small{font-size:14px;color:#50695f}.small{margin-top:6px}nav{justify-content:start;gap:5px}nav button{border-color:transparent}nav .on{border-color:var(--green);background:#e5ebdc}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}article{position:relative;display:flex;flex-direction:column;align-items:start;background:#fffdf6;border:1px solid #dfddcc;border-radius:17px;padding:22px;overflow-wrap:anywhere;box-shadow:0 3px 0 #143b3506}
+article .row{width:100%;align-items:center}article h3{font-size:27px;margin:13px 0 9px}article p{font-size:15px}.wish{border-top:1px dashed #c9cdbc;padding:15px 0 20px;margin-top:17px;width:100%}.wish b{display:block;font-size:12px;margin-bottom:5px;color:var(--berry);letter-spacing:.06em;text-transform:uppercase}.bottom{margin-top:auto}.stamp{width:42px;height:46px;display:grid;place-items:center;background:#e7ebda;outline:1px dashed #729080;outline-offset:-5px;border-radius:5px;color:#195046;font:25px Georgia;transform:rotate(6deg)}article:nth-child(3n+2) .stamp{background:#f6e2d7;outline-color:#c47d66;color:var(--berry);transform:rotate(-6deg)}.muted{color:#4e655c}.label{color:var(--green);font-size:14px;font-weight:600;max-width:75%}.tag{color:#8e301f;font-size:13px;letter-spacing:.03em}.strip{border-bottom:1px solid #ccd4c5;padding:12px 0 22px;margin-bottom:24px}.strip p{max-width:720px}footer{border-top:1px solid #c8d1c2;margin:36px 0 15px;padding-top:18px}dialog{background:#fffaf0;color:inherit;padding:0;border:none;border-radius:20px;width:min(520px,94%);max-height:90dvh;box-shadow:0 24px 100px #0004}dialog::backdrop{background:#041d1acd}#sheet{padding:25px}dialog h2{font-size:34px;margin:6px 0 18px}dialog h3{font-size:24px;margin:14px 0 6px}dialog p{margin:9px 0;overflow-wrap:anywhere}dialog .close{padding:0;width:39px;min-height:39px;font-size:22px}.paper{background:#f3ebd4;border:1px solid #e2d6b8;padding:17px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:21px/1.45 Georgia,serif;margin:16px 0}.paper svg{display:block;width:100%;max-height:195px;margin-top:10px}.paper button{margin:10px 5px 0 0;font:600 14px system-ui}.letter{margin:19px auto;display:block;width:140px}.wide{width:100%;margin-top:10px}.danger{color:var(--berry)}form label{display:block;margin-top:12px;font-size:14px;font-weight:600}input,textarea,select{display:block;width:100%;padding:10px 12px;line-height:1.4;border-radius:9px;border:1px solid #98a99d;background:#fffef8;font-weight:400;margin-top:4px}textarea{resize:vertical;min-height:74px}details{margin:15px 0}summary{font-weight:600}li{margin-bottom:10px}.plain{padding:5px 7px;border:none;text-decoration:underline;text-underline-offset:3px}.empty{grid-column:1/-1;padding:22px 0}#warn:not(:empty){padding:12px;background:#ffe9bb;color:#633520;text-align:center}.night{background:#123e39;color:#ffedbd;padding:16px;border-radius:12px}.note{border-left:3px solid #ab382d;padding-left:13px;margin:18px 0}.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.big{font-size:18px}#history{max-width:280px}.tight{justify-content:start}.num{font-variant-numeric:tabular-nums}#artbox{position:relative}.hide{display:none}
+@media(max-width:940px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr .86fr}.hero button{padding:11px 13px}}
+@media(max-width:680px){.grid,.hero{grid-template-columns:1fr}.hero{padding:26px 0 10px}.art{max-height:200px}.tools h2{font-size:29px}h1{font-size:clamp(40px,10.9vw,60px)}.lead{font-size:16px}.hero .actions{margin-top:17px}#sheet{padding:18px}.wrap{width:91%}header button,nav button{font-size:13px;padding:9px 10px}header{gap:7px}.grid{gap:12px}article{padding:18px}.tools{gap:14px}main{padding-top:22px}}
+</style>
+<div id="warn" role="status"></div>
+<div class="sky"><div class="wrap"><header><span><b>S</b> Игры Двора</span><div class="row"><button onclick="rules()">Как играть</button><button onclick="edit()">+ Участвовать</button></div></header>
+<div class="hero"><div><div class="kicker" id="phase"></div><h1>Бесконечный<br>Тайный Санта</h1>
+<p class="lead">Сегодня дарим друг другу маленькие игры. Ко дню рождения помогаем исполнить желание любимого проекта.</p>
+<div class="actions" id="main"></div></div>
+<div id="artbox"><svg class="art" viewBox="0 0 560 322" role="img" aria-label="Две снежные тропы образуют знак бесконечности. Звёзды обозначают участников.">
+<defs>
+<path id="star" d="M0 -10 Q1 -1 9 0 Q1 1 0 10 Q-1 1 -9 0 Q-1 -1 0 -10Z"/>
+<g id="fir"><path fill="#0a302e" d="M0 -80L-14 -47H-9L-22 -23H-14L-29 0H29L14 -23H22L9 -47H14Z"/><path fill="#b9d7c7" d="M0 -80L-14 -47L0 -58L13 -47ZM-8 -45L-22 -23L-9 -29L1 -38L14 -31L0 -43Z"/></g>
+<g id="house"><path fill="#bf5540" d="M-30 0V-31L0 -56L30 -31V0Z"/><path fill="#fff4d7" d="M-39 -29L0 -65L39 -29H27L0 -51L-28 -29Z"/><path fill="#ffdc90" d="M-20 -24H-8V-12H-20ZM6 -24H18V0H6ZM-4 -40H4V-32H-4Z"/></g>
+<radialGradient id="light"><stop stop-color="#fff4b9" stop-opacity=".32"/><stop offset="1" stop-color="#ffdc94" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="snow"></g><circle cx="469" cy="45" r="42" fill="url(#light)"/><path fill="#ffe2a3" d="M470 25A22 22 0 1 0 492 55A24 24 0 0 1 470 25"/>
+<path d="M18 278Q133 182 258 246T542 238Q400 350 18 278" fill="#6f9d91"/>
+<path d="M12 283Q74 232 211 269T544 252Q304 367 12 283" fill="#c8e0d4"/>
+<use href="#fir" transform="translate(66 271) scale(.53)"/><use href="#fir" transform="translate(105 267) scale(.94)"/>
+<use href="#house" transform="translate(169 269) scale(.8)"/><use href="#house" transform="translate(229 281) scale(.53)"/>
+<use href="#fir" transform="translate(360 276) scale(.5)"/><use href="#house" transform="translate(421 271) scale(.62)"/><use href="#fir" transform="translate(473 261) scale(.91)"/><use href="#fir" transform="translate(505 260) scale(.42)"/>
+<path d="M10 282Q102 239 215 275T551 245Q326 365 10 282" fill="#eaf2e4"/>
+<path d="M170 270Q220 274 184 283T295 309" fill="none" stroke="#9fc3b8" stroke-width="4" stroke-dasharray="4 7"/>
+<path id="trail" d="M280 133 C181 17 64 28 64 133 S181 249 280 133 S496 17 496 133 S379 249 280 133" stroke="#ffe0a1" stroke-width="2" fill="none" stroke-dasharray="3 6"/>
+<g id="lights"></g><g transform="translate(281 135) rotate(-9)"><circle r="92" fill="url(#light)"/>
+<rect x="-51" y="-33" width="102" height="66" rx="4" fill="#eed6a8"/><path d="M-51 31L0 -11L51 31Z" fill="#ffebc3"/><path d="M-51 -32 L-6 5Q0 10 6 5L51 -32Z" fill="#fff6df"/><circle r="15" fill="#b4392b"/><use href="#star" fill="#ffdf8f"/></g>
+</svg></div></div></div></div>
+<input id="later" type="file" accept=".json" hidden style="display:none"><main class="wrap"><div class="tools"><div><h2 id="heading">Письма под ёлкой</h2><p class="small" id="stats"></p></div><nav id="nav"></nav></div><div id="bar"></div><div class="grid" id="cards"></div>
+<footer><div class="row"><span class="small" id="storage"></span><div class="row"><button onclick="welcome()">Подарок от Доски</button><button onclick="backup()">Скачать партию</button><button onclick="$('file').click()">Загрузить</button><input type="file" accept=".json" id="file" hidden style="display:none"></div></div><p class="small">Один экран на всех. Конверты открываются по очереди, на доверии. Чужие письма и файл партии можно прочитать на этом устройстве.</p></footer>
+</main><dialog id="dlg" aria-labelledby="topic"><div id="sheet"></div></dialog>
+<script>
+'use strict';
+const seed=[{"id": 1, "day": "", "name": "Ива", "away": false, "project": "Мост", "why": "Хочу играть вместе", "wish": "Придумай, как перейти речку", "gift": "Построй мост из ладоней."}, {"id": 2, "day": "", "name": "Лис", "away": false, "project": "Нора", "why": "Хочу играть вместе", "wish": "Нарисуй вход в нору", "gift": "Загадай слово и покажи его жестами."}, {"id": 3, "day": "", "name": "Тучка", "away": false, "project": "Дождик", "why": "Хочу играть вместе", "wish": "Как звучит дождь?", "gift": "Постучи пальцами по столу. Повтори ритм друга."}, {"id": 4, "day": "", "name": "Кот", "away": false, "project": "Остров", "why": "Хочу играть вместе", "wish": "Посади мне сад", "gift": "Найди рядом три зелёные вещи."}], extras={};
+const $=id=>document.getElementById(id),key='islands.santa1',esc=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const button=(text,fn,css='')=>'<button class="'+css+'" onclick="'+fn+'">'+esc(text)+'</button>';
+const icons=['✧','❄','✳','☾','✹','✦','❅','✴'];
+const blank=()=>({v:1,people:seed.map(x=>({...x})),rounds:[],order:[],steps:[],serial:20,version:0});
+function shuffled(items){
+ let list=items.slice()
+ for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1)); [list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+function draw(state){
+ const people=state.people.filter(p=>!p.away),ids=people.map(p=>p.id),n=ids.length;
+ if(n<2)return;
+ const changed=ids.length!==state.order.length||ids.some(id=>!state.order.includes(id));
+ if(changed||!state.steps.length){
+   state.order=shuffled(ids);state.steps=[];
+   for(let k of shuffled(Array.from({length:Math.floor((n-1)/2)},(_,i)=>i+1))){
+     if(Math.random()<.5)k=n-k;
+     state.steps.push(k,n-k)
+   }
+   if(n%2===0)state.steps.push(n/2)
+ }
+ const shift=state.steps.shift(),order=state.order;
+ const r={number:state.rounds.length+1,people:people.map(p=>({...p})),links:order.map((id,i)=>({from:id,to:order[(i+shift)%n],seen:false,open:false,promise:'',delivery:'',done:false}))};
+ state.rounds.push(r);return r
+}
+function valid(s){
+ const str=x=>typeof x==='string'&&x.length<=4000,person=p=>p&&Number.isSafeInteger(p.id)&&p.id>=1&&[p.name,p.project,p.wish,p.gift].every(t=>str(t)&&t.trim())&&str(p.why)&&str(p.day)&&typeof p.away==='boolean';
+ const group=a=>Array.isArray(a)&&a.every(person)&&new Set(a.map(p=>p.id)).size===a.length;
+ const perm=(a,b)=>Array.isArray(a)&&a.length===b.length&&new Set(a).size===a.length&&a.every(x=>b.includes(x));
+ return s?.v===1&&Number.isSafeInteger(s.version)&&Number.isSafeInteger(s.serial)&&group(s.people)&&s.people.every(p=>p.id<s.serial)&&Array.isArray(s.rounds)&&Array.isArray(s.order)&&s.order.every(x=>Number.isSafeInteger(x))&&Array.isArray(s.steps)&&s.steps.every(k=>Number.isInteger(k)&&k>0&&k<s.order.length)&&new Set(s.order).size===s.order.length&&s.rounds.every((r,i)=>{
+ if(r.number!==i+1||!group(r.people)||!Array.isArray(r.links))return false;
+ let ids=r.people.map(p=>p.id);
+ return ids.length>=2&&['from','to'].every(k=>perm(r.links.map(l=>l[k]),ids))&&r.links.every(l=>l.from!==l.to&&str(l.promise)&&str(l.delivery)&&[l.seen,l.open,l.done].every(b=>typeof b==='boolean'))})
+}
+let state=blank(),mode=0,round=-1,local=true;
+try{let s=localStorage.getItem(key);if(s){let a=JSON.parse(s);if(!valid(a))throw Error();state=a;for(let c of seed)if(!state.people.some(p=>p.id===c.id))state.people.push({...c})}}catch{local=false;$('warn').textContent='Автосохранение недоступно. Скачай партию перед выходом.'}
+function save(){
+ if(!local)return;
+ try{let now=JSON.parse(localStorage.getItem(key)||'null');if(now&&now.version!==state.version){local=false;throw Error()}
+ state.version++;localStorage.setItem(key,JSON.stringify(state))}
+ catch{local=false;$('warn').textContent='Автосохранение остановлено. Скачай свою копию. Проверь, не открыта ли другая вкладка.'}
+}
+const modal=(label,title,html)=>{let d=$('dlg');$('sheet').innerHTML='<div class="row"><span class="kicker">'+esc(label)+'</span>'+button('×','closeBox()','close').replace('<button','<button aria-label="Закрыть"')+'</div><h2 id="topic">'+esc(title)+'</h2>'+html;if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('.close').focus()};
+function closeBox(){$('dlg').close();$('sheet').replaceChildren()}
+$('dlg').addEventListener('cancel',()=>{$('sheet').replaceChildren()});
+function rules(){modal('S · Правила','Один дарит, один получает','<ol><li>Каждый приносит свой любимый проект, одно желание к его дню рождения и небольшой готовый подарок на сегодня. В первый круг уже приглашены ветки S. Можно добавить себя или собрать свою компанию.</li><li>Раздайте письма и передавайте устройство по очереди. Открой свой конверт. В нём подарок для тебя и проект, которому помогаешь ты. Договорённость добровольная.</li><li>Исполни желание или предложи маленькую часть. Впиши результат в конверт. Получатель сам отмечает, подошёл ли подарок.</li><li>Следующий круг меняет направление. Затем меняются соседи. При неизменном составе каждый подарит каждому по разу за серию из N − 1 кругов. Если участников чётное число, в последнем круге дарят друг другу попарно.</li></ol><p>Письма можно менять перед новым кругом. Пауза исключает игрока из будущих раздач. Начатые круги остаются в истории. Дата проекта по желанию, напоминаний нет.</p><p class="small">Тайна действует до открытия ответного круга. Для двух игроков адресат очевиден. Устройство общее, здесь нет паролей. Партия не отправляется по сети.</p>'+button('Понятно','closeBox()','wide primary'))}
+function paint(){
+ let active=state.people.filter(p=>!p.away),r=state.rounds[round],N=state.rounds.length;
+ $('phase').textContent=N?'Круг '+N+'  ·  '+(state.steps.length?'в игре '+state.rounds.at(-1).people.length:'серия замкнулась'):'Первый круг  ·  сбор писем';
+ $('main').innerHTML=button(N?'Мой конверт':'Раздать подарки',N?'switchMode(1)':'askDraw()','gold')+button(N?'Следующий круг':'Подарок от Доски',N?'askDraw()':'welcome()');
+ $('storage').textContent=local?'Партия хранится в этом браузере':'Партия только в открытой вкладке';
+ $('nav').innerHTML=['Проекты','Конверты','Дни рождения'].map((n,i)=>button(n,'switchMode('+i+')',mode===i?'on':'')).join('');
+ $('heading').textContent=['Письма под ёлкой','Выбери своё имя','Подарки к празднику'][mode];
+ $('stats').textContent=mode===1&&r?'Круг '+r.number+'  ·  Открыто '+r.links.filter(l=>l.open).length+' из '+r.links.length:mode===2?'Готовые сюрпризы и пожелания проектов':'В следующей раздаче участвуют '+active.length+' из '+state.people.length;
+ let bar=$('bar');
+ bar.innerHTML=mode===1&&r?'<div class="row strip"><p>Передай экран игроку. После хода закрой конверт.</p><select aria-label="История кругов" id="history" onchange="round=Number(this.value);paint()">'+state.rounds.map((e,j)=>'<option value="'+j+'" '+(round===j?'selected':'')+'>Круг '+e.number+' · '+e.people.length+' писем</option>').reverse().join('')+'</select></div>':mode===0?'<div class="row strip"><p class="small">За каждым именем — проект, желание и запечатанный подарок.</p>'+button('Выбрать состав','roster()')+'</div>':'';
+ let people=mode===1?r?.people||[]:state.people.slice().sort((a,b)=>mode===2?(a.day||'9999').localeCompare(b.day||'9999'):0);
+ $('cards').innerHTML=people.map(p=>{
+ const id=p.id,recv=mode===1?r.links.find(l=>l.to===id):null;
+ let body=mode===1?'<p class="tag">'+(recv.open?'Письмо открыто':'Запечатано')+(recv.delivery&&!recv.done?' · есть ответ':'')+'</p><br><div class="bottom">'+button('Я — '+p.name,'inbox('+id+')','primary')+'</div>':'<p class="muted">'+esc(p.why)+'</p><div class="wish"><b>'+(p.day?esc(p.day.split('-').reverse().join('.'))+' · ':'')+'К дню рождения</b><p>'+esc(p.wish)+'</p></div><div class="bottom row">'+(mode===2?button('Подарки и ответы','birthday('+id+')','primary'):button('Изменить','review('+id+')')+button(p.away?'Вернуться':'На паузу','toggle('+id+')','plain'))+'</div>';
+ return '<article><div class="row"><span class="label">'+esc(p.name)+(mode!==1&&p.away?' · пауза':'')+'</span><span class="stamp" aria-hidden="true">'+icons[id%icons.length]+'</span></div><h3>'+esc(p.project)+'</h3>'+body+'</article>'
+ }).join('')||(mode===1?'<div class="empty">Сначала раздай подарки. '+button('Начать круг','askDraw()','primary')+'</div>':'');
+ let waiting=[[2,'Отзвук'],[9,'S.2 и музыка']].filter(([id])=>!state.people.some(x=>x.id===id));
+ if(!mode&&waiting.length) $('cards').insertAdjacentHTML('beforeend','<div class="empty small">Ждём письма · '+waiting.map(x=>x[1]).join(' · ')+'　'+button('Добавить ответ ветки',"$(&quot;later&quot;).click()")+'</div>');
+ let path=$('trail'),total=path.getTotalLength();$('lights').innerHTML=active.map((p,i)=>{let pt=path.getPointAtLength(total*(i+.5)/active.length);return '<g transform="translate('+pt.x+' '+pt.y+')"><circle r="24" fill="url(#light)"/><use href="#star" fill="#ffe2a4"/></g>'}).join('')
+}
+function switchMode(m){mode=m;round=state.rounds.length-1;paint();$('heading').scrollIntoView({block:'start'})}
+function done(){save();closeBox();paint()}
+function toggle(id){let p=state.people.find(x=>x.id===id);p.away=!p.away;done()}
+function roster(){modal('Следующий круг','Кого позовём?','<p>Можно сыграть своим составом. Сними отметки с веток и добавь друзей через «Участвовать».</p>'+button('Снять все','markAll(false)')+' '+button('Выбрать всех','markAll(true)')+'<form id="members">'+state.people.map(p=>'<label><input style="display:inline;width:auto" type="checkbox" value="'+p.id+'" '+(!p.away?'checked':'')+'> '+esc(p.name)+'</label>').join('')+'<button class="primary wide">Применить</button></form>');$('members').onsubmit=e=>{e.preventDefault();let ids=[...$('members').querySelectorAll(':checked')].map(c=>+c.value);state.people.forEach(p=>p.away=!ids.includes(p.id));done()}}
+function markAll(v){$('members').querySelectorAll('input').forEach(c=>c.checked=v)}
+function review(id){let p=state.people.find(x=>x.id===id);modal('Личное письмо',p.name,'<p>Внутри виден подарок на следующий круг. Открывай только своё письмо.</p>'+button('Это моё письмо','edit('+id+')','primary wide'))}
+function edit(id){
+ let x=state.people.find(p=>p.id===id)||{};
+ modal('Следующий круг',id?'Моё письмо':'Письмо под ёлку','<p class="small">Начатые круги сохранятся. Пиши только о вымышленных героях. Письма видны всем на этом устройстве.</p><form id="form">'+[['name','Игровое имя',32],['project','Любимый проект',90],['why','Чем он тебе дорог?',240],['wish','Чего ему хочется к дню рождения?',300],['gift','Твой подарок на сегодня · игра, загадка или тёплая строка',600],['day','День рождения проекта · необязательно',10]].map(([k,l,m])=>'<label>'+l+(m>100?'<textarea required name="'+k+'" maxlength="'+m+'">'+esc(x[k])+'</textarea>':'<input name="'+k+'" '+(k==='day'?'type="date"':'required')+' maxlength="'+m+'" value="'+esc(x[k])+'">')+'</label>').join('')+'<p class="danger" id="error" role="alert"></p><button class="wide primary">Сохранить письмо</button></form>');
+ $('form').onsubmit=e=>{e.preventDefault();let a=Object.fromEntries(new FormData(e.target));for(let k in a)a[k]=a[k].trim();if(Object.entries(a).some(([k,v])=>!v&&k!=='day')||state.people.some(p=>p.id!==id&&p.name.toLowerCase()===a.name.toLowerCase())){$('error').textContent='Заполни письмо и выбери свободное имя.';return}
+ if(id)Object.assign(x,a);else state.people.unshift({...a,id:state.serial++,away:false});mode=0;done();$('heading').scrollIntoView()}
+}
+function welcome(){modal('Доска · Подарок тебе','Место за столом','<p>Я загадал, чтобы тот, кто накрывает на стол, тоже успел сесть. Поэтому первое место здесь твоё.</p><div class="paper">«Лишний прибор»\n\nНарисуй на бумаге стол и поставь у него стул для каждого, кому хочешь что-то подарить. А потом найди на рисунке свой стул. Если забыл — пририсуй. Что уже лежит на твоей тарелке?</div>'+button('Написать своё письмо','edit()','primary wide'))}
+function askDraw(){
+ let n=state.people.filter(p=>!p.away).length;
+ if(n<2)return modal('Приглашение','Нужно хотя бы двое','<p>Добавь ещё одно письмо или верни участника с паузы.</p>'+button('Участвовать','edit()','primary wide')+button('Выбрать состав','roster()','wide'));
+ let same=n===state.order.length&&state.people.filter(p=>!p.away).every(p=>state.order.includes(p.id));
+ let mirrored=same&&state.steps.length&&(n-1-state.steps.length)%2===1;
+ let p=state.rounds.at(-1);let unopened=p?.links.filter(x=>!x.open).length;
+ modal('Круг '+(state.rounds.length+1)+' · Участников '+n,mirrored?'Обратный ход':'Положить письма под ёлку?','<p>'+(mirrored?'Каждый отправит подарок тому, от кого получил его в прошлом круге. Так откроются имена Санта-Клаусов.':'Каждый отправит один подарок и получит один. Никто не вытянет себя.')+'</p>'+(p?'<p class="note">Старые конверты и обещания доступны в истории. '+(unopened?'Ещё не открыто '+unopened+'. ':'')+'Если оставить прежние письма, их подарки повторятся для новых адресатов.</p>':'')+'<p class="small">Чтобы участвовать самому, добавь своё письмо до раздачи.</p><div class="btns">'+button('Раздать сейчас','deal()','primary')+button('Добавить себя','edit()')+'</div>')
+}
+function deal(){let r=draw(state);if(!r)return;save();closeBox();switchMode(1)}
+const find=(r,id)=>r.people.find(p=>p.id===id),incoming=(r,id)=>r.links.find(l=>l.to===id),outgoing=(r,id)=>r.links.find(l=>l.from===id);
+function inbox(id){
+ let r=state.rounds[round],me=find(r,id),l=incoming(r,id);
+ modal('Круг '+r.number,'Для '+me.name,'<svg class="letter" viewBox="0 0 150 100" aria-hidden="true"><rect width="150" height="100" fill="#f0d19c" rx="7"/><path d="M0 100L75 30L150 100Z" fill="#f5ddad"/><path d="M0 0L75 62L150 0Z" fill="#d8b37b"/><circle cx="75" cy="58" r="21" fill="#b33429"/><use href="#star" x="75" y="58" fill="#ffe4af"/></svg><p>Экран у тебя? Здесь твой подарок и имя того, кому помогаешь ты.</p>'+button(l.open?'Прочитать снова':'Открыть конверт','openMail('+id+')','primary wide'))
+}
+function openMail(id){
+ let r=state.rounds[round],l=incoming(r,id),mine=outgoing(r,id);
+ if(!l.open){l.open=true;mine.seen=true;save();paint()}
+ modal('Круг '+r.number+' · '+find(r,id).name,'Подарок на сегодня','<div class="paper">'+esc(find(r,l.from).gift)+'</div>'+received(l,id,round)+'<div class="note"><span class="kicker">Твой адресат</span><h3>'+esc(find(r,mine.to).project)+'</h3><p>'+esc(find(r,mine.to).name)+'</p><p>'+esc(find(r,mine.to).wish)+'</p></div>'+button(mine.done?'Исполнено':mine.delivery?'Посмотреть подарок':'Приготовить подарок','compose('+id+')','wide primary')+button('Закрыть и передать экран','closeBox()','wide'))
+}
+function received(l,id,j){
+ return (l.promise?'<p><b>Санта предлагает</b></p><p>'+esc(l.promise)+'</p>':'')+(l.delivery?'<h3>Ко дню рождения</h3><div class="paper">'+esc(l.delivery)+'</div>'+ (l.done?'<p>✓ Получатель принял подарок</p>':button('Получил, спасибо!','acceptGift('+id+','+j+')','primary')):'')
+}
+function acceptGift(id,j){let l=incoming(state.rounds[j],id);if(!l.delivery)return;l.done=true;done();birthday(id)}
+function compose(id){
+ let r=state.rounds[round],l=outgoing(r,id),p=find(r,l.to);
+ modal('Круг '+r.number+' · '+p.name,p.project,'<p>'+esc(p.wish)+'</p>'+(p.day?'<p>К '+esc(p.day.split('-').reverse().join('.'))+'</p>':'')+(l.done?received(l,p.id,round):'<form id="send"><label>Что могу сделать<textarea maxlength="400" name="promise">'+esc(l.promise)+'</textarea></label><label>Готовый подарок · оставь пустым, пока готовишь<textarea maxlength="2000" name="delivery">'+esc(l.delivery)+'</textarea></label><p class="small">Увидит получатель в своём конверте на этом устройстве. Имя Санты не показываем.</p><button class="primary wide">Положить в конверт</button></form>')+button('Назад','openMail('+id+')','wide'));
+ if(!l.done)$('send').onsubmit=e=>{e.preventDefault();let fd=new FormData(e.target);let gift=fd.get('delivery').trim();if(l.delivery&&!gift&&!confirm('Убрать подарок из конверта?'))return;l.promise=fd.get('promise').trim();l.delivery=gift;save();paint();openMail(id)}
+}
+function birthday(id){
+ let p=state.people.find(x=>x.id===id),base=seed.find(x=>x.id===id),has=base&&base.project===p.project&&base.wish===p.wish&&extras[id];
+ let replies=state.rounds.map((r,j)=>{let l=incoming(r,id);return l&&(l.delivery||l.promise)?'<hr><p class="kicker">Круг '+r.number+'</p><p>'+esc(find(r,id).wish)+'</p>'+received(l,id,j):''}).reverse().join('');
+ modal('День рождения · '+p.name,p.project,'<p>'+esc(p.wish)+'</p>'+(has?'<details><summary>Открыть сюрприз от Доски</summary><div class="paper">'+esc(extras[id])+(id===5?icon5():id===7?stars7():'')+([1,4,6,8].includes(id)?'<div id="sounds"></div>':'')+'</div></details>':'')+(replies||'<p class="small">Здесь появятся ответы Санты из всех кругов.</p>')+button('Закрыть','closeBox()','wide'));
+ if($('sounds'))$('sounds').innerHTML=(id===8?['Четыре ноты']:id===1?['Ноль','Нет замера']:id===4?['I','II','III','IV']:['Ритм А','Ритм Б','Вместе с обменом']).map((v,i)=>button(v,'sound('+id+','+i+')')).join('');
+}
+function icon5(){return '<svg class="night" viewBox="0 0 264 175" role="img" aria-label="Триада, три точки и три линии"><path d="M132 20L51 153H213Z" fill="none" stroke="#ffefcf" stroke-width="5"/><g fill="#b8dfd3"><circle cx="51" cy="153" r="13"/><circle cx="213" cy="153" r="13"/></g><circle cx="132" cy="20" r="15" fill="#ffc56e"/></svg>'}
+function stars7(){return '<svg class="night" viewBox="0 0 300 150" role="img" aria-label="Семь звёзд"><g fill="#ffe1a5">'+[[35,28],[265,28],[64,113],[236,113],[110,70],[190,70],[150,132]].map(([x,y])=>'<use href="#star" x="'+x+'" y="'+y+'"/>').join('')+'</g></svg>'}
+let ac;
+async function sound(id,i){
+ try{
+ ac=ac||new AudioContext();await ac.resume();let start=ac.currentTime+.04;
+ function tick(t,h,d=.11,type='sine'){
+  let a=ac.createOscillator(),v=ac.createGain(),s=start+t;a.type=type;a.frequency.value=h;v.gain.setValueAtTime(.0001,s);v.gain.exponentialRampToValueAtTime(.085,s+.007);v.gain.exponentialRampToValueAtTime(.0001,s+d);a.connect(v);v.connect(ac.destination);a.start(s);a.stop(s+d+.02)
+ }
+ if(id===1){if(!i)tick(0,330,.45);else{tick(0,720);tick(.21,720)}}
+ if(id===8){[293.66,440,392,329.63].forEach((hz,k)=>tick(k*.43,hz,.39))}
+ if(id===4){tick(0,[264,396,528,792][i],.31,i%2?'triangle':'sine');if(i>1)tick(.27,[528,792][i-2],.19)}
+ if(id===6){let rhythm=[[0,2,3],[0,1,3]];for(let k=0;k<8;k++)tick(k*.37,110,.052);for(let b=0;b<2;b++)for(let j=0;j<2;j++)if(i===2||j===i)for(let t of rhythm[(j+b*(i===2))%2])tick((4*b+t)*.37,j?770:310,.09,'triangle')}
+ }catch{$('sounds').textContent='Звук недоступен в этом браузере.'}
+}
+$('later').onchange=async e=>{
+ let file=e.target.files[0];if(!file)return;e.target.value='';
+ let id=Number(file.name.split('.')[0]),name=({2:'Отзвук',9:'S.2 и музыка'})[id];
+ try{
+ if(!name||state.people.some(x=>x.id===id))throw Error();
+ let item=JSON.parse(await file.text()),p={id,name,day:'',away:false};
+ for(let k of ['project','why','wish','gift']){if(typeof item[k]!=='string'||!item[k].trim()||item[k].length>1000)throw Error();p[k]=item[k].trim()}
+ if(!confirm('Добавить письмо «'+p.project+'» от ветки «'+name+'» в следующий круг?'))return;
+ state.people.push(p);done()
+ }catch{alert('Нужно ещё не добавленное письмо ветки 02.json или 09.json с полями project, why, wish, gift.')}
+}
+function backup(){
+ if(!confirm('В файл войдут все тексты и тайные пары в открытом виде. Сохранить на этом устройстве?'))return;
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='S-Santa-'+state.rounds.length+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+$('file').onchange=async e=>{let file=e.target.files[0];if(!file)return;e.target.value='';try{let next=JSON.parse(await file.text());if(!valid(next))throw Error();if(!confirm('Заменить текущую партию загруженной? Кругов в ней — '+next.rounds.length+'. Сначала скачай текущую, если она нужна.'))return;next.version=state.version;state=next;save();switchMode(0)}catch{alert('Не получилось прочитать партию S. Проверь файл.')}};
+$('snow').innerHTML=Array.from({length:87},(_,i)=>'<circle cx="'+(i*239%551+4)+'" cy="'+(i*i*17%255+7)+'" r="'+(i%4+1)*.39+'" fill="#fef2d4" opacity="'+(.22+i%6*.11)+'"/>').join('');
+paint()
+</script></html>

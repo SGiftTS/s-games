@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Остров · Сеть игр S</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="#" class="brand"><span>S</span> Сеть игр</a><nav><a href="#games">Все игры</a><a href="#copies">Зеркала</a><a href="https://www.roblox.com/" rel="noopener noreferrer" target="_blank">Roblox ↗</a></nav><button id="profile">Мой профиль</button></header>
+<main>
+<div class="heading"><h1 id="title">Мой остров</h1><button class="primary" id="invite">Играть вместе</button></div>
+<section id="editor">
+<div class="scene">
+<div id="topline"><span id="state">На этом устройстве</span><button id="undo">Отменить</button></div>
+<svg id="board" viewBox="0 0 760 475" role="group" aria-label="Остров, десять на десять клеток"></svg>
+<div class="bar"><span id="tip" role="status">Выбери, что поставить на острове</span><button id="reset">Сначала</button></div>
+</div>
+<aside>
+<div class="switch"><button id="build" aria-pressed="true">Строить</button><button id="cat" aria-pressed="false">Кошки-мышки</button></div>
+<button id="mirror">Расставить зеркала</button><div id="palette"></div>
+<div id="rules" hidden><h2>Где мышка?</h2><p id="clue"></p><button id="again">Ещё раз</button></div>
+<div class="extra" id="local"><button id="store">Сохранить в профиле</button><button id="snapshot">Поделиться копией</button></div>
+<div class="extra" id="shared" hidden><button id="take">Взять копию</button><button id="leave">Выйти</button></div>
+</aside></section>
+<p id="notice" role="status"></p>
+<section id="games"><div class="heading"><h2>Во что сыграем?</h2><input type="search" id="query" placeholder="Найти игру" aria-label="Найти игру"></div>
+<div id="filters"></div><div id="list"></div></section>
+<section id="copies"><h2>Один индекс, много зеркал</h2>
+<p>Игры S можно брать, менять и передавать дальше. На каждой копии своя песочница. Можно строить вдвоём в одной сети или запустить свой сервер.</p>
+<div id="mirrors"><a href="https://github.com/SGiftTS/s-games" target="_blank" rel="noopener noreferrer">Исходники и сервер</a></div>
+<div class="links"><a href="islands.zip" download id="zip">Забрать игры</a><a href="index-s.json" download>Общий индекс JSON</a><button id="info">Как это работает</button></div></section>
+<footer>S　·　Играем бесплатно　·　Уйти можно в любой момент</footer>
+</main>
+<dialog id="box"><button id="close" aria-label="Закрыть">×</button><div id="content"></div><p id="msg" role="status"></p></dialog>
+<section id="play" hidden><header><button id="back">Все игры</button><strong id="gameTitle"></strong><button id="shareGame">Ссылка</button></header><iframe title="Игра S" id="frame" referrerpolicy="no-referrer" allow="camera 'none'; microphone 'none'; geolocation 'none'"></iframe></section>
+<script src="catalog.js"></script><script src="island.js"></script><script src="pair.js"></script><script src="app.js"></script>
+</body></html>

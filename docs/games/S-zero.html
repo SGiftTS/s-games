@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Четыре состояния нулевой фазы</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a29;color:#fbf3df;font:16px/1.5 system-ui,sans-serif;--m:#74e5cc;--b:#96c6ff;--v:#d6b3ff;--g:#ffcc83;--l:#344d61}
+main{max-width:1120px;margin:auto;padding:28px clamp(14px,4vw,48px)}small{color:var(--m);font-weight:600;letter-spacing:.08em}h1,h2{font:normal clamp(31px,4vw,47px)/1.14 Georgia,serif;margin:10px 0 14px}h2{font-size:25px}
+p{color:#b4c7d6;margin:8px 0}b{color:#fbf3df}button{background:#10293d;border:1px solid var(--l);border-radius:8px;cursor:pointer;font:inherit;color:inherit;padding:8px 13px}button:hover,button:focus-visible{outline:2px solid var(--m)}button[aria-pressed=true]{border-color:var(--g);color:var(--g);background:#40352a}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,44px);align-items:center;border-top:1px solid var(--l);margin-top:21px;padding:15px 0}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#picture svg{display:block;width:100%;height:auto}#picture g{cursor:pointer}#picture g:hover circle,#picture g:focus circle{stroke:white;stroke-width:3}
+#route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0;text-align:center}#route div{font-size:21px;border-radius:8px;padding:8px 0;background:#132c3f}
+#route span{font-size:13px;color:#b4c7d6;display:block}#route .zero{background:#413626;color:var(--g)}#route .end{color:var(--m);background:#153e41}
+#return{font-size:20px;color:var(--m)}#coord{color:var(--g);font-size:20px}#compare{font-variant-numeric:tabular-nums}#compare div{margin-bottom:5px;padding:8px 13px;display:flex;gap:6px;justify-content:space-between;background:#10293d;border-radius:8px}
+#compare em{color:var(--g);font-style:normal}#bits{font-size:23px;color:var(--v)}details{border-top:1px solid var(--l);padding:14px 0}summary{cursor:pointer}code{color:var(--m)}
+@media(max-width:790px){.pair{grid-template-columns:1fr}#picture{max-width:510px;margin:auto}button{font-size:14px;padding:6px 10px}#route div{font-size:16px}#compare{font-size:14px}}
+</style>
+<main><small>S　/　ОБРАТНЫЙ ХОД　 /　 2-АДИЧЕСКИЕ АДРЕСА</small><h1>Четыре состояния нулевой фазы</h1>
+<p>Слева направо идёт обратный отсчёт фазы r. Четыре линии отвечают четырём парам битов (u,v). Выбери точку. В нулевой фазе пара битов задаёт слой, в котором продолжится путь.</p>
+<div class="pair"><div id="picture"></div><div><h2>Путь в одном числе</h2>
+<div class="flex"><button id="plus">Прямой порядок</button><button id="minus">Зеркальный порядок</button></div>
+<p id="coord"></p><div id="route"></div><p id="return"></p><p id="one"></p>
+<p>Золотом выделена последняя точка перед сменой слоя. Под каждым числом — его значение по модулю 512 с нулём, записанным как 512.</p></div></div>
+<div class="pair"><div><h2>Что изменилось относительно A₁₁</h2><div id="compare"></div><p id="match"></p></div>
+<div><h2>Расстояние при возврате</h2><div id="bits">1, 2, 4, 8　→　1, 2, 9, 10</div>
+<p>Это позиции первых различающихся битов для всех 120 пар, считая от младшего разряда 0. В 2-адической метрике расстояние при различии на разряде k равно 2⁻ᵏ.</p>
+<p id="distance"></p><p>При восстановлении расстояния увеличиваются в 32 или 4 раза для пар из одного столбца. Для разных столбцов расстояния сохраняются.</p></div></div>
+<details open><summary>Что выбрано, а что вычислено</summary>
+<p>На входе заданы 16 меток и четыре значения общей грани из опыта A₉ → A₁₁. Операция Лавера используется только как база для сравнения. Разряды координат находятся через делимость разностей пар на степени двойки.</p>
+<p>У числа d = (−x) mod 2048 берём разряды 1 и 2 для r, разряд 4 для u и 8 для v. Число 2048 представляет 0. Формула перехода на границе — <code>498 + 512h</code>. Для прямого порядка h = −(u+2v) mod 4, для зеркального h = (u+2v) mod 4. Это два направления обхода при одном начале.</p>
+<p>Проверены все 24 перестановки четырёх слоёв с единым порядком для всех фаз. Все совместимы с проекциями на меньшие степени двойки на проверенном наборе. Шесть отправляют нулевое направление в слой 0. Две из них сохраняют ближайшие пары. Прямой порядок восстанавливает все прежние маршруты. Три координаты здесь конечны. Размерность 2-адического пространства из этого опыта не следует.</p></details>
+<script>
+const C=[2, 12, 14, 240, 242, 252, 254, 1792, 1794, 1804, 1806, 2032, 2034, 2044, 2046, 2048],D=[498, 508, 510, 512],ref={"2": 12, "12": 14, "14": 240, "240": 2034, "1010": 1020, "1020": 1022, "1022": 1024, "242": 252, "252": 254, "254": 1792, "1792": 2034, "1522": 1532, "1532": 1534, "1534": 1536, "1794": 1804, "1804": 1806, "1806": 2032, "2032": 2034, "2034": 2044, "2044": 2046, "2046": 2048, "2048": 498, "498": 508, "508": 510, "510": 1536},$=id=>document.getElementById(id)
+const bits=[...new Set(C.flatMap(x=>C.filter(y=>x!==y).map(y=>Math.log2((x-y)&(y-x)))))].sort((a,b)=>a-b)
+const coords=x=>{const [a,b,u,v]=bits.map(k=>(-x>>k)&1);return [a+2*b,u,v]}
+const source=(r,u,v)=>C[4*(3-u-2*v)+3-r]
+let selected=3,sign=-1
+function step(z){
+ const [r,u,v]=coords(z)
+ if(!r)return D[0]+512*((sign*(u+2*v))&3)
+ return u||v?source(r-1,u,v):512*Math.floor((z-1)/512)+D[4-r]
+}
+function path(x){const p=[x];for(let i=0;i<4;i++)p.push(step(p[i]));return p}
+function decode(y){const q=sign*Math.floor((y-1)/512)&3;return source(coords(y)[0],q&1,q>>1)}
+const lower=x=>(x-1)%512+1
+function draw(){
+ const x=C[selected],p=path(x),[r,u,v]=coords(x),y=p[4],col=['#74e5cc','#96c6ff','#d6b3ff','#ffcc83']
+ $('plus').setAttribute('aria-pressed',String(sign<0));$('minus').setAttribute('aria-pressed',String(sign>0))
+ let s=''
+ for(let j=0;j<4;j++){
+  const Y=65+73*j
+  s+='<path d="M72 '+Y+' H406" stroke="'+col[j]+'" opacity=".6" stroke-width="2"/><text x="21" y="'+(Y+6)+'" fill="'+col[j]+'">'+(1-j%2)+','+(1-(j>>1))+'</text>'
+  s+='<text x="'+(72+109*j)+'" y="18" fill="#b4c7d6">r = '+(3-j)+'</text>'
+ }
+ C.forEach((z,i)=>{
+ const X=72+109*(i%4),Y=65+73*(i>>2),c=col[i>>2]
+ s+='<g data-i="'+i+'" role="button" tabindex="0" aria-label="Старт '+z+'"><circle cx="'+X+'" cy="'+Y+'" r="29" fill="'+(i===selected?'#4a3a27':'#10293d')+'" stroke="'+(i===selected?'#ffcc83':c)+'" stroke-width="'+(i===selected?4:1.5)+'"/><text x="'+X+'" y="'+(Y+6)+'" fill="'+c+'">'+z+'</text></g>'
+ })
+ $('picture').innerHTML='<svg viewBox="0 0 446 321" font-family="system-ui" font-size="17" text-anchor="middle">'+s+'</svg>'
+ $('picture').querySelectorAll('g').forEach((g,i)=>{g.onclick=()=>{selected=i;draw()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick();$('picture').querySelectorAll('g')[i].focus()}}})
+ $('coord').textContent=x+'　→　(r, u, v) = ('+[r,u,v].join(', ')+')'
+ $('route').innerHTML=p.map((z,i)=>'<div class="'+(i===r?'zero':i===4?'end':'')+'">'+z+'<span>'+lower(z)+'</span></div>').join('')
+ $('return').textContent='Возврат из '+y+'　→　'+decode(y)
+ $('one').textContent='Фаза вернулась к '+r+'. Направление считывается из номера слоя '+Math.floor((y-1)/512)+'.'
+ const diff=Object.entries(ref).filter(([a,b])=>step(+a)!==b)
+ $('compare').innerHTML=diff.map(([a,b])=>'<div><b>'+a+'</b><span>A₁₁ → '+b+'</span><em>Код → '+step(+a)+'</em></div>').join('')
+ $('match').textContent='Из '+Object.keys(ref).length+' проверенных переходов отличаются '+diff.length+'. '+(sign<0?'Совпали 80 из 80 значений прошлой модели.':'Другое направление также обратимо. Изменились слои двух блоков.')
+ const z=C[(selected+8)%16]
+ $('distance').textContent='Пример ближайшей пары. Входы '+x+' и '+z+' различаются начиная с бита 8. Выходы '+y+' и '+path(z)[4]+' — с бита 10.'
+}
+$('plus').onclick=()=>{sign=-1;draw()};$('minus').onclick=()=>{sign=1;draw()};draw()
+</script></main></html>

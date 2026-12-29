@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>A₉ · Два бита на границе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a29;color:#fbf3df;font:16px/1.5 system-ui,sans-serif;--m:#74e5cc;--b:#96c6ff;--v:#d6b3ff;--g:#ffcc83;--l:#344d61}main{max-width:1160px;margin:auto;padding:27px clamp(14px,4vw,48px)}small{letter-spacing:.08em;font-weight:600;color:var(--m)}h1,h2{font:normal clamp(32px,4vw,47px)/1.12 Georgia,serif;margin:10px 0 14px}h2{font-size:25px}p{color:#b4c7d6;margin:9px 0}b{color:#fbf3df}
+button{background:#112b3f;border:1px solid var(--l);padding:8px 13px;color:inherit;font:inherit;cursor:pointer;border-radius:8px}button:hover,button:focus-visible{outline:2px solid var(--m)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,44px);border-top:1px solid var(--l);padding:15px 0;margin-top:20px}
+#map,#trace{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:6px;text-align:center;align-items:center;margin:18px 0 14px}
+#map button{font-size:21px;padding:10px 0}#map .shade{background:#322d47;color:var(--v)}#map .match{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g);background:#40352c;color:var(--g)}
+#map span{color:var(--v)}#map strong{color:var(--g);font-weight:500}
+#map span.on,#map strong.on{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#trace{grid-template-columns:1.35fr repeat(5,1fr);font-size:15px}#trace div{padding:8px 0;font-size:19px;border-radius:7px;background:#122d40}#trace .edge{background:#40352c;color:var(--g)}#trace .face{background:#322d47;color:var(--v)}#trace span{color:#bccedc;font-size:14px}
+#explain{min-height:48px}#answer{color:var(--m);font-size:21px;margin:13px 0 6px}
+#switch{color:var(--g)}.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.box{background:#102737;padding:15px;border-radius:12px}
+#face{color:var(--v)}#edge{color:var(--g)}details{border-top:1px solid var(--l);padding:14px 0}summary{cursor:pointer}code{color:var(--m)}#proof{font-size:17px}
+@media(max-width:830px){.pair{grid-template-columns:1fr;gap:8px}#map,#trace{gap:4px}#map button{font-size:18px}#trace div{font-size:16px}#map strong,#trace span{font-size:13px}}
+</style>
+<main><small>S　/　A₉　/　ОБРАТНЫЙ ХОД</small><h1>Два бита на границе</h1>
+<p>Выбери любую из 16 точек. Четыре раза умножаем справа на 498. Конечное число указывает столбец, а пройденная граница — строку.</p>
+<div class="pair"><div>
+<h2>1. Выбери точку</h2>
+<div id="map"></div>
+<p>Слева — граничная точка и два бита. Сверху — результат на общей грани. Каждое сочетание встречается один раз.</p>
+</div>
+<div><h2>2. Проследи четыре шага</h2>
+<div id="trace"></div><p id="explain"></p>
+<div class="box"><div class="line"><b id="face"></b><b id="edge"></b></div>
+<div id="answer" aria-live="polite"></div>
+<p id="proof"></p>
+<button id="switch"></button></div>
+</div></div>
+<details open><summary>Как работает обратный ход</summary>
+<p>Пусть y — результат на общей грани, e — считанная граница. Если умножить y справа на 2 четыре раза, получим представителя первого блока. Затем нужен предшественник e в цикле <b>240 → 256 → 496 → 512 → 240</b>. Его можно вычислить тремя умножениями справа на 240. Умножаем найденного предшественника слева на представителя первого блока.</p>
+<p id="work"></p>
+<p>Кнопка скрывает метку от функции восстановления. Маршрут остаётся видимым для проверки. Без метки перебираются все четыре возможных значения границы.</p></details>
+<details><summary>Как записать метку без хранения маршрута</summary>
+<p>Возьмём регистр z с четырьмя состояниями, начальное значение 240. В каждом из четырёх тактов сначала вычислим <code>z ← (x ⋆ 240) ⋆ z</code>, затем <code>x ← x ⋆ 498</code>. На выходе <code>e = (z ⋆ 240) ⋆ 240</code>.</p>
+<p>Вне границы x ⋆ 240 = 512, а 512 ⋆ z = z. В момент прохождения границы e регистр принимает значение (e ⋆ 240) ⋆ 240. Два дополнительных шага по граничному циклу возвращают e. Для e = 496 регистр остаётся в начальном состоянии, и это однозначная метка при ровно четырёх шагах.</p><p id="reg"></p></details>
+<details><summary>Откуда берутся биты</summary>
+<p>Пусть C — все 16 точек. Старший бит равен 1 при попадании исходной точки в 256 ⋆ C, младший — при попадании в 240 ⋆ C. На границе эти признаки дают 00, 01, 10 и 11. Точка на общей грани сама по себе всегда имеет признаки 11. Для декодирования нужны признаки, снятые до слияния.</p></details>
+</main>
+<script>
+const C=[2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512],A=[[12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512], [14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512], [240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512], [242, 252, 254, 256, 498, 508, 510, 512, 242, 252, 254, 256, 498, 508, 510, 512], [252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512], [254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512], [256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512], [258, 268, 270, 496, 498, 508, 510, 512, 258, 268, 270, 496, 498, 508, 510, 512], [268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512], [270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512], [496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512], [498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512], [508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512], [510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512], [512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512], [2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512]],$=k=>document.getElementById(k),M=(x,y)=>A[C.indexOf(x)][C.indexOf(y)]
+const E=C.filter(x=>M(496,x)===512),D=[...new Set(C.map(x=>M(496,x)))]
+const bits=x=>[256,240].map(a=>+C.some(v=>M(a,v)===x)).join('')
+function encode(x){
+ let z=240,points=[x],states=[z]
+ for(let k=0;k<4;k++){z=M(M(x,240),z);x=M(x,498);points.push(x);states.push(z)}
+ return {y:x,e:M(M(z,240),240),points,states}
+}
+function recover(y,e){
+ let a=y;for(let j=0;j<4;j++)a=M(a,2)
+ return (e==null?E:[e]).map(v=>{let b=v;for(let j=0;j<3;j++)b=M(b,240);return {v,a,b,x:M(b,a)}})
+}
+let start=14,hide=false
+const cells=[],cols=[],rows=[]
+function add(tag,s){let el=document.createElement(tag);el.textContent=s;$('map').append(el);return el}
+add('span','e  /  y')
+D.forEach(y=>cols.push(add('span',y)))
+C.forEach((x,i)=>{
+ if(i%4===0)rows.push(add('strong',E[i/4]+' · '+bits(E[i/4])))
+ let b=add('button',x);b.onclick=()=>{start=x;draw()};cells.push(b)
+})
+function draw(){
+ const {y,e,points,states}=encode(start),results=recover(y,hide?null:e),first=results[0]
+ cells.forEach((b,i)=>{b.className=results.some(r=>r.x===C[i])?'match':D[i%4]===y?'shade':'';b.setAttribute('aria-pressed',String(start===C[i]))})
+ cols.forEach((b,j)=>b.className=D[j]===y?'on':'')
+ rows.forEach((b,j)=>b.className=!hide&&E[j]===e?'on':'')
+ const hit=points.slice(0,4).findIndex(v=>E.includes(v))
+ $('trace').innerHTML='<span>Ход</span>'+points.map((v,i)=>'<span>'+i+'</span>').join('')+'<span>Точка</span>'+points.map((v,i)=>'<div class="'+(i===hit?'edge':i===4?'face':'')+'">'+v+'</div>').join('')
+ $('explain').textContent='Перед ходом '+(hit+1)+' встречается '+e+'. Из неё путь ведёт в 498. Для метки проверяем только позиции 0–3, до последнего хода.'
+ $('face').textContent='Грань · '+y;$('edge').textContent=hide?'Граница · ??':'Граница · '+e+' ('+bits(e)+')'
+ $('answer').textContent=(hide?'Четыре варианта　':'Восстановлено　')+results.map(r=>r.x).join('　')
+ $('proof').textContent=hide?'Столбец известен. Выбрать строку по нему одному нельзя.':first.b+' ⋆ '+first.a+' = '+first.x
+ $('switch').textContent=hide?'Вернуть два бита':'Скрыть два бита'
+ $('work').textContent=hide?'Проверяем все четыре метки границы.':('С грани '+y+' получаем '+first.a+'. Перед '+e+' на границе стоит '+first.b+'. Получаем '+first.b+' ⋆ '+first.a+' = '+first.x+'.')
+ $('reg').textContent='Значения регистра　'+states.join(' → ')+'　·　Метка '+e
+}
+$('switch').onclick=()=>{hide=!hide;draw()};draw()
+</script></html>

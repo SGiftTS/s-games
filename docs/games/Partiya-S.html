@@ -1,0 +1,191 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>S · Наша партия · Игрок и Сосед</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#192f3b;--teal:#116053;--rust:#b43f29;--paper:#fffaf0;--line:#d7cdb9;--y:#ffcd59}
+[hidden]{display:none!important}#copied{margin-top:8px;font-size:14px}#prop hr{border:0;border-top:1px solid #c8b99c;margin:16px 0}#prop .act{flex-wrap:wrap}body{margin:0;background:#f0eadc;color:var(--ink);font:16px/1.45 "Trebuchet MS",Arial,sans-serif}button,input,textarea{font:inherit;color:inherit}button{background:none;border:1px solid var(--line);cursor:pointer;padding:9px 14px;border-radius:9px;font-weight:600;transition:.14s}button:enabled:hover{background:#f9dda1;color:var(--ink);border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d48732;outline-offset:2px}
+main{max-width:1180px;margin:auto;padding:0 28px 30px}header,footer,.row,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer,.between{justify-content:space-between}header{padding:18px 0}header b{font:700 25px Georgia}header b i{background:var(--rust);color:white;border-radius:50%;width:36px;display:inline-block;text-align:center;line-height:36px;margin-right:9px}header button,footer button{font-size:14px;border-color:#c3b9a7}#time{font-variant-numeric:tabular-nums}#hero{background:#163e49;position:relative;border-radius:19px;overflow:hidden;color:var(--paper);padding:30px 34px;margin-bottom:20px}#hero svg{position:absolute;right:0;bottom:0;height:100%;width:55%;object-fit:cover}#hero div{position:relative;max-width:49%}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;margin:5px 0 10px}#hero p{font-size:16px;color:#f6ebd4;max-width:455px}small,.tag{display:block;font:bold 11px/1.4 Arial;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}#hero small{color:var(--y)}
+section{display:grid;grid-template-columns:42fr 58fr;gap:20px;align-items:start}article,aside,dialog{background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:18px;min-width:0}article{padding:29px;box-shadow:0 6px 0 #e1d8c6}aside{background:#fbf5e8}h2{font-size:clamp(29px,3.3vw,43px);letter-spacing:-.03em;margin:13px 0}h3{font-size:25px}#track{height:6px;background:#e6dcc9;border-radius:5px;margin:14px 0}#track div{height:100%;background:var(--teal);border-radius:5px}#names{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.slot{display:flex;gap:7px;align-items:center;text-align:left;font-size:14px;border:0;font-weight:500;line-height:1.1;min-height:37px;padding:6px}.slot b{font:12px monospace;color:#997250}.slot.on{background:var(--y);color:var(--ink);font-weight:bold}.slot.done,.slot.done b{color:var(--teal)}.gate{grid-column:1/-1;background:#e3ebe4;font-weight:bold;min-height:35px}.gate span{margin-left:auto;font:italic 14px Georgia}.tip{font-size:14px;color:#536063;margin-top:15px}.hint{color:var(--teal);font-weight:bold;font-size:14px;overflow-wrap:anywhere}.lede{font:20px/1.4 Georgia;margin:14px 0}.rule{margin:9px 0}#prop,.prop{margin:18px 0;background:#eee8d9;padding:16px;border-radius:12px}.primary,.dark{background:var(--ink);color:var(--paper);border-color:transparent}.primary{background:var(--teal);padding:12px 18px}.accent{background:var(--y);color:var(--ink);border-color:#daac48}.options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.options button,.pad button{background:var(--paper);min-height:54px;padding:8px 3px}.act{border-top:1px dashed #c9bda4;margin-top:19px;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.act .tip{margin:0}label{display:block;font-size:14px;font-weight:bold;margin:13px 0 6px}input,textarea{width:100%;background:#fffdf7;border:1px solid #c6bba6;border-radius:8px;padding:11px;min-width:0}textarea{min-height:91px;resize:vertical}.pad{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.pad button.hot,button.hot{background:var(--rust);color:white}.board{display:grid;max-width:252px;gap:3px;margin:10px auto}.board button{border-radius:4px;aspect-ratio:1;padding:0;background:#fffcf2;font:26px Georgia}.board .alt{background:#cfdfce}.board button:disabled,.options button:disabled{opacity:1}.board button.sel,.options button.sel{background:var(--y)}.board button{font-family:"Apple Symbols","Arial Unicode MS",serif}#prop>p{margin:6px 0 13px}.pop{font:24px Georgia;color:var(--teal);overflow-wrap:anywhere}.mini{font-size:13px}footer{padding:20px 0;color:#556366;font-size:14px}dialog{width:min(540px,94vw);max-height:88dvh;color:var(--ink)}dialog::backdrop{background:#102e39a6}dialog p{margin:12px 0}dialog .row{margin-top:18px}#page{overflow-wrap:anywhere}.clean{border:0;text-decoration:underline;text-underline-offset:4px;padding:7px}summary{cursor:pointer}details{padding:9px 0;border-top:1px solid var(--line)}.note{padding-left:14px;border-left:3px solid #e7b346;margin:16px 0}.playing{box-shadow:0 0 0 3px var(--ink) inset}.icons{font:34px Georgia}.quiet{color:#556366;font-size:14px}
+@media(max-width:940px){section{grid-template-columns:36fr 64fr}aside{padding:16px}#names{grid-template-columns:1fr}article{padding:22px}#hero svg{width:51%}main{padding:0 14px 25px}}
+@media(max-width:740px){section{display:flex;flex-direction:column}article,aside{width:100%}article{order:-1}#names{grid-template-columns:1fr 1fr}#hero{padding:20px 20px 94px;margin-bottom:12px}#hero div{max-width:none}#hero p{font-size:14px}#hero svg{width:300px;height:102px;right:-6px}header{padding:12px 0;gap:5px}header b{font-size:20px}header button{font-size:13px;padding:8px}header b i{width:30px;line-height:30px;margin-right:5px}.row{gap:6px}.act{flex-wrap:wrap}.act .primary{width:100%}.options{grid-template-columns:1fr 1fr}.slot{font-size:13px;padding:4px}.lede{font-size:18px}.pad{gap:3px}#prop{padding:12px}article{padding:18px}.pad button{min-height:43px}#hero.compact{display:none}#time{font-size:13px}}
+</style>
+<main>
+<header><b><i>S</i>Двор</b><div class="row"><button id="time" title="Общий секундомер. Нажмите для старта или паузы">▷ 00:00</button><button id="book">Дневник</button><button id="help">Правила</button></div></header>
+<div id="hero">
+<svg viewBox="0 0 600 205" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><pattern id="win" width="26" height="28" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="14" height="18" rx="1" fill="#ffda8e"/><path d="M10 3v18M3 10h14" stroke="#c35b42" stroke-width="2"/></pattern><g id="star" fill="#ffe5a4"><path d="M0 -6 1 -1 6 0 1 1 0 6 -1 1 -6 0 -1 -1Z"/></g><g id="tree"><path d="M-19 -14Q-37 -27 -20 -45Q-21 -71 -2 -77Q16 -78 18 -51Q44 -19 12 -11Z" fill="#519584"/><path d="M0 6V-58M0 -28l15 -15M0 -38l-10 -9" fill="none" stroke="#102f3b" stroke-width="4"/></g></defs>
+<circle cx="411" cy="79" r="62" fill="#ffce64"/><g fill="#2c5b62"><path d="M120 170v-69h33V61h38v36h16V77h52v53h41V98h25V65h38v82h68v-30h43V80h29v28h70v85Z"/></g>
+<g fill="#f8deb0"><use href="#star" x="96" y="77"/><use href="#star" x="314" y="25"/><use href="#star" x="534" y="20"/><use href="#star" x="37" y="110"/><use href="#star" x="254" y="57"/></g>
+<path d="M436 86h123v93H436Z" fill="#bd5744"/><path d="M426 88l31 -40h90l23 40Z" fill="#102e3b"/><path d="M529 62V37h14v30" fill="#102e3b"/><path d="M442 91h103v77H442Z" fill="url(#win)"/>
+<path d="M172 115h103v68H172Z" fill="#e29a53"/><path d="M162 116l58 -50 65 50Z" fill="#af4938"/><path d="M181 115h82v42H181Z" fill="url(#win)"/>
+<path d="M-5 210Q170 143 335 157T610 142V210Z" fill="#49816e"/><use href="#tree" transform="translate(135 170) scale(1.12)"/><use href="#tree" transform="translate(568 175) scale(1.58)"/><use href="#tree" transform="translate(276 168) scale(.8)"/>
+<path d="M10 205Q151 155 331 179T630 154V211H10Z" fill="#edbf77"/><path d="M18 36Q180 100 340 -4" stroke="#ffde9c" stroke-width="1.5" fill="none"/>
+<path d="M50 47l16 5 -14 17ZM110 61l17 2 -10 18ZM174 62l18 -2 -5 20ZM237 49l17 -6 -2 20Z" fill="#f49b73"/><path d="M80 56l16 3 -10 17ZM143 63l17 0 -9 19ZM206 57l16 -4 -4 20ZM268 37l16 -7 -1 20Z" fill="#ffce64"/>
+<g stroke="#112e3a" fill="none" stroke-width="4"><path d="M308 168l25 -72 30 72M333 96h67l26 72M400 96l-23 72"/><path d="M355 97v45h22V97" stroke-width="1.6"/><path d="M352 142h28"/></g>
+<g stroke="#163441" stroke-width="5" stroke-linecap="round" fill="#163441"><circle cx="211" cy="148" r="6"/><path d="M210 158l-7 17 -16 6M203 175l12 6 3 9M198 156l10 9 20 -6" fill="none"/><circle cx="465" cy="145" r="6"/><path d="M465 156l7 16 17 4M472 172l-12 10v6M451 154l17 8 12 -14" fill="none"/></g>
+<path d="M207 154l9 4 -7 18 -13 -6Z" fill="#d34f38"/><path d="M458 155l12 -2 8 16 -13 5Z" fill="#ffcc5b"/><circle cx="259" cy="146" r="8" fill="#fff4d1"/><path d="M266 140Q316 109 330 177Q367 134 440 152" stroke="#fff4d1" stroke-width="2" fill="none" stroke-dasharray="4 6"/>
+</svg>
+<div><small>Игрок × Сосед &nbsp; / &nbsp; Судит Двор</small><h1>Наша партия</h1><p>Шесть укрытий, одна попытка. Кто ушёл от поиска, получает фору в догонялках на карте 21.</p></div></div>
+<section><aside><div class="between"><h3>Маршрут</h3><span id="count" class="hint"></span></div><div id="track"><div></div></div><div id="names"></div><div class="tip">Нажмите на название, чтобы подсмотреть правила. Карты 00 и 21 связаны. Между ними у обеих сторон одинаковые права.</div></aside><article id="page"></article></section>
+<footer><span id="store">Партия сохраняется в этом браузере</span><div class="row"><button id="save">Скачать правила и дневник</button><button id="reset" class="clean">Сначала</button></div></footer>
+</main><dialog id="modal"></dialog><script>
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),two=n=>String(n).padStart(2,'0');
+const cards=[
+['Прятки','Секрет двора','Каждый по очереди прячет ключ в одном из шести мест. Второй угадывает с одной попытки.','Если ключ не нашли, в догонялках у преследователя будет одна попытка вместо двух. Поменяйтесь ролями.','Что открывает ключ?','Музыкальную шкатулку'],
+['Музыка','Два голоса','Как звучит ваша находка? Один заполняет верхнюю строку хлопками, другой отвечает по нижней. Повторите ритм вместе ладонями.','Поменяйтесь партиями. Закончите на общем ударе или общей паузе.','Как назовёте этот ритм?','Топот дождя'],
+['Карты','Бюро находок','Откройте по карте. Каждый объясняет, как его предмет мог издать ваш ритм. Остальные могут повторить звук.','Соедините находки в один удивительный предмет. Нарисуйте его в воздухе.','Как он называется?','Поющий зонт'],
+['Шашки','Переправа','Шашечный этюд на двоих. Белая фишка идёт вверх, чёрная вниз. Доступные клетки подсвечены.','В этюде у каждого своя фишка. По очереди шагайте по диагонали вперёд к противоположному краю. Через соседа можно перепрыгнуть. Доставьте обе фишки, передавая находку на каждом ходу.','Кому вы её несёте?','Смотрителю качелей'],
+['Поздравление','С Новым годом!','Придумайте для адресата два подарка, которые нельзя купить. По очереди начните фразу «Пусть у тебя всегда будет…».','Теперь соедините оба пожелания в одно и произнесите его в унисон.','Какое желание оставите двору?','Всегда находить дорогу домой'],
+['Место','Дочки-матери','Один играет маленького, другой — того, кто за него отвечает. Постройте из двух вещей дом, где сбудется ваше пожелание.','Маленький просит чего-то необычного. Взрослый предлагает решение. Смените роли и добавьте в дом ещё одну вещь по просьбе нового маленького.','Что появилось дома?','Окно в лето'],
+['Зеркало','Импровизация','Один молча показывает, как пользуется находкой дома. Другой зеркально повторяет и добавляет жест.','Без команды поменяйтесь ведущими. Получилось одновременно остановиться? Повторите, пока не поймаете момент.','Как называется общий жест?','Открыть ладошки'],
+['Пары','Свадьба','Отыщите четыре пары подружившихся предметов. Открывайте по две карты по очереди. Совпадения остаются на столе.','Выберите пару. Каждый от лица одного предмета даёт другому смешное обещание. Скрепите союз вашим жестом.','В чём их общее обещание?','Всегда делиться светом'],
+['Классики','Дорожка из слов','Разбейте обещание на четыре коротких слова или слога. Коснитесь пальцем клеток 1–4 по порядку, произнося по кусочку на шаг.','Партнёр возвращается от 4 к 1. Смените роли. На последнем шаге каждый называет то, через что пришлось перепрыгнуть.','Какое препятствие осталось?','Лужа глубиной с море'],
+['Ручеёк','Два берега','Придумайте, как пройти через препятствие. Один называет начало моста, другой продолжает «Да, и ещё…». По три детали от каждого.','Дайте мосту имя из двух слов. Каждому принадлежит одно слово.','Как зовётся мост?','Сонный кит'],
+['Камень, ножницы, бумага','Спор на мосту','На счёт три одновременно покажите знак. Камень бьёт ножницы, ножницы режут бумагу, бумага накрывает камень. Ничью переиграйте.','Победитель предлагает плату за проход. Второй отгадывает её по пантомиме. Сыграйте ещё раз, поменявшись ролями рассказчика и отгадчика.','Что берут за проход?','Одно слово'],
+['Города','Слова','Начните с последней буквы платы. По очереди назовите шесть городов, каждый на последнюю букву предыдущего. Пропускайте Ь, Ъ и Ы.','Повторы запрещены. Можно выдумать город, если за пять секунд назовёшь его главное чудо.','Куда пришли?','Остров фонарей'],
+['Испорченный телефон','Слух','Один шепчет новость о городе. Второй изображает её без слов. Первый угадывает, какой слух пошёл по городу.','Смените роли и повторите с новой версией. Сохраните самое забавное искажение.','Как звучит слух теперь?','В гавани плавает дом'],
+['Морской бой','Поиски в тумане','Нарисуйте по сетке 3 × 3, не показывая друг другу. Спрячьте по одному кораблю размером в клетку. Дайте ему имя из слуха.','По очереди называйте координаты. На промах отвечайте расстоянием до корабля в шагах по вертикали и горизонтали в сумме. Играйте, пока оба корабля не найдены.','Что было в трюме?','Карта сада'],
+['Крестики-нолики','План острова','Сыграйте партию за место для тайника с грузом. Три в ряд дают право выбрать любую клетку этой линии. При ничьей тайник в центре.','Во второй партии поменяйтесь знаками. Два выбранных тайника станут концами тоннеля. Если совпали, тоннель идёт вниз.','Как назвать тоннель?','Нора времени'],
+['Перетягивание каната','Судьба тоннеля','Один убеждает открыть тоннель, другой — закрыть. На каждый довод передвиньте воображаемый узел в сторону говорящего.','Через два довода смените стороны. Каждый повторяет самый сильный довод собеседника. Договоритесь об одном условии открытия.','Когда открывается тоннель?','Когда оба молчат'],
+['Затвор','Шахматы','У ворот два коня. Доведите каждого до флажка того же цвета. Ход коня — две клетки вдоль одной оси и одна вдоль другой.','Белые и чёрные ходят по очереди. Брать фигуры нельзя. Тот, кто дошёл, пропускает ходы. Выполните условие тоннеля перед последним ходом.','Что скрывали ворота?','Башню, которая спит'],
+['Общее','Игра в загадки','Каждый тайно придумывает по три свойства того, что за воротами. Назовите их одновременно по одному.','Найдите совпадение или общую черту между разными ответами. Каждый объясняет чужую черту своими словами, пока оба не согласятся.','Что приняли оба?','Умеет видеть сны'],
+['Портал','Ролевая экспедиция · d20','Один ведёт сцену, другой играет героя. За порталом существо с вашим общим свойством. Ведущий даёт ему желание, герой предлагает действие.','Бросьте d20. 1–7 — помеха, 8–14 — успех с ценой, 15–20 — успех и подарок. Смените роли, продолжите с последствиями первого броска и бросьте ещё раз.','С чем вернулись герои?','С колокольчиком великана'],
+['Хор','Ответ из дома','Вспомните первый ритм. Один отбивает его, другой напевает без слов голос того, что вы принесли из экспедиции.','Смените партии. В третий раз оставьте середину пустой и прислушайтесь к звукам вокруг. Выберите один из них.','Какой звук станет сигналом?','Стук в окно'],
+['Рождение вселенной','Игра в игры','Соберите собственную игру из прожитых сцен. Первый выбирает действие, второй — ограничение. Затем поменяйтесь и договоритесь об одном варианте.','Добавьте условие конца. По сигналу из хора сыграйте хотя бы два хода, по одному от каждого. Если возник спор, перепишите правило.','Название вашей игры','Двор за окном'],
+['Догонялки','Дорога домой','Каждый убегает из своего укрытия к дому по одному из трёх путей. Ловец пытается угадать путь.','Если в прятках вас нашли, у ловца две разные попытки, иначе одна. Поменяйтесь ролями. Закончите вечер ходом из вашей новой игры.','Что передадите следующему двору?','Ключ от песочницы']
+];
+const places=['У качелей','За воротами','Под скамьёй','В домике','За деревом','У песочницы'],routes=['По крышам','Через арку','Вдоль реки'];
+const myChoice=0; // Ход записан при переносе партии. Укрытие игрока не влияет на догадку.
+const firstRound=()=>({place:4,guess:5,caught:false});
+function encodeResult(r,k){
+ return 'S · 00 / '+(k+1)+' · '+str(k)+' прячет — '+places[r.place]+'. '+str(!k)+' ищет — '+places[r.guess]+'. '+(r.caught?'Нашёл!':'Мимо!')+' В погоне у '+(k?'Сосед':'Игрока')+(r.caught?' две попытки.':' одна попытка.');
+}
+function relay(v){
+ return v.rounds.map(encodeResult).join('\n')+'\nСледующая карта — 01 · Музыка. Ключ открывает '+(v.answer?.trim()||cards[0][5])+'.';
+}
+function judge(v){
+ let second=v.rounds[1];
+ v.detail=v.rounds.map(encodeResult).join('\n');
+ let title='<small>Решение Двора · 1 из 2</small><p>Сосед спрятал ключ <b>за деревом</b>. Игрок искал <b>в песочнице</b>. Мимо! В догонялках у Игрока одна попытка.</p>';
+ if(!second){
+   if(v.locked!==undefined)return title+'<hr><p class="pop">Ключ спрятан</p><p>Мой ход уже у судьи. Нажми «Ищи!», чтобы Двор сравнил оба хода.</p>'+btn('Ищи!','judge','primary');
+   return title+'<small>Второй заход · прячется Игрок</small><p>Выбери место. Мой ответ уже у Двора.</p><div class="options">'+places.map((q,j)=>btn(q,'hide'+j,v.pick===j?'sel':'','aria-pressed="'+(v.pick===j)+'"')).join('')+'</div><div class="act"><span class="tip">После подтверждения ход закрыт.</span>'+btn('Спрятать ключ','seal','primary',Number.isInteger(v.pick)?'':'disabled')+'</div>';
+ }
+ return title+'<small>Решение Двора · 2 из 2</small><p>Игрок — <b>'+places[second.place]+'</b>. Сосед — <b>'+places[second.guess]+'</b>.</p><p class="pop">'+(second.caught?'Нашёл! В погоне у меня две попытки.':'Мимо! В погоне у меня одна попытка.')+'</p><p>Выбери, что откроет ключ. Скопируй решение в наш чат, чтобы мы вместе продолжили игру.</p>'+btn('Скопировать решение','copy','dark')+'<div id="copied" role="status"></div>';
+}
+async function copyResult(){
+ let v=s.log[0]||s.x;
+ const text=relay(v),out=$('copied');
+ try{await navigator.clipboard.writeText(text);out.textContent='Готово. Вставь в наш чат.'}
+ catch{out.innerHTML='<label>Скопируй решение вручную<textarea readonly></textarea></label>';let box=out.querySelector('textarea');box.value=text;box.select()}
+}
+
+const start=()=>({log:[],x:{rounds:[firstRound()]},seconds:0,run:0,custom:{}}),key='S.courtyard.2026-12-29.duetPublic';
+let s=start();try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+function persist(){try{let value=JSON.stringify(s);if(localStorage.getItem(key)!==value)localStorage.setItem(key,value)}catch{$('store').textContent='Сохранение недоступно. Скачайте дневник до закрытия.'}}
+const elapsed=()=>s.seconds+(s.run?Math.max(0,Math.floor((Date.now()-s.run)/1000)):0);
+function tick(){const t=elapsed();$('time').textContent=(s.run?'Ⅱ ':'▷ ')+two(Math.floor(t/60))+':'+two(t%60)}
+function toggle(){s.seconds=elapsed();s.run=s.run?0:Date.now();persist();tick()}
+$('time').onclick=toggle;setInterval(tick,500);
+const idx=()=>s.log.length, name=i=>cards[i][0], found=i=>s.log[i]?.answer||cards[i][5];
+const btn=(label,action,cl='',extra='')=>'<button class="'+cl+'" data-act="'+action+'" '+extra+'>'+label+'</button>';
+const rules=i=>'<p class="rule">'+esc(cards[i][2])+'</p><p class="rule">'+esc(cards[i][3])+'</p>';
+const mix=xs=>{xs=xs.slice();for(let i=xs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[xs[i],xs[j]]=[xs[j],xs[i]]}return xs};
+const field=(k,v,l)=>'<label for="'+k+'">'+l+'</label><input id="'+k+'" maxlength="160" value="'+esc(v)+'">';
+const fmt=i=>i===10?'Камень · ножницы · бумага':i===20?'Вселенная':i===15?'Канат':name(i);
+function dialog(title,body,more=''){$('modal').innerHTML='<div class="between"><h3>'+esc(title)+'</h3><button id="close" aria-label="Закрыть">×</button></div>'+body+'<div class="row">'+more+btn('К игре','exit','dark')+'</div>';$('close').onclick=()=>$('modal').close();$('modal').showModal()}
+function preview(i){dialog(two(i)+' · '+name(i),'<div class="hint">'+cards[i][1]+'</div>'+rules(i)+'<p class="note">'+cards[i][4]+'<br><b>'+esc(found(i))+'</b>'+(i>=idx()?' (пример)':'')+'</p>')}
+$('help').onclick=()=>dialog('Как играть','<p>Играют Игрок и Сосед. Судья уже записал первый заход. Во втором Игрок тайно прячет ключ, Двор сравнивает его с заранее выбранным ходом Сосед и назначает фору. Ходы хранятся в этом браузере. Это дружеская игра на доверии. Таймер сверху считает общее время без ограничения.</p><p>По центру маршрута обе стороны получают одинаковую возможность действовать. На нечётных картах начинает Сосед, на чётных — Игрок. В сценах с разными ролями меняйтесь местами.</p><p>Часть действий делайте за экраном. Когда сыграли, впишите находку или примите пример. На следующей карте она станет частью сюжета. Перечитать любую карту можно на маршруте.</p><p>Связи с чатом в фоне нет. Передайте решение судьи в чат и разыграйте следующие сцены вместе. На экране вводите наши ходы. Очки в творческих заданиях не начисляются.</p>');
+$('reset').onclick=()=>dialog('Начать заново?','<p>Вернёмся ко второму заходу в прятках. Все дальнейшие ходы будут стёрты. Сначала можно скачать дневник.</p>',btn('Скачать','save')+btn('Новая партия','reset'));
+function customText(){return ['Сигнал — '+found(19),s.custom.move,s.custom.limit,s.custom.end].filter(Boolean).join('\n')}
+function journal(){return s.log.map((entry,i)=>'<details><summary>'+two(i)+' · '+esc(name(i))+'</summary><p>'+esc(entry.answer)+'</p><div class="hint">'+esc(entry.detail)+'</div></details>').join('')}
+$('book').onclick=()=>dialog('Дневник двора',idx()?'<p>Сыграно '+idx()+' из 22</p>'+journal():'<p>'+esc(s.x.detail)+'</p>',btn('Скачать','save'));
+function download(){let lines=['ДВОР • ИГРА В ИГРЫ','Двое или две команды, один экран, листы бумаги и карандаши. Чередуйте начинающую сторону. Каждая находка переходит в следующую сцену.','Сыграно '+idx()+'/22. Общее время в секундах — '+elapsed()];cards.forEach(([title,sub,r1,r2,q,ex],i)=>{lines.push('',two(i)+'  '+title+'  /  '+sub,r1,r2,q+' '+(s.log[i]?.answer||'Пример — '+ex));if(s.log[i]?.detail)lines.push(s.log[i].detail)});if(!idx())lines.push('','Текущая партия · Прятки',s.x.detail);if(s.custom.move)lines.push('','ВАША ИГРА • '+found(20),customText());let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='Двор — правила и дневник.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('save').onclick=download;
+let secret=null, guesses=[],phase=0,seq=0,ac;
+const x=()=>s.x, str=a=>a?'Игрок':'Сосед';
+function show(){
+ const i=idx(),v=x();
+ $('hero').classList.toggle('compact',i>0);$('count').textContent=i+' / 22';$('track').firstElementChild.style.width=i/22*100+'%';
+ $('names').innerHTML=cards.map((c,j)=>btn('<b>'+(j<i?'✓ ':two(j))+'</b>'+fmt(j)+(j===0||j===21?'<span>'+(j?'погоня':'укрытие')+'</span>':''),'card'+j,'slot '+(j===0||j===21?'gate ':'')+(j===i?'on':j<i?'done':''))).join('');
+ if(i===22){$('page').innerHTML='<small>22 / 22 · Двор пройден</small><h2>'+esc(found(20))+'</h2><p class="lede">Теперь ваши правила. Передайте их следующей паре.</p><p class="note" style="white-space:pre-line">'+esc(customText())+'</p><p>'+esc(s.log[21].detail)+'</p><p class="hint">Подарок следующему двору · '+esc(found(21))+'</p><div class="act">'+btn('Скачать дневник','save','primary')+btn('Сыграть ещё','again')+'</div>';return}
+ let c=cards[i];
+ $('page').innerHTML='<div class="between"><small>Карта '+two(i)+' &nbsp; / &nbsp; '+c[1]+'</small><span class="quiet">'+(i===0||i===21?'Судья · Двор':'Начинает '+str(i%2===0))+'</span></div><h2>'+c[0]+'</h2>'+(i?'<div class="note"><small>Из игры «'+name(i-1)+'»</small><p class="pop">'+esc(found(i-1))+'</p></div>':'')+(i?rules(i):'')+'<div id="prop"></div>'+field('answer',v.answer??c[5],c[4])+'<div class="act"><span class="tip">'+(i<21?'Дальше · '+name(i+1):'Финал вечера')+'</span>'+btn(i===21?'Завершить круг':'Сыграли →','next','primary','id="next"')+'</div>';
+ tools()
+}
+function hunt(i,v){
+ v.rounds??=[];v.tried??=[];
+ let j=v.rounds.length;
+ v.detail=v.rounds.map((r,k)=>str(k)+' · '+routes[r.place]+' — '+(r.caught?'пойман':'ушёл')).join('. ');
+ if(j===2)return '<p class="pop">'+esc(v.detail)+'</p><p>Закончите нашу игру последним общим ходом.</p>';
+ const r=s.log[0].rounds[j], k=r.caught?2:1;
+ return '<small>Заход '+(1+j)+' / 2 · Старт — '+places[r.place]+'</small><p>'+esc(v.detail)+'</p><p>'+(j===0?'Я уже выбрал дорогу. Игрок, где будешь меня ловить? Осталось попыток — '+(k-v.tried.length)+'.':'Теперь убегаешь ты. Выбери путь. Мои попытки уже записаны. Их '+k+'.')+'</p><div class="options">'+routes.map((n,m)=>btn(n,'chase'+m,'',v.tried.includes(m)?'disabled':'')).join('')+'</div>'
+}
+function ready(i,v){if(i===0||i===21)return v.rounds.length===2;if(i===2)return v.cards.length===2;if(i===7)return v.won.length===8;if(i===14)return v.games.length>=2;if(i===18)return v.rolls.length===2;if(i===3||i===16)return arrived(v,0)&&arrived(v,1);if(i===20)return ['move','limit','end'].every(k=>s.custom[k]?.trim());return true}
+function rhythm(v){v.pattern??=Array(16).fill(false);v.detail=v.pattern.slice(0,8).map(a=>a?'●':'·').join('')+' / '+v.pattern.slice(8).map(a=>a?'●':'·').join('');return ['Сосед','Игрок'].map((t,j)=>'<small>'+t+'</small><div class="pad">'+Array.from({length:8},(_,k)=>btn(v.pattern[j*8+k]?'●':'·','beat'+(j*8+k),v.pattern[j*8+k]?'hot':'','aria-label="'+t+' удар '+(k+1)+'" aria-pressed="'+v.pattern[j*8+k]+'"')).join('')+'</div>').join('')+'<div class="row" style="margin-top:12px">'+btn('▷ Свой ритм','listen','dark')+btn('Очистить','clear')+'</div>'}
+function listen(){const token=++seq;try{ac??=new AudioContext();ac.resume()}catch{}let n=0;function frame(){if(token!==seq)return;document.querySelectorAll('.playing').forEach(q=>q.classList.remove('playing'));if(n===16)return;for(let j of [n%8,8+n%8]){document.querySelector('[data-act="beat'+j+'"]')?.classList.add('playing');if(ac&&x().pattern[j]){let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=j<8?190:550;o.frequency.exponentialRampToValueAtTime(j<8?74:235,t+.075);g.gain.value=.16;g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(ac.destination);o.start();o.stop(t+.14)}}n++;setTimeout(frame,300)}frame()}
+const arrived=(v,a)=>v.pos[a]===v.goals[a]||idx()===3&&Math.floor(v.pos[a]/4)===(a?3:0);
+function valid(v,n){let a=v.turn,p=v.pos[a],dx=Math.abs(n%4-p%4),dy=Math.floor(n/4)-Math.floor(p/4);if(v.pos.includes(n)||arrived(v,a))return false;return idx()===16?dx*Math.abs(dy)===2:dy===(a?1:-1)&&dx===1||dy===(a?2:-2)&&dx===2&&(n+p)/2===v.pos[1-a]}
+function board(v,i){let chess=i===16;v.pos??=chess?[12,3]:[13,2];v.goals=chess?[2,13]:[0,15];v.turn??=chess?1:0;v.moves??=0;
+ let done=arrived(v,0)&&arrived(v,1);v.detail=(done?'Оба дошли. ':'')+'Ходов — '+v.moves;
+ return '<div class="hint">'+(done?'Оба дошли!':('Ход '+str(v.turn)+' · '+(v.turn?'чёрные ↓':'белые ↑')+' · '+(chess?'к своему флажку':'к дальнему краю')))+'</div><div class="board" style="grid-template-columns:repeat(4,1fr)">'+Array.from({length:16},(_,n)=>btn(v.pos[0]===n?(chess?'♘':'○'):v.pos[1]===n?(chess?'♞':'●'):chess&&v.goals.includes(n)?n===2?'⚐':'⚑':valid(v,n)?'·':'','step'+n,valid(v,n)?'sel':(n+Math.floor(n/4))%2?'alt':'',valid(v,n)?'':'disabled')).join('')+'</div>'+btn('Расставить заново','restart','mini')}
+const combos=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function xo(v){v.games??=[];v.grid??=Array(9).fill('');let g=v.grid,w=combos.find(c=>g[c[0]]&&c.every(k=>g[k]===g[c[0]]));v.line=w||(!g.includes('')?[4]:null);v.detail='Тайники — '+v.games.join(', ');if(v.games.length===2)return v.detail;
+ v.mark=g.filter(Boolean).length%2?'O':'X';return '<div class="hint">Партия '+(v.games.length+1)+' · '+(v.line?'Выберите жёлтую клетку для тайника':'Ход '+str((v.games.length+(v.mark==='X'?1:0))%2)+' · '+v.mark)+'</div><div class="board" style="grid-template-columns:repeat(3,1fr)">'+g.map((m,k)=>btn(m||'·','xo'+k,v.line?.includes(k)?'sel':'',v.line?!v.line.includes(k)?'disabled':'':m?'disabled':'')).join('')+'</div>'}
+function tools(){let i=idx(),v=x(),h='';
+ if(i===0)h=judge(v);
+ if(i===21)h=hunt(i,v);
+ if(i===1)h=btn('Решение о прятках для чата','copy')+'<div id="copied" role="status"></div>';
+ if(i===1||i===19){if(i===19)v.pattern??=s.log[1].pattern.slice();h+='<p>Включите удары нажатием на клетки. Кнопка внизу проиграет две петли.</p>'+rhythm(v)}
+ if(i===2){v.deck??=mix(['Ракушка','Часы','Ложка','Ключ','Барабан','Шишка','Бутылка','Газета','Зонт','Ведро']);v.cards??=[];v.detail=v.cards.map(n=>v.deck[n]).join(' + ');h='<div class="options">'+v.deck.slice(0,6).map((t,n)=>btn(v.cards.includes(n)?t:'✦ '+(n+1),'draw'+n,v.cards.includes(n)?'sel':'',v.cards.length===2||v.cards.includes(n)?'disabled':'')).join('')+'</div>'}
+ if(i===3||i===16)h=board(v,i);
+ if(i===7){v.faces??=mix(['☀','☾','♧','♢','☀','☾','♧','♢']);v.open??=[];v.won??=[];v.turn??=0;h='<p class="hint">'+(v.won.length===8?'Все пары вместе':v.open.length===2?'Разные! Нажмите, чтобы передать ход.':'Ищет '+str(v.turn))+'</p><div class="board" style="grid-template-columns:repeat(4,1fr)">'+v.faces.map((t,k)=>btn(v.open.includes(k)||v.won.includes(k)?t:'?','pair'+k,v.won.includes(k)?'alt':'',v.won.includes(k)||v.open.includes(k)||v.open.length===2?'disabled':'')).join('')+'</div>'+(v.open.length===2?btn('Закрыть и передать','flip','dark'):'')}
+ if(i===8)h='<div class="board" style="grid-template-columns:repeat(2,1fr);max-width:150px">'+[4,3,1,2].map(n=>btn(n,'hop'+n,v.hop===n?'sel':'')).join('')+'</div>';
+ if(i===14)h=xo(v);
+ if(i===18){v.rolls??=[];v.detail=v.rolls.map((n,k)=>str(k===0)+' · '+n+' — '+(n<8?'помеха':n<15?'успех с ценой':'успех и подарок')).join('. ');h='<p class="hint">'+v.detail+'</p>'+(v.rolls.length<2?btn('Бросить d20 · '+str(v.rolls.length===0),'roll','dark'):'Оба побывали героями.')}
+ if(i===20){let c=s.custom;c.move??='По очереди показываем без слов, как работает «'+found(2)+'».';c.limit??='На каждый жест отвечаем жестом «'+found(6)+'». Каждый раз добавляем новое движение.';c.end??='После трёх обменов вместе говорим «'+found(7)+'».';
+ h='<small>Ваш черновик · можно менять</small>'+field('move',c.move,'Что делаем?')+field('limit',c.limit,'Какое правило соблюдаем?')+field('end',c.end,'Как заканчиваем?')}
+ const wait=i===0&&v.rounds.length<2;
+ $('answer').hidden=wait;document.querySelector('[for=answer]').hidden=wait;$('next').parentNode.hidden=wait;
+ $('prop').hidden=!h;$('prop').innerHTML=h;$('next').disabled=!ready(i,v);persist()
+}
+document.addEventListener('input',e=>{let id=e.target.id;if(id==='answer')x().answer=e.target.value;else if(['move','limit','end'].includes(id)){s.custom[id]=e.target.value;$('next').disabled=!ready(20,x())}persist()});
+function advance(){seq++;secret=null;guesses=[];phase=0;show();if(innerWidth<741)$('page').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [,a,d]=b.dataset.act.match(/^([a-z]+)(\d*)$/),n=Number(d),i=idx(),v=x();
+ if(a==='card')return preview(n);
+ if(a==='save')return download();
+ if(a==='again')return $('reset').click();
+ if(a==='reset'){$('modal').close();s=start();advance();tick();window.scrollTo(0,0);return}
+ if(a==='exit')return $('modal').close();
+ if(a==='next'){if(!ready(i,v))return;v.answer=$('answer').value.trim()||cards[i][5];if(i===20)v.detail=customText();s.log.push(v);s.x={};if(idx()===22&&s.run)toggle();persist();advance();return}
+ if(a==='copy')return copyResult();
+ if(i===0&&['hide','seal','judge'].includes(a)){
+  let prev;try{prev=JSON.parse(localStorage.getItem(key))}catch{}
+  if(prev&&(prev.log.length||prev.x.rounds.length>v.rounds.length||prev.x.locked!==undefined&&prev.x.locked!==v.locked)){s=prev;advance();return}
+  if(v.rounds.length!==1)return;
+  if(a==='hide'&&v.locked===undefined&&n>=0&&n<6)v.pick=n;
+  if(a==='seal'&&Number.isInteger(v.pick)&&v.locked===undefined){v.locked=v.pick;delete v.pick}
+  if(a==='judge'&&Number.isInteger(v.locked)){v.rounds.push({place:v.locked,guess:myChoice,caught:v.locked===myChoice});delete v.locked}
+  tools();return
+ }
+ if(a==='chase'&&i===21&&v.rounds.length<2){
+ const j=v.rounds.length,k=s.log[0].rounds[j].caught?2:1;
+ if(j===0){v.tried.push(n);if(n===1||v.tried.length===k){v.rounds.push({place:1,caught:n===1});v.tried=[]}}
+ else v.rounds.push({place:n,caught:[2,0].slice(0,k).includes(n)})
+ }
+ if(a==='listen')return listen();
+ if(a==='beat')v.pattern[n]=!v.pattern[n];
+ if(a==='clear'){seq++;v.pattern.fill(false)}
+ if(a==='draw')v.cards.push(n);
+ if(a==='step'&&valid(v,n)){v.pos[v.turn]=n;v.moves++;if(!arrived(v,1-v.turn))v.turn=1-v.turn}
+ if(a==='restart'){delete v.pos;delete v.turn;v.moves=0}
+ if(a==='pair'){v.open.push(n);if(v.open.length===2&&v.faces[v.open[0]]===v.faces[n]){v.won.push(...v.open);v.open=[];v.turn=1-v.turn}}
+ if(a==='flip'){v.open=[];v.turn=1-v.turn}
+ if(a==='hop')v.hop=n;
+ if(a==='xo'){if(v.line){v.games.push(n+1);delete v.grid}else v.grid[n]=v.mark}
+ if(a==='roll')v.rolls.push(1+Math.floor(Math.random()*20));
+ tools()
+});
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);advance();tick()}});
+ show();tick();
+</script></html>

@@ -1,0 +1,127 @@
+{
+  "bsd": {
+    "coefficient_bound": 4096,
+    "compared_indices_coprime_to_6_per_curve": 1365,
+    "curves": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "dual_coefficients": [
+      "1/9",
+      "-2/9",
+      "2/3",
+      "-1"
+    ],
+    "edges": 6,
+    "excluded_classes_d_class_modulus": [
+      [
+        2,
+        2,
+        16
+      ],
+      [
+        3,
+        2,
+        27
+      ],
+      [
+        3,
+        3,
+        9
+      ],
+      [
+        3,
+        6,
+        9
+      ],
+      [
+        6,
+        2,
+        16
+      ],
+      [
+        6,
+        3,
+        9
+      ],
+      [
+        6,
+        6,
+        9
+      ]
+    ],
+    "good_primes_per_curve": 562
+  },
+  "control": {
+    "single_errors_corrected": 2916,
+    "two_error_ambiguity": true
+  },
+  "hodge": {
+    "characters": 4,
+    "induction_steps_tested": 99,
+    "quartic_cancellations": 441
+  },
+  "logic": {
+    "full_parities": [
+      1,
+      -1
+    ],
+    "shared_proper_nonempty_marginals": 14
+  },
+  "ns": {
+    "min_nonzero_squared_sum": 160000,
+    "squared_radii": [
+      120000,
+      120401
+    ],
+    "upper_bound_residual_factor": "81/399"
+  },
+  "rh": {
+    "cosine_coefficients": [
+      10,
+      16,
+      8,
+      2
+    ],
+    "rational_cosines": 1001
+  },
+  "ribbon": {
+    "counts": {
+      "orders_before_wave_filter": 21565440,
+      "signs": 936
+    },
+    "genus": {
+      "1": 1680,
+      "2": 21936,
+      "3": 44992,
+      "4": 8576
+    },
+    "uncut": {
+      "3": 1680,
+      "4": 21936,
+      "5": 44992,
+      "6": 8576
+    }
+  },
+  "ym": {
+    "TV_chords": 900,
+    "moments": [
+      [
+        "1",
+        "2/5",
+        "1/5",
+        "14/125",
+        "44/625"
+      ],
+      [
+        "1",
+        "2/5",
+        "1/5",
+        "14/125",
+        "41/625"
+      ]
+    ]
+  }
+}

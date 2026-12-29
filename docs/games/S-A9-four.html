@@ -1,0 +1,74 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>S · Развилка в 240</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091a29;color:#fbf3df;font:16px/1.5 system-ui,sans-serif;--m:#74e5cc;--b:#96c6ff;--v:#d6b3ff;--g:#ffcc83;--l:#344d61}
+main{max-width:1120px;margin:auto;padding:29px clamp(14px,4vw,48px)}small{letter-spacing:.08em;font-weight:600;color:var(--m)}
+h1,h2{font:normal clamp(32px,4vw,47px)/1.12 Georgia,serif;margin:10px 0 14px}h2{font-size:26px}p{color:#b4c7d6;margin:9px 0}b{color:#fbf3df}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top{justify-content:space-between}
+button{background:#112b3f;border:1px solid var(--l);padding:8px 15px;color:inherit;font:inherit;cursor:pointer;border-radius:9px}
+button:hover,button:focus-visible{outline:2px solid var(--m)}
+button[aria-pressed=true]{border-color:var(--g);background:#45362a;color:var(--g)}
+#routes{display:grid;grid-template-columns:90px repeat(5,1fr);align-items:center;gap:8px;margin:21px 0 12px;text-align:center;font:600 clamp(16px,2.6vw,27px) system-ui}
+#routes span{font-size:14px;color:#b4c7d6}#routes strong{font-size:17px;text-align:left}
+#routes div{border:1px solid transparent;padding:11px 0;border-radius:9px;background:#122c40}
+#routes .a{color:var(--m);background:#12393e}#routes .b{color:var(--v);background:#302e48}
+#routes .focus{border-color:var(--g)}
+#status{color:var(--g);margin-bottom:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:start;border-top:1px solid var(--l);padding:21px 0;margin-top:16px}
+#counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0}
+#counts button{padding:7px 0;font-size:20px}#counts span{display:block;font-size:12px;color:#bdd0d9}
+#field{display:grid;grid-template-columns:36px repeat(4,1fr);align-items:center;gap:5px;text-align:center;margin-top:14px}
+#field div{font-size:19px;padding:6px 0;border-radius:7px;border:1px solid transparent}
+#field .dead{color:#617588;background:#0c2030;text-decoration:line-through}#field .live{background:#17433f;color:var(--m)}
+#field .face{color:var(--v);background:#302e48}#field .chosen{border-color:var(--g)}
+#field span{font-size:13px;color:#b4c7d6}
+#projection{margin:15px 0;padding:15px;border-radius:10px;background:#10293c;color:var(--v);font-size:19px}
+details{border-top:1px solid var(--l);padding:14px 0}summary{cursor:pointer}code{color:var(--m)}
+@media(max-width:750px){.pair{grid-template-columns:1fr}#routes{grid-template-columns:54px repeat(5,1fr);gap:4px}#routes strong,#routes span{font-size:12px}#routes div{padding:9px 0}button{padding:6px 12px}}
+</style></head>
+<body><main><small>S　/　A₉　/　ПЕРВАЯ ЧЕТВЁРКА</small>
+<div class="row top"><h1>Развилка в 240</h1><div class="row" id="starts"></div></div>
+<p>Выбери старт из первого блока. Каждый ход верхней строки умножает текущее число справа на 2, нижней — на 498. Изменяется только правый множитель.</p>
+<div id="routes"></div><div id="status" aria-live="polite"></div>
+<div class="pair"><div><h2>Что остаётся после каждого хода</h2>
+<p>Запускаем все 16 точек сразу. С множителем 2 они остаются различными. Ниже показано, сколько разных значений остаётся при множителе 498. Нажми на любой шаг.</p>
+<div id="counts"></div><div id="field"></div><p id="stats"></p>
+</div><div><h2>Общая грань помнит столбец</h2>
+<p>Левое умножение P(x) = 496 ⋆ x отправляет каждое число в тот же столбец блока IV. Все четыре точки грани остаются на месте.</p>
+<div id="projection"></div>
+<p>Из первого блока четыре хода с множителем 2 ведут во второй блок. С общими для обеих строк первыми тремя переходами 2 → 12 → 14 → 240 расхождение из старта 2 видно лишь на четвёртом шаге. При старте ближе к 240 оно видно раньше.</p>
+<p><b>Прямой и обратный путь.</b> Из любой точки первой четвёрки четыре хода с множителем 498 ведут на грань. Ещё четыре с множителем 2 возвращают в исходную точку. Для произвольного старта из всех 16 точек возвращается лишь его представитель в первом блоке.</p>
+</div></div>
+<details><summary>Почему на грани маршрут замыкается за четыре шага?</summary>
+<p>Введём T(x) = x ⋆ 2 и F(x) = x ⋆ 498. Так как P(2) = 498, левая самодистрибутивность даёт <code>P(T(x)) = P(x) ⋆ P(2) = F(P(x))</code>. На общей грани F идёт по кругу 498 → 508 → 510 → 512 → 498. На всём периоде проверено <code>F⁴(x) = P(x)</code>.</p>
+<p>За один ход у F совпадают четыре выхода из концов блоков. 240, 256, 496 и 512 дают 498. За оставшиеся три хода сходятся и остальные столбцы. Для проверки сохранились все 256 произведений периода прямо в этой странице.</p></details>
+<details><summary>Проверить одно произведение</summary><div class="row"><select id="left"></select> ⋆ <select id="right"></select><b id="value"></b></div></details>
+</main>
+<script>
+const C=[2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512],M=[[12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512, 12, 496, 508, 512], [14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512, 14, 496, 510, 512], [240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512, 240, 256, 496, 512], [242, 252, 254, 256, 498, 508, 510, 512, 242, 252, 254, 256, 498, 508, 510, 512], [252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512, 252, 256, 508, 512], [254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512, 254, 256, 510, 512], [256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512, 256, 512], [258, 268, 270, 496, 498, 508, 510, 512, 258, 268, 270, 496, 498, 508, 510, 512], [268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512, 268, 496, 508, 512], [270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512, 270, 496, 510, 512], [496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512, 496, 512], [498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512, 498, 508, 510, 512], [508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512, 508, 512], [510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512, 510, 512], [512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512, 512], [2, 12, 14, 240, 242, 252, 254, 256, 258, 268, 270, 496, 498, 508, 510, 512]],$=id=>document.getElementById(id),mul=(x,y)=>M[C.indexOf(x)][C.indexOf(y)],P=x=>mul(496,x)
+const trace=(x,b)=>{let a=[x];for(let i=0;i<4;i++)a.push(mul(a[i],b));return a}
+const words=['I','II','III','IV'],all=C.map(x=>trace(x,498))
+let i=0,k=4
+function button(id,html,fn){const b=document.createElement('button');b.innerHTML=html;b.onclick=fn;$(id).append(b)}
+C.slice(0,4).forEach((v,j)=>button('starts',String(v),()=>{i=j;draw()}))
+for(let j=0;j<=4;j++)button('counts','<span>Шаг '+j+'</span>'+new Set(all.map(path=>path[j])).size,()=>{k=j;draw()})
+function draw(){
+ let x=C[i],a=trace(x,2),b=all[i],first=a.findIndex((v,j)=>v!==b[j])
+ ;[...$('starts').children].forEach((e,j)=>e.setAttribute('aria-pressed',String(i===j)))
+ ;[...$('counts').children].forEach((e,j)=>e.setAttribute('aria-pressed',String(k===j)))
+ let r='<span></span>'+a.map((v,j)=>'<span>'+(j?'Шаг '+j:'Старт')+'</span>').join('')
+ for(const [title,path,c] of [['⋆ 2',a,'a'],['⋆ 498',b,'b']]){
+ r+='<strong>'+title+'</strong>'+path.map((v,j)=>'<div class="'+(j>=first?c:'')+(j===k?' focus':'')+'">'+v+'</div>').join('')
+ }
+ $('routes').innerHTML=r
+ $('status').textContent='Первое различие на шаге '+first+'. Из 240 верхний путь ведёт в 242, нижний — в 498.'
+ let live=new Set(all.map(path=>path[k]))
+ $('field').innerHTML=C.map((v,j)=>(j%4?'':'<span>'+words[j>>2]+'</span>')+'<div class="'+(live.has(v)?(j>=12?'face':'live'):'dead')+(v===b[k]?' chosen':'')+'">'+v+'</div>').join('')
+ $('stats').textContent='Разных значений — '+live.size+' из 16. Из '+x+' за '+k+' шагов получаем '+b[k]+'.'
+ $('projection').textContent='496 ⋆ '+x+' = '+P(x)+'　·　'+P(x)+' → '+trace(P(x),2).slice(1).join(' → ')
+}
+function calc(){$('value').textContent=' = '+mul(+$('left').value,+$('right').value)}
+for(const id of ['left','right']){$(id).innerHTML=C.map(v=>'<option>'+v+'</option>').join('');$(id).onchange=calc}
+$('left').value='240';$('right').value='498';calc();draw()
+</script></body></html>
