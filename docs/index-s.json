@@ -264,5 +264,10 @@
  {
   "name": "Тайна зеркала",
   "path": "index.html#veil"
+ },
+ {
+  "name": "Скайдайв · Желание",
+  "path": "index.html#game=wish.html",
+  "category": "Магия"
  }
 ]

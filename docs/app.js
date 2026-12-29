@@ -207,7 +207,7 @@ $('info').onclick=()=>{
 function route(){
  const t=tag(),entry=games.find(g=>'game='+g[1]===t)
  if(entry){
-  $('play').hidden=false;$('gameTitle').textContent=entry[0];$('frame').src='games/'+entry[1];return
+  $('play').hidden=false;$('gameTitle').textContent=entry[0];$('frame').src=entry[1]==='wish.html'?'wish.html':'games/'+entry[1];return
  }
  $('play').hidden=true;$('frame').removeAttribute('src')
  if(['games','copies'].includes(t)){$(t).scrollIntoView();return}

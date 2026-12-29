@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none';form-action 'none'">
+<title>Скайдайв · Желание</title>
+<style>
+*{box-sizing:border-box}
+body{background:#09232f;color:#fff8e3;font:16px/1.5 system-ui,sans-serif;margin:0;min-height:100svh;display:grid;align-content:center}
+main{width:min(980px,94%);margin:0 auto;padding:18px 0 24px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav{margin-bottom:24px;font-size:15px}
+a{color:#abecd6;text-underline-offset:4px}
+a:hover{color:#ffcb98}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(2.5rem,6vw,4.3rem)/1.07 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:2rem}
+p{margin:8px 0;color:#d5e5e6}
+#sky{height:clamp(285px,52svh,550px);position:relative;isolation:isolate;overflow:hidden;border-radius:24px;margin:18px 0 14px;background:#174463;touch-action:manipulation}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+button{font:inherit;font-weight:570;border:1px solid #739598;background:transparent;color:inherit;border-radius:30px;cursor:pointer;padding:11px 19px;min-height:46px}
+button:hover{background:#28505a}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #ffbd7d;outline-offset:4px}
+button.primary{background:#aff1d8;color:#0c3035;border-color:transparent}
+button.primary:hover{background:#ffe1bd}
+.star{position:absolute;transform:translate(-50%,-50%);height:62px;width:62px;border:0;padding:0;background:radial-gradient(closest-side,#ffeabd77,transparent);color:#fff3a9;display:grid;place-items:center}
+.star:hover{background:#fff4ae33}
+.star svg{filter:drop-shadow(0 0 8px #ffdd77);animation:glow 2.5s ease-in-out infinite alternate}
+.star:nth-of-type(2) svg{animation-delay:-1.4s}
+.star:nth-of-type(3) svg{animation-delay:-.9s}
+.star:disabled{cursor:default}
+@keyframes glow{to{transform:scale(1.18)}}
+#meter{color:#ffce89;letter-spacing:4px;font-size:1.5rem}
+#message{color:#ffe0ad;font-size:1.15rem}
+#end{padding:4px 0}
+.row{justify-content:flex-start;margin-top:14px}
+[hidden]{display:none!important}
+dialog{width:min(480px,92%);max-height:92svh;background:#fff9e7;color:#10353a;border:none;padding:28px;border-radius:22px}
+dialog::backdrop{background:#041722aa}
+dialog p{color:#35545a}
+dialog .primary{background:#10584e;color:white}
+dialog .primary:hover{background:#133645}
+dialog button:hover{background:#f3e7ce}
+textarea{font:inherit;color:inherit;width:100%;height:120px;resize:vertical;padding:14px;border:1px solid #779b95;border-radius:12px;background:#fffdf7;margin:12px 0 0}
+label{display:block;margin-top:12px}
+#preview{overflow-wrap:anywhere;white-space:pre-wrap;padding:14px;background:#e9f0e5;border-radius:9px}
+@media(max-width:600px){main{width:92%;padding:12px 0}#sky{border-radius:16px;margin:12px 0;height:clamp(260px,48svh,450px)}button{padding:10px 13px}.row{gap:8px}nav{margin-bottom:14px}dialog{padding:20px}#meter{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.star svg{animation:none}}
+</style>
+<main>
+<nav id="nav"><a href="index.html#games">Остров S</a><a href="https://s-1379-ideas.purpledell1024.chatgpt.site/" rel="noreferrer">Банк идей</a></nav>
+<header><h1>Скайдайв</h1><span id="meter" role="img" aria-label="Собрано 0 из 3">☆☆☆</span></header>
+<p id="hint">Загадай желание про себя. Коснись трёх звёзд в любом порядке.</p>
+<div id="sky"><canvas aria-hidden="true"></canvas></div>
+<section aria-live="polite"><p id="message">К какой звезде полетим?</p></section>
+<div id="end" hidden>
+<div class="row"><button id="again" class="primary">Ещё полёт</button><button id="real">Хочу сделать шаг в жизни</button></div>
+<p id="saved" role="status"></p>
+</div>
+<dialog id="note" aria-labelledby="ask">
+<h2 id="ask">Моё желание</h2>
+<p>Можно оставить его в игре. Если хочешь, запиши один шаг для себя.</p>
+<div id="write"><label for="step">Чего мне хочется?</label>
+<textarea id="step" maxlength="600" autocomplete="off" placeholder="Хочу встретить рассвет у воды…"></textarea>
+<p id="err" role="alert"></p>
+<div class="row"><button id="next" class="primary">Прочитать ещё раз</button><button class="cancel">Оставить в игре</button></div></div>
+<div id="check" hidden>
+<p id="preview"></p>
+<p>Сохранить эту записку файлом на устройстве? Она останется у тебя. Никому её не отправим.</p>
+<div class="row"><button id="save" class="primary">Да, сохранить себе</button><button id="edit">Изменить</button><button class="cancel">Передумал</button></div>
+</div>
+</dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),sky=$('sky'),c=sky.querySelector('canvas'),g=c.getContext('2d');
+if(self!==top)$('nav').hidden=true;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let w,h,x,y,dx,dy,vx,vy,goal,score,buttons=[],dawn=0,t=0,prev=0,trail=[],sparks=[];
+const points=[[.18,.44],[.53,.20],[.82,.53]];
+let seed=1379;
+function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const dust=Array.from({length:105},()=>[rnd(),rnd()*.73,.4+rnd()*1.2]);
+const peaks=Array.from({length:3},()=>Array.from({length:30},()=>rnd()));
+function reset(){
+ score=0;goal=null;dawn=0;x=dx=.38;y=dy=.54;vx=vy=0;trail=[];sparks=[];
+ for(const b of buttons)b.remove();
+ buttons=points.map(([a,b],i)=>{
+ const el=document.createElement('button');el.className='star';el.style.left=a*100+'%';el.style.top=b*100+'%';
+ el.setAttribute('aria-label','Звезда '+(i+1)+' из 3');
+ el.innerHTML='<svg width="38" height="38" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-19Q2-3 16 0Q2 3 0 19Q-2 3-16 0Q-2-3 0-19Z" fill="currentColor" stroke="#fff9da" stroke-width="1.5"/></svg>';
+ el.onclick=()=>{goal=i;dx=a;dy=b;for(const o of buttons)o.disabled=true;if(reduced.matches){x=dx;y=dy;collect()}};
+ sky.append(el);return el});
+ $('end').hidden=true;$('saved').textContent='';$('message').textContent='К какой звезде полетим?';meter()
+}
+function meter(){
+ $('meter').textContent='★'.repeat(score)+'☆'.repeat(3-score);
+ $('meter').setAttribute('aria-label','Собрано '+score+' из 3')
+}
+function collect(){
+ const i=goal;goal=null;score++;meter();
+ buttons[i].hidden=true;
+ for(const b of buttons)b.disabled=false;
+ for(let j=0;j<22;j++){const a=rnd()*Math.PI*2,s=20+90*rnd();sparks.push([x*w,y*h,Math.cos(a)*s,Math.sin(a)*s,1])}
+ $('message').textContent=['','Одна искра у тебя. Выбери следующую.','Ещё одна звезда, и небо расцветёт.','Ты зажёг северное сияние.'][score];
+ if(score===3){$('end').hidden=false;dx=.5;dy=.48;if(reduced.matches){dawn=1;x=dx;y=dy}}
+}
+function circle(a,b,r,color){g.beginPath();g.arc(a,b,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function draw(time){
+ const dt=Math.max(.001,Math.min(.035,(time-prev)/1000));prev=time;
+ const still=reduced.matches;
+ if(!still)t+=dt;
+ if(still){x=dx;y=dy;vx=vy=0;if(score===3)dawn=1}
+ else{
+ vx+=((dx-x)*38-vx*10)*dt;vy+=((dy-y)*38-vy*10)*dt;x+=vx*dt;y+=vy*dt;
+ if(score===3)dawn=Math.min(1,dawn+dt*.65);
+ }
+ if(goal!==null&&Math.hypot((dx-x)*w,(dy-y)*h)<8)collect();
+ let bg=g.createLinearGradient(0,0,0,h);
+ for(const [v,col] of [[0,'#0c254b'],[.39,'#265486'],[.69,'#bb8393'],[.84,'#ffb18a'],[1,'#ffe3ae']])bg.addColorStop(v,col);
+ g.fillStyle=bg;g.fillRect(0,0,w,h);
+ if(dawn){
+ g.save();g.globalCompositeOperation='screen';
+ for(let j=0;j<3;j++){
+ const color=['#65ffd3','#a8a4ff','#53fbff'][j];
+ for(let i=0;i<w;i+=4){
+ let a=i/w,b=h*(.29+.10*j+.11*Math.sin(a*6+t*.5+j)+.05*Math.sin(a*13-t*.6));
+ const v=g.createLinearGradient(0,b-h*.39,0,b+12);
+ v.addColorStop(0,color+'00');v.addColorStop(.87,color);v.addColorStop(1,color+'00');
+ g.fillStyle=v;g.globalAlpha=dawn*(.45+.09*Math.cos(i*.58+t));g.fillRect(i,b-h*.39,4,h*.39+12)
+ }}
+ g.restore()
+ }
+ for(const [a,b,r] of dust){g.globalAlpha=.55+.32*Math.sin(t*1.6+a*98);circle(a*w,b*h,r,'#fffce8')}
+ g.globalAlpha=1;
+ const moon=Math.min(w,h)*.059;
+ g.save();g.translate(.811*w,.175*h);g.rotate(-.48);g.beginPath();g.arc(0,0,moon,Math.PI*.5,Math.PI*1.5);g.bezierCurveTo(-moon*.6,-moon*.48,-moon*.6,moon*.48,0,moon);g.fillStyle='#fff2c7';g.fill();g.restore();
+ for(let j=0;j<3;j++){
+ g.fillStyle=['#856882','#37476d','#122f49'][j];g.beginPath();g.moveTo(0,h);
+ let p=peaks[j];
+ for(let i=0;i<p.length;i++){let f=i/(p.length-1);g.lineTo(f*w,h*(.72+j*.091-.13*p[i]+.13*Math.sin(f*3.14)+Math.sin(i*.66+j)*.042))}
+ g.lineTo(w,h);g.closePath();g.fill();
+ }
+ const px=x*w,py=y*h+(still?0:Math.sin(t*2.4)*3);
+ if(goal!==null&&!still)trail.push([px,py,1]);
+ for(const v of trail){v[2]-=dt*1.35;g.globalAlpha=Math.max(0,v[2]);circle(v[0],v[1],2,'#ffe7a7')}
+ trail=trail.filter(v=>v[2]>0);g.globalAlpha=1;
+ if(!still)for(const s of sparks){s[0]+=s[2]*dt;s[1]+=s[3]*dt;s[3]+=dt*56;s[4]-=dt;g.globalAlpha=Math.max(0,s[4]);circle(s[0],s[1],2.1,'#ffe386')}
+ sparks=sparks.filter(s=>s[4]>0);g.globalAlpha=1;
+ g.save();g.translate(px,py);g.rotate(Math.max(-.42,Math.min(.42,vx*.46))+(still?0:.035*Math.sin(t*2)));
+ const scale=Math.min(1.1,w/520,h/345);g.scale(scale,scale);
+ g.lineWidth=1.35;g.strokeStyle='#fff6df';
+ for(let i=-2;i<=2;i++) {g.beginPath();g.moveTo(i*23,-14);g.lineTo(i*3.3,25);g.stroke()}
+ for(let i=0;i<4;i++){
+ g.beginPath();let a=-46+i*23,b=a+23;g.moveTo(a,-14);
+ if(i===0)g.bezierCurveTo(-45,-40,-29,-55,0,-55);
+ if(i===1)g.quadraticCurveTo(-22,-51,0,-55);
+ if(i===2)g.lineTo(0,-55);
+ if(i===3)g.quadraticCurveTo(22,-51,0,-55);
+ if(i===0||i===1)g.quadraticCurveTo(b,-50,b,-14);
+ if(i===2)g.quadraticCurveTo(22,-51,b,-14);
+ if(i===3)g.bezierCurveTo(29,-55,45,-40,b,-14);
+ g.quadraticCurveTo(a+11.5,-23,a,-14);g.closePath();g.fillStyle=['#f87851','#ffecbc','#ff905e','#ffdeb0'][i];g.fill()
+ }
+ g.lineCap='round';g.strokeStyle='#10283e';g.lineWidth=4;g.beginPath();g.moveTo(-12,19);g.lineTo(0,31);g.lineTo(12,19);g.moveTo(-3,37);g.lineTo(-9,49);g.moveTo(3,37);g.lineTo(11,46);g.stroke();
+ circle(0,33,8,'#ffae5d');circle(0,21,7,'#10283e');circle(1,20,4.5,'#fff3ce');g.restore();
+ if(!still)requestAnimationFrame(draw)
+}
+function resize(){w=sky.clientWidth;h=sky.clientHeight;const ratio=Math.min(devicePixelRatio||1,2);c.width=w*ratio;c.height=h*ratio;g.setTransform(ratio,0,0,ratio,0,0);if(reduced.matches)draw(0)}
+reset();resize();new ResizeObserver(resize).observe(sky);
+if(!reduced.matches)requestAnimationFrame(draw);
+reduced.onchange=()=>requestAnimationFrame(draw);
+sky.addEventListener('click',()=>{if(reduced.matches)draw(0)});
+$('again').onclick=()=>{reset();if(reduced.matches)draw(0);buttons[0].focus()};
+const note=$('note'),step=$('step');
+function edit(){ $('check').hidden=true;$('write').hidden=false;$('err').textContent='';step.focus()}
+$('real').onclick=()=>{note.showModal();edit()};
+$('next').onclick=()=>{
+ if(!step.value.trim()){$('err').textContent='Напиши пару слов или оставь желание в игре.';step.focus();return}
+ $('preview').textContent=step.value.trim();$('check').hidden=false;$('write').hidden=true;$('edit').focus()
+};
+$('edit').onclick=edit;
+for(const b of note.querySelectorAll('.cancel'))b.onclick=()=>note.close();
+note.onclose=()=>{step.value='';$('preview').textContent=''};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('preview').textContent+'\n'],{type:'text/plain;charset=utf-8'}));a.download='Желание.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ note.close();$('saved').textContent='Проверь загрузки. Записка только для тебя.'
+};
+</script>
+</html>
